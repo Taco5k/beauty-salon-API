@@ -17,9 +17,9 @@ jobs:
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            WEB_API_PROJECT_PATH= ~/Repos/Stage_Api/Stage.Core
-            SERVICE_NAME=Stage9984
-            SRV_PATH=/var/www/backend/Stage9984
+            WEB_API_PROJECT_PATH= "~/Repos/Stage_Api/Stage.Core"
+            SERVICE_NAME="Stage9984"
+            SRV_PATH="/var/www/backend/Stage9984"
 
             cd $WEB_API_PROJECT_PATH
             systemctl stop $SERVICE_NAME
