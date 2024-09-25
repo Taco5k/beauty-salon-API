@@ -1,0 +1,61 @@
+using System.Reflection;
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Stage.Core.Data.Interceptors;
+using Stage.Core.Models.Entities;
+
+namespace Stage.Core.Data;
+
+public class MasterDbContext : DbContext
+{
+    public readonly IMapper _mapper;
+    public MasterDbContext(DbContextOptions<MasterDbContext> options, IMapper mapper) : base(options)
+    {
+        _mapper = mapper;
+    }
+
+    public DbSet<User> Users { get; set; }
+    public DbSet<PendingUser> PendingUsers { get; set; }
+
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<Permission> Permissions { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
+    
+    //{{INSERTION_POINT}}  
+    public DbSet<SystemSettings> SystemSettingses { get; set; }
+
+    
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.HasOne(e => e.Actor)
+                .WithMany(e => e.NotificationsSent)
+                .HasForeignKey(e => e.ActorId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+        
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+    }
+}
+
+//Restrictions:
+//  Username    => MaxLength(16)
+//  Name    => MaxLength(128)
+
+//  Email   => MaxLength(64)
+//  Link    => MaxLength(256)
+//  PhoneNumber    => MaxLength(16)
+
+//  Title    => MaxLength(128)
+//  About    => MaxLength(128)
+//  Content    => MaxLength(512) (Short content)
+//  Content    => MaxLength(1024) (Long content)
+//  Description    => MaxLength(1024)
+//  Notes    => MaxLength(1024)
+
+//  Attachment    => MaxLength(128)
+//  Attachments    => MaxLength(32)

@@ -1,0 +1,123 @@
+#define USE_LOCAL_DB_OFF
+#define USE_FIREBASE_OFF
+#define SET_LEGACY_TIMESTAMP
+#define RUN_PLAYGROUND_APP_OFF
+#define ALLOW_ALL_ORIGINS
+
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Data;
+using Stage.Core.Data.Interceptors;
+using Stage.Core.Extensions;
+using Stage.Core.Helpers;
+using Stage.Core.Hubs;
+
+#region Dummy playground web app
+#if RUN_PLAYGROUND_APP
+var dummyBuilder = WebApplication.CreateBuilder(args);
+var dummyApp = dummyBuilder.Build();
+dummyApp.UseRouting();
+dummyApp.MapGet("{key}/{culture}", (string key, string culture) => Localizer.GetLocalized(key, culture));
+dummyApp.Run();
+return
+#endif
+#endregion
+
+#region Setup
+#if SET_LEGACY_TIMESTAMP
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+#endif
+#if USE_FIREBASE
+FirebaseApp.Create(new AppOptions()
+{
+    Credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Configs/Firebase/ServiceAccount.json"))
+});
+#endif
+#endregion
+
+#region App Builder
+var builder = WebApplication.CreateBuilder(args);
+ConfigProvider.config = builder.Configuration;
+
+builder.Services.AddDbContext<MasterDbContext>(opt =>
+{
+    opt.AddInterceptors(new DateSetterInterceptor());
+#if USE_LOCAL_DB
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
+#else
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("Server"));
+#endif
+});
+
+builder.Services.AddCors(opt =>
+{
+    opt.AddPolicy("AllowAllOrigins",
+        builder => builder
+#if ALLOW_ALL_ORIGINS
+            .AllowAnyOrigin()
+#else            
+            .WithOrigins(
+                "http://localhost:6969", "http://127.0.0.1:6969", "http://203.0.113.10:6969"
+                )
+#endif
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+#if ALLOW_ALL_ORIGINS_OFF
+            .AllowCredentials()
+#endif
+            .WithExposedHeaders("status", "Content-Disposition", "Access-Control-Allow-Origin")
+    );
+});
+
+builder.Services.AddAuthConfig();
+builder.Services.AddAutoMapperConfig();
+builder.Services.AddSignalRConfig();
+builder.Services.AddSwaggerConfig();
+
+builder.Services.AddServices();
+
+builder.Services.AddCustomRouting();
+builder.Services.AddCustomControllers();
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddFluentValidationAutoValidation();
+
+builder.Services.AddTmpStuff();
+#endregion
+
+#region App
+var app = builder.Build();
+
+app.UseCustomSwagger();
+app.UseHttpsRedirection();
+app.UseHsts();
+app.UseCors("AllowAllOrigins");
+app.UseRouting();
+app.UseErrResponseExceptionHandler();
+app.UseAuth();
+app.UseStaticFiles();
+
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapHub<MasterHub>("/hubs/master");
+    endpoints.MapControllers();
+});
+
+// Seeder
+using (var scope = app.Services.CreateScope())
+{
+    var dataContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
+    var seeder = new Seeder(dataContext);
+    
+    await seeder.SeedSuperAdmin("sa@example.com");
+    if (app.Environment.IsDevelopment())
+    {
+        bool ignoreExistingRecords = false;
+    }
+}
+
+// Run
+app.Run();
+#endregion
