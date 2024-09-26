@@ -35,9 +35,7 @@ public class AuthService : BaseService, IAuthService
     #region Auth
     public async Task<Response<string>> Login(LoginFormDTO form)
     {
-        var user = await _context.Users
-            .Where(e => e.Email == form.Email)
-            .FirstOrDefaultAsync();
+        var user = await _context.GetOrException<User>(e => e.Email == form.Email);
 
         using var hmac = new HMACSHA512(user.PasswordSalt);
         var dtoHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(form.Password));
