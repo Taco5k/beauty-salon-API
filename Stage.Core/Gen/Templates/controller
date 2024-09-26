@@ -19,19 +19,43 @@ public class {{ENTITY_NAME_PLUR}}Controller : BaseController
 	}
 	
 	#region CRUDs
+    /// <summary>
+    /// Retrieves a paged list
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<{{ENTITY_NAME}}DTO>>>> GetAll([FromQuery] {{ENTITY_NAME}}Filter filter) =>
 		Ok(await _{{ENTITY_NAME_CC_PLUR}}Service.GetAll(filter));
 
+    /// <summary>
+    /// Retrieves a single instance by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<{{ENTITY_NAME}}DTO>>> GetById(Guid id) =>
 		Ok(await _{{ENTITY_NAME_CC_PLUR}}Service.GetById(id));
 
+    /// <summary>
+    /// Creates a new instance
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
 	[HttpPost]
 	public async Task<ActionResult<Response<{{ENTITY_NAME}}DTO>>> Create([FromBody] {{ENTITY_NAME}}FormDTO form) =>
 		Ok(await _{{ENTITY_NAME_CC_PLUR}}Service.Create(form));
 
+    /// <summary>
+    /// Updates an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	public async Task<ActionResult<Response<{{ENTITY_NAME}}DTO>>> Update([FromBody] {{ENTITY_NAME}}UpdateDTO update, Guid id)
@@ -42,6 +66,12 @@ public class {{ENTITY_NAME_PLUR}}Controller : BaseController
 		return Ok();
 	}
 
+    /// <summary>
+    /// Deletes an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

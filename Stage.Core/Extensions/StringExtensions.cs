@@ -22,4 +22,10 @@ public static class StringExtensions
 
         return kebabCase;
     }
+
+    public static string ToLocalizedUsername(this string input) =>
+        input.Replace(" ", string.Empty);
+    
+    public static string RemoveSpaces(this string input) =>
+        input.Replace(" ", string.Empty);
 }

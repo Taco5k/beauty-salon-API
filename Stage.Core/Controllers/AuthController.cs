@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Stage.Core.Controllers;
+using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs.Auth;
 using Stage.Core.Services;
@@ -41,6 +42,7 @@ public class AuthController : BaseController
     [HttpPost("login")]
     public async Task<ActionResult<Response<string>>> Login([FromBody] LoginFormDTO form)
     {
+        form.Email = form.Email.RemoveSpaces();
         return Ok(await _authService.Login(form));
     }
     #endregion
@@ -65,6 +67,7 @@ public class AuthController : BaseController
     [HttpPost("register")]
     public async Task<ActionResult<Response<string>>> Register([FromBody] RegisterFormDTO form)
     {
+        form.Email = form.Email.RemoveSpaces();
         return Ok(await _authService.Register(form));
     }
     
