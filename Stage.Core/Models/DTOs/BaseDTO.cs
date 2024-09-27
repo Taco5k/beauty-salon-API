@@ -3,16 +3,6 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Stage.Core.Models.DTOs;
 
-public class CommonBaseDTO
-{
-    private HttpContext? _httpContext;
-
-    public void SetHttpContext(HttpContext httpContext) =>
-        _httpContext = httpContext;
-
-    public HttpContext? GetHttpContext => _httpContext;
-}
-    
 public class BaseDTO
 {
     public Guid? Id { get; set; }
@@ -21,16 +11,16 @@ public class BaseDTO
     public DateTime? DeletedAt { get; set; }
 }
 
-public class BaseFormDTO : CommonBaseDTO
+public class BaseFormDTO
 {
 }
 
-public class BaseUpdateDTO : CommonBaseDTO
+public class BaseUpdateDTO
 {
     [JsonIgnore] public Guid Id { get; set; }
 }
 
-public class BaseFilter : CommonBaseDTO
+public class BaseFilter
 {
     public Guid? Id { get; set; }
     

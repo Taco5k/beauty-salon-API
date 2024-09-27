@@ -32,6 +32,7 @@ public class OneSignalNotificationsService : INotificationsService
         _appKey = ConfigProvider.config["OneSignal:AppKey"];
     }
 
+    #region Sending a notification
     public async Task Send(NotificationForm form)
     {
         form.NotifiersIds.AddRange(await _context.Users
@@ -109,8 +110,18 @@ public class OneSignalNotificationsService : INotificationsService
 
         var response = await httpClient.SendAsync(request);
     }
+    #endregion
 
-
+    #region Read
+    public async Task<Response<int>> NumOfUnseenNotifications(Guid notifierId)
+    {
+        var num = await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsSeen)
+            .CountAsync();
+        return new Response<int>(num, null, 200);
+    }
+    
     public async Task<Response<PagedList<NotificationDTO>>> GetAll(NotificationsFilter filter)
     {
         var dtos = await _context.Notifications
@@ -136,6 +147,57 @@ public class OneSignalNotificationsService : INotificationsService
             .Paginate(filter);
 
         return new Response<PagedList<NotificationDTO>>(dtos, null, 200);
+    }
+    #endregion
+    
+    #region Seen/Opened states
+    public async Task SwitchSeen(Guid id)
+    {
+        var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
+        if (notification == null)
+            throw new ErrResponseExceptionNotFound();
+
+        notification.IsSeen = !notification.IsSeen;
+        _context.Update(notification);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task SwitchOpened(Guid id)
+    {
+        var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
+        if (notification == null)
+            throw new ErrResponseExceptionNotFound();
+
+        notification.IsOpened = !notification.IsOpened;
+        _context.Update(notification);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task SetAllSeen(Guid notifierId)
+    {
+        var notifications = await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsSeen)
+            .ExecuteUpdateAsync(set => set.SetProperty(e => e.IsSeen, true));
+    }
+    
+    public async Task SetAllOpened(Guid notifierId)
+    {
+        var notifications = await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsOpened)
+            .ExecuteUpdateAsync(set => set.SetProperty(e => e.IsOpened, true));
+    }
+    #endregion
+
+    public async Task EnsureNotifierOwnsNotification(Guid notifierId, Guid notificationId)
+    {
+        var userOwnsNotification = await _context.Notifications
+            .Where(e => e.Id == notificationId)
+            .Where(e => e.NotifierId == notifierId)
+            .AnyAsync();
+        if (!userOwnsNotification)
+            throw new ErrResponseBadRequest("YOU_DONT_OWN_THIS_NOTIFICATION");
     }
 
 }

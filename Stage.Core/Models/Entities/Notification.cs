@@ -35,7 +35,7 @@ public enum NotificationType
 {
     BY_DASHBOARD = 0,
         
-    TEST = 69
+    DUMMY = 69
 }
 
 public enum NotificationTag

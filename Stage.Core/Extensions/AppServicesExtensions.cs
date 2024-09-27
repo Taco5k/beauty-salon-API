@@ -65,7 +65,8 @@ public static class AppServicesExtensions
     public static IServiceCollection AddSignalRConfig(this IServiceCollection services)
     {
         services.AddSignalR();
-        services.AddScoped<INotificationsService, FcmNotificationsService>();
+        services.AddScoped<INotificationsService, OneSignalNotificationsService>();
+        services.AddScoped<IHelperNotifications, HelperNotifications>();
         return services;
     }
     

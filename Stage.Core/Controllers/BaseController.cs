@@ -6,7 +6,6 @@ namespace Stage.Core.Controllers;
 
 [TypeFilter(typeof(ModelValidationActionFilter))]
 [TypeFilter(typeof(AdminDynamicAuthActionFilter))]
-[TypeFilter(typeof(CommonBaseDtoFillerActionFilter))]
 [Route("api/[controller]")]
 [ApiController]
 public class BaseController : ControllerBase

@@ -74,6 +74,7 @@ builder.Services.AddAuthConfig();
 builder.Services.AddAutoMapperConfig();
 builder.Services.AddSignalRConfig();
 builder.Services.AddSwaggerConfig();
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddServices();
 

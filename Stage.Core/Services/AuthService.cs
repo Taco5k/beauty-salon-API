@@ -1,4 +1,4 @@
-#define SEND_REAL_EMAIL_OTP_OFF
+#define SEND_REAL_EMAIL_OTP
 
 using System.Security.Cryptography;
 using System.Text;
@@ -82,11 +82,22 @@ public class AuthService : BaseService, IAuthService
     private async Task Register_SendOtpEmail(string to, string otp)
     {
 #if SEND_REAL_EMAIL_OTP
-        var gmailSmtpClient = new GmailSmtp(ConfigProvider.config["GmailSmtp:Email"], ConfigProvider.config["GmailSmtp:Password"]);
-        await gmailSmtpClient.SendAsync(
-            to,
-            "Please verify your registration at Stage platform",
-            $"Registration code: {otp}");
+        Task.Run(async () =>
+        {
+            try
+            {
+                var gmailSmtpClient = new GmailSmtp(ConfigProvider.config["GmailSmtp:Email"], ConfigProvider.config["GmailSmtp:Password"]);
+                await gmailSmtpClient.SendAsync(
+                    to,
+                    "Please verify your registration at Stage platform",
+                    $"Registration code: {otp}");
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception, but don't disrupt the main flow
+                Console.WriteLine($"Failed to send email: {ex.Message}");
+            }
+        });
 #endif
     }
 
@@ -95,7 +106,7 @@ public class AuthService : BaseService, IAuthService
         var emailIsTaken = await _context.Users
             .AnyAsync(u => form.Email == u.Email);
         if (emailIsTaken)
-            throw new ErrResponseExceptionUnauthorized();
+            throw new ErrResponseBadRequest("EMAIL_IS_TAKEN");
     }
 
     private async Task FixRegisterConflicts(RegisterFormDTO form)

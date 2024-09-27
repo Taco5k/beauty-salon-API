@@ -13,25 +13,97 @@ namespace Stage.Core.Controllers;
 public class NotificationsController : BaseController
 {
     private readonly INotificationsService _notificationsService;
+    private readonly IHelperNotifications _helperNotifications;
 
-    public NotificationsController(INotificationsService notificationsService)
+    public NotificationsController(INotificationsService notificationsService, IHelperNotifications helperNotifications)
     {
         _notificationsService = notificationsService;
+        _helperNotifications = helperNotifications;
     }
 
     #region Read
-    //TODO-COMPLETE the rest of the common endpoints
     /// <summary>
-    /// Retrieves a paged list
+    /// Retrieves a paged list of your notifications
     /// </summary>
-    /// <param name="filter"></param>
-    /// <returns></returns>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Notes:
+    /// - `notifierId` is enforced is equal your user Id.
+    ///
+    /// Guide
+    /// ---
+    /// DUMMY = 69:
+    /// - Sent to: all users.
+    /// - helperId: none.
+    /// </remarks>
     [Authorize]
     [HttpGet]
     public async Task<ActionResult<Response<PagedList<NotificationDTO>>>> GetAll([FromQuery] NotificationsFilter filter)
     {
         filter.NotifierId = CurId;
         return Ok(await _notificationsService.GetAll(filter));
+    }
+    
+    /// <summary>
+    /// Returns the counr of your unseen notifications
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `None`
+    /// </remarks>
+    [HttpGet("num-of-unseen")]
+    public async Task<ActionResult<Response<string>>> NumOfUnseen() =>
+        Ok(await _notificationsService.NumOfUnseenNotifications(CurId));
+    #endregion
+
+    #region Write
+    /// <summary>
+    /// Switch the seen boolean of your notification
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Notes:
+    /// - If you tried to modify a notification that isn't yours you'd get a 400 even if you're an admin trying to modify external users notifications.
+    /// </remarks>
+    [Authorize]
+    [HttpPut("{id}/switch-seen")]
+    public async Task<IActionResult> SwitchSeen(Guid id)
+    {
+        await _notificationsService.EnsureNotifierOwnsNotification(CurId, id);
+        await _notificationsService.SwitchSeen(id);
+        return Ok();
+    }
+
+    /// <summary>
+    /// Switch the opened boolean of your notification
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Notes:
+    /// - If you tried to modify a notification that isn't yours you'd get a 400 even if you're an admin trying to modify external users notifications.
+    /// </remarks>
+    [Authorize]
+    [HttpPut("{id}/switch-opened")]
+    public async Task<IActionResult> SwitchOpened(Guid id)
+    {
+        await _notificationsService.EnsureNotifierOwnsNotification(CurId, id);
+        await _notificationsService.SwitchOpened(id);
+        return Ok();
+    }
+    #endregion
+
+    #region Dummy
+    /// <summary>
+    /// Sends a dummy notification to all users for testing
+    /// </summary>
+    [Authorize]
+    [HttpPost("dummy")]
+    public async Task<IActionResult> Dummy()
+    {
+        await _helperNotifications.Send_Dummy();
+        return Ok();
     }
     #endregion
 }
