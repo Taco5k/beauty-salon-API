@@ -18,5 +18,4 @@ public interface INotificationsService
     Task SetAllOpened(Guid notifierId);
 
     Task EnsureNotifierOwnsNotification(Guid notifierId, Guid notificationId);
-
 }

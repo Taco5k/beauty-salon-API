@@ -8,7 +8,7 @@ using Stage.Core.Services.Notifications;
 namespace Stage.Core.Controllers;
 
 /// <summary>
-/// Retrieve your notifications, and set them as seen, not implemented yet.
+/// Retrieve your notifications, and set them as seen/opened
 /// </summary>
 public class NotificationsController : BaseController
 {

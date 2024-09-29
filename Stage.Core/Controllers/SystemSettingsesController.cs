@@ -38,7 +38,7 @@ public class SystemSettingsController : BaseController
 	/// Required Roles: `Super Admin` `Admin`
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
-	[HttpPut("{id}")]
+	[HttpPut()]
 	[ProducesResponseType(204)]
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([FromBody] SystemSettingsUpdateDTO update)
 	{
