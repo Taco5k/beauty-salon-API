@@ -15,6 +15,9 @@ public static class RoleTypeExtensions
                 return "admin";
             case StaticRole.DUMMY:
                 return "dummy";
+            
+            case StaticRole.RECEPTIONIST:
+                return "receptionist";
             default:
                 throw new ErrResponseBadRequest("Unkown role");
         }

@@ -35,6 +35,5 @@ public enum StaticRole
     ADMIN = 10,
     DUMMY = 69,
     
-    RECEPTIONIST = 100,
-    EMPLOYEE = 102
+    RECEPTIONIST = 100
 }
