@@ -36,6 +36,7 @@ public class AuthController : BaseController
     /// - SUPER_ADMIN = 0 (Can do almost anything)
     /// - ADMIN = 10 (Dynamic roles apply to it)
     /// - DUMMY = 69 (Dummy)
+    /// - RECEPTIONIST = 100
     /// 
     /// Notes: We aren't sure what's the login method for now so expect to change it to usersnames or whatever later.
     /// </remarks>
@@ -58,6 +59,7 @@ public class AuthController : BaseController
     /// - SUPER_ADMIN = 0 (Can do almost anything)
     /// - ADMIN = 10 (Dynamic roles apply to it)
     /// - DUMMY = 69 (Dummy)
+    /// - RECEPTIONIST = 100
     /// 
     /// Notes:
     /// - You'll retrieve an `Id` to use later at `verify-register` endpoint.
