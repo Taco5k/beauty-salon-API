@@ -27,7 +27,7 @@ public class SystemSettingsController : BaseController
 	/// <remarks>
 	/// Required Roles: `None`
 	/// </remarks>
-	[HttpGet("{id}")]
+	[HttpGet]
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Get() =>
 		Ok(await _systemSettingsesService.Get());
 
@@ -38,7 +38,7 @@ public class SystemSettingsController : BaseController
 	/// Required Roles: `Super Admin` `Admin`
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
-	[HttpPut()]
+	[HttpPut]
 	[ProducesResponseType(204)]
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([FromBody] SystemSettingsUpdateDTO update)
 	{
