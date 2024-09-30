@@ -33,5 +33,8 @@ public enum StaticRole
 {
     SUPER_ADMIN = 0,
     ADMIN = 10,
-    DUMMY = 69
+    DUMMY = 69,
+    
+    RECEPTIONIST = 100,
+    EMPLOYEE = 102
 }
