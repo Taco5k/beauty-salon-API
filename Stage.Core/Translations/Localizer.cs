@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Resources;
 using System.Reflection;
+using Hangfire.Dashboard.Resources;
 
 namespace Stage.Core.Translations
 {
@@ -13,13 +14,17 @@ namespace Stage.Core.Translations
             ResourceManager = new ResourceManager("Stage.Core.Translations.Translation", Assembly.GetExecutingAssembly());
         }
 
-        public static string GetLocalized(string key, string culture = null)
+        public static string GetLocalized(string key, string culture = null, params object[] args)
         {
             try
             {
                 CultureInfo cultureInfo = string.IsNullOrEmpty(culture) ? CultureInfo.CurrentCulture : new CultureInfo(culture);
 
-                return ResourceManager.GetString(key, cultureInfo) ?? key;
+                string localizedString = ResourceManager.GetString(key, cultureInfo) ?? key;
+
+                localizedString = String.Format(localizedString, args);
+
+                return localizedString;
             }
             catch
             {
