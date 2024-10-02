@@ -12,15 +12,14 @@ using Stage.Core.Data.Interceptors;
 using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Hubs;
+using Stage.Core.Null;
 
 #region Dummy playground web app
 #if RUN_PLAYGROUND_APP
-var dummyBuilder = WebApplication.CreateBuilder(args);
-var dummyApp = dummyBuilder.Build();
-dummyApp.UseRouting();
-dummyApp.MapGet("{key}/{culture}", (string key, string culture) => Localizer.GetLocalized(key, culture));
-dummyApp.Run();
-return
+
+SynTest.AcceptOnlyDate("Hey");
+
+return; 
 #endif
 #endregion
 

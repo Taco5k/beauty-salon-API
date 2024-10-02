@@ -1,5 +1,4 @@
 using Stage.Core.Helpers;
-using Stage.Core.Exceptions;
 
 namespace Stage.Core.Services;
 
@@ -30,7 +29,7 @@ public class AttachmentsService : IAttachmentsService
             }
             catch
             {
-                throw new ErrResponseExceptionInternalErr("Failed to upload file");
+                ErrResponseThrower.InternalServerErr("FAILED_TO_UPLOAD_FILE");
             }
         }
 

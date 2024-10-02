@@ -2,7 +2,7 @@ using System.Linq.Expressions;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
-using Stage.Core.Exceptions;
+using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
 
@@ -56,9 +56,7 @@ public static class MasterDbContextCrudReadExtensions
  
          var entity = await query.FirstOrDefaultAsync();
          if (entity == null)
-         {
-             throw new ErrResponseExceptionNotFound(errMsgKey);
-         }
+             ErrResponseThrower.NotFound(errMsgKey);
  
          return entity;
      }
@@ -75,11 +73,9 @@ public static class MasterDbContextCrudReadExtensions
              .Where(e => !e.IsDeleted)
              .ProjectTo<TDto>(context._mapper.ConfigurationProvider)
              .FirstOrDefaultAsync();
- 
+
          if (dto == null)
-         {
-             throw new ErrResponseExceptionNotFound(errMsgKey);
-         }
+             ErrResponseThrower.NotFound(errMsgKey);
  
          return dto;
      }
@@ -103,15 +99,11 @@ public static class MasterDbContextCrudReadExtensions
          var query = context.Set<T>().Where(e => e.Id == id && !e.IsDeleted);
  
          if (includes != null)
-         {
              query = includes.Compile()(query);
-         }
  
          var entity = await query.FirstOrDefaultAsync();
          if (entity == null)
-         {
-             throw new ErrResponseExceptionNotFound(errMsgKey);
-         }
+             ErrResponseThrower.NotFound(errMsgKey);
  
          return entity;
      }
@@ -129,9 +121,7 @@ public static class MasterDbContextCrudReadExtensions
              .FirstOrDefaultAsync();
  
          if (dto == null)
-         {
-             throw new ErrResponseExceptionNotFound(errMsgKey);
-         }
+             ErrResponseThrower.NotFound(errMsgKey);
  
          return dto;
      }
@@ -182,8 +172,8 @@ public static class MasterDbContextCrudUpdateExtensions
         where TUpdate : BaseUpdateDTO
     {
         var entity = await context.Set<TEntity>().FindAsync(update.Id);
-        if (entity == null)
-            throw new ErrResponseExceptionNotFound();
+        if (entity == null) 
+            ErrResponseThrower.NotFound();
         mapper.Map(update, entity);
         context.Update(entity);
         await context.SaveChangesAsync();
@@ -204,7 +194,7 @@ public static class MasterDbContextCrudDeleteExtensions
             .Where(e => e.Id == id && !e.IsDeleted)
             .FirstOrDefaultAsync();
         if (entity == null)
-            throw new ErrResponseExceptionNotFound();
+            ErrResponseThrower.NotFound();
 
         await entity.Delete(context);
         context.Update(entity);

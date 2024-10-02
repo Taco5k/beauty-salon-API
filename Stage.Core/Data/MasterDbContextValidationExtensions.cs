@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Stage.Core.Exceptions;
+using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Data;
@@ -13,7 +13,7 @@ public static class MasterDbContextValidationExtensions
     {
         var entityExists = await context.Set<T>().AnyAsync(e => e.Id == id && !e.IsDeleted);
         if (!entityExists)
-            throw new ErrResponseExceptionNotFound(errMsgKey);
+            ErrResponseThrower.NotFound(errMsgKey);
     }
 
     #region Common
@@ -26,11 +26,11 @@ public static class MasterDbContextValidationExtensions
         {
             var isValid = await context.Set<T>().AnyAsync(e => e.Id == id && !e.IsDeleted);
             if (!isValid)
-                //throw new ErrResponseExceptionNotFound($"Element with Id {id}. {errMsgEn}", $"العنصر ذو المعرف {id}");
-                throw new ErrResponseExceptionNotFound();
+                ErrResponseThrower.NotFound();
         }
     }
     #endregion
+    
     #region User
     public static async Task EnsureUserEmailIsUnique(this MasterDbContext context,
         string email,
@@ -38,7 +38,7 @@ public static class MasterDbContextValidationExtensions
     {
         var emailIsTaken = await context.Set<User>().AnyAsync(e => e.Email == email);
         if (emailIsTaken)
-            throw new ErrResponseBadRequest(errMsgKey);
+            ErrResponseThrower.BadRequest();
     }
     #endregion
 }

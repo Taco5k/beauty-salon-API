@@ -1,7 +1,5 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Microsoft.EntityFrameworkCore;
-using Stage.Core.Exceptions;
 using Stage.Core.Extensions;
 using Stage.Core.Data;
 using Stage.Core.Helpers;

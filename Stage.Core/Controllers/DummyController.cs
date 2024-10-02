@@ -1,9 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Stage.Core.Data;
-using Stage.Core.Exceptions;
-using Stage.Core.Helpers;
-using Stage.Core.Models.Entities;
-using Stage.Core.Services;
+using Stage.Core.Null;
 
 namespace Stage.Core.Controllers;
 
@@ -13,6 +9,26 @@ namespace Stage.Core.Controllers;
 /// </summary>
 public class DummyController : BaseController
 {
+    [HttpKhalid]
+    [ApiExplorerSettings(IgnoreApi = true)]
+    public IActionResult Khalid()
+    {
+        return Ok(new
+        {
+            Jhin = "What is a God, without words to fear him?"
+        });
+    }
+
+    [HttpFalih]
+    [ApiExplorerSettings(IgnoreApi = true)]
+    public IActionResult Falih()
+    {
+        return Ok(new
+        {
+            Haaa = "Huh"
+        });
+    }
+    
     [HttpGet("xml")]
     public IActionResult xml()
     {

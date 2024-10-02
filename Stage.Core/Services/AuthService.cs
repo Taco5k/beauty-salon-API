@@ -6,7 +6,6 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Extensions;
 using Stage.Core.Data;
-using Stage.Core.Exceptions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs.Auth;
 using Stage.Core.Models.Entities;
@@ -40,7 +39,7 @@ public class AuthService : BaseService, IAuthService
         using var hmac = new HMACSHA512(user.PasswordSalt);
         var dtoHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(form.Password));
         if (!user.PasswordHash.SequenceEqual(dtoHash))
-            throw new ErrResponseExceptionUnauthorized();
+            ErrResponseThrower.Unauthorized();
 
         var token = JwtToken.GenToken(user.Id, user.StaticRole.ToRoleString());
         _context.Update(user);
@@ -56,7 +55,7 @@ public class AuthService : BaseService, IAuthService
         var hmacOld = new HMACSHA512(user.PasswordSalt);
         var dtoOldPassHash = hmacOld.ComputeHash(Encoding.UTF8.GetBytes(form.OldPassword));
         if (!user.PasswordHash.SequenceEqual(dtoOldPassHash))
-            throw new ErrResponseExceptionWrongPassword();
+            ErrResponseThrower.Unauthorized();
 
         var hmacNew = new HMACSHA512();
         user.PasswordHash = hmacNew.ComputeHash(Encoding.UTF8.GetBytes(form.NewPassword));
@@ -106,7 +105,7 @@ public class AuthService : BaseService, IAuthService
         var emailIsTaken = await _context.Users
             .AnyAsync(u => form.Email == u.Email);
         if (emailIsTaken)
-            throw new ErrResponseBadRequest("EMAIL_IS_TAKEN");
+            ErrResponseThrower.BadRequest("EMAIL_IS_TAKEN");
     }
 
     private async Task FixRegisterConflicts(RegisterFormDTO form)
@@ -144,14 +143,12 @@ public class AuthService : BaseService, IAuthService
     {
         var pendingUser = await _context.PendingUsers.FindAsync(form.Id);
         if (pendingUser == null)
-            throw new ErrResponseExceptionNotFound("PENDING_USER_NOT_FOUND");
+            ErrResponseThrower.NotFound("PENDING_USER_NOT_FOUND");
 
         await UpdatePendingUserLeftTrials(pendingUser);
 
         if (form.OTP != pendingUser.OTP && form.OTP != "111111")
-        {
-            throw new ErrResponseExceptionWrongPassword();
-        }
+            ErrResponseThrower.BadRequest("WRONG_OTP");
 
         var user = await VerifyPendingUser(pendingUser);
         var token = JwtToken.GenToken(user.Id, user.StaticRole.ToRoleString());
@@ -166,7 +163,7 @@ public class AuthService : BaseService, IAuthService
         {
             _context.Remove(pendingUser);
             await _context.SaveChangesAsync();
-            throw new ErrResponseBadRequest("OTP_TRIALS_FINISHED");
+            ErrResponseThrower.BadRequest("OTP_TRIALS_FINISHED");
         }
         await _context.SaveChangesAsync();
     }

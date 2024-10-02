@@ -1,12 +1,9 @@
-using System.Net;
 using System.Security.Claims;
-using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Helpers;
 using Stage.Core.Data;
-using Stage.Core.Exceptions;
 
 namespace Stage.Core.Extensions;
 
@@ -56,7 +53,7 @@ public static class AppBuilderExtensions
                 var user = await dbContext.Users.Where(e => !e.IsDeleted).FirstOrDefaultAsync(e => e.Id == userId);
 
                 if (user == null)
-                    throw new ErrResponseExceptionUnauthorized();
+                    ErrResponseThrower.Unauthorized();
             }
 
             await next.Invoke();

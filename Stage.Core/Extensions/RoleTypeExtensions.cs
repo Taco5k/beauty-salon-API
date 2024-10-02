@@ -1,4 +1,4 @@
-using Stage.Core.Exceptions;
+using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Extensions;
@@ -19,7 +19,8 @@ public static class RoleTypeExtensions
             case StaticRole.RECEPTIONIST:
                 return "receptionist";
             default:
-                throw new ErrResponseBadRequest("Unkown role");
+                ErrResponseThrower.BadRequest("");
+                throw new NotImplementedException();
         }
     }
 }

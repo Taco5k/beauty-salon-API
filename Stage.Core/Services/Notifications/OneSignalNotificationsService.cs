@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
 using Stage.Core.Extensions;
 using Stage.Core.Data;
-using Stage.Core.Exceptions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
@@ -54,7 +53,7 @@ public class OneSignalNotificationsService : INotificationsService
         {
             var actorExists = await _context.Users.AnyAsync(e => e.Id == form.ActorId.Value && !e.IsDeleted);
             if (!actorExists)
-                throw new ErrResponseExceptionNotFound("NOTIFICATION_ACTOR_NOT_FOUND");
+                ErrResponseThrower.NotFound("NOTIFICATION_ACTOR_NOT_FOUND");
         }
 
         if (form.NotifiersIds != null && form.NotifiersIds.Any())
@@ -63,7 +62,7 @@ public class OneSignalNotificationsService : INotificationsService
             {
                 var notifierExists = await _context.Users.AnyAsync(e => e.Id == notifierId && !e.IsDeleted);
                 if (!notifierExists)
-                    throw new ErrResponseExceptionNotFound("NOTIFICATION_ACTOR_NOT_FOUND");
+                    ErrResponseThrower.NotFound("NOTIFIER_NOT_FOUND");
             }
         }
 
@@ -155,7 +154,7 @@ public class OneSignalNotificationsService : INotificationsService
     {
         var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
         if (notification == null)
-            throw new ErrResponseExceptionNotFound();
+            ErrResponseThrower.NotFound();
 
         notification.IsSeen = !notification.IsSeen;
         _context.Update(notification);
@@ -166,7 +165,7 @@ public class OneSignalNotificationsService : INotificationsService
     {
         var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
         if (notification == null)
-            throw new ErrResponseExceptionNotFound();
+            ErrResponseThrower.NotFound();
 
         notification.IsOpened = !notification.IsOpened;
         _context.Update(notification);
@@ -197,7 +196,6 @@ public class OneSignalNotificationsService : INotificationsService
             .Where(e => e.NotifierId == notifierId)
             .AnyAsync();
         if (!userOwnsNotification)
-            throw new ErrResponseBadRequest("YOU_DONT_OWN_THIS_NOTIFICATION");
+            ErrResponseThrower.BadRequest("YOU_DONT_OWN_THIS_NOTIFICATION");
     }
-
 }
