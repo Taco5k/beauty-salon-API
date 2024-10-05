@@ -1,0 +1,84 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Models.DTOs;
+using Stage.Core.ActionFilters;
+using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs;
+using Stage.Core.Services;
+
+namespace Stage.Core.Controllers;
+
+public class CustomersController : BaseController
+{
+	private readonly ICustomersService _customersService;
+
+	public CustomersController(ICustomersService customersService)
+	{
+		_customersService = customersService;
+	}
+	
+	#region CRUDs
+    /// <summary>
+    /// Retrieves a paged list
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
+	[HttpGet]
+	public async Task<ActionResult<Response<PagedList<CustomerDTO>>>> GetAll([FromQuery] CustomerFilter filter) =>
+		Ok(await _customersService.GetAll(filter));
+
+    /// <summary>
+    /// Retrieves a single instance by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[HttpGet("{id}")]
+	public async Task<ActionResult<Response<CustomerDTO>>> GetById(Guid id) =>
+		Ok(await _customersService.GetById(id));
+
+    /// <summary>
+    /// Creates a new instance
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[HttpPost]
+	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form) =>
+		Ok(await _customersService.Create(form));
+
+    /// <summary>
+    /// Updates an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[HttpPut("{id}")]
+	[ProducesResponseType(204)]
+	public async Task<ActionResult<Response<CustomerDTO>>> Update([FromBody] CustomerUpdateDTO update, Guid id)
+	{
+		update.Id = id;
+		await _customersService.Update(update);
+		
+		return Ok();
+	}
+
+    /// <summary>
+    /// Deletes an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[HttpDelete("{id}")]
+	[ProducesResponseType(204)]
+	[ProducesResponseType(404)]
+	public async Task<IActionResult> Delete(Guid id)
+	{
+	    await _customersService.Delete(id);
+	    return Ok();
+	}
+	#endregion
+}

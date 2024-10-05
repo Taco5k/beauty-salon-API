@@ -3,7 +3,6 @@ using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 using {{PROJECT_NAME}}.Models.DTOs;
 using {{PROJECT_NAME}}.Data;
-using {{PROJECT_NAME}}.Exceptions;
 using {{PROJECT_NAME}}.Extensions;
 using {{PROJECT_NAME}}.Helpers;
 using {{PROJECT_NAME}}.Models.DTOs;
