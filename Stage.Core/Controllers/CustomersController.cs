@@ -29,6 +29,7 @@ public class CustomersController : BaseController
     /// Required Roles: `Any`
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
+	[Authorize]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerDTO>>>> GetAll([FromQuery] CustomerFilter filter) =>
 		Ok(await _customersService.GetAll(filter));
@@ -39,6 +40,7 @@ public class CustomersController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
+	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CustomerDTO>>> GetById(Guid id) =>
 		Ok(await _customersService.GetById(id));
@@ -63,6 +65,7 @@ public class CustomersController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
+	[Authorize]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	public async Task<IActionResult> Update([FromBody] CustomerUpdateDTO update, Guid id)
