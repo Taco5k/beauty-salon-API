@@ -26,6 +26,14 @@ public class CustomersService : BaseService, ICustomersService
 	{
 		var customers = await _context.Customers
 			.WhereBaseFilter(filter)
+			
+			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
+			.Where(e => filter.CreatorName == null || e.Creator.Name.ToLower().Contains(filter.CreatorName))
+			
+			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
+			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
+			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))
+			
 			.OrderByCreationDate()
 			.ProjectTo<CustomerDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
