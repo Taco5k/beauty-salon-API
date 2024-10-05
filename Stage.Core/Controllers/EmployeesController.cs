@@ -30,7 +30,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type
+    /// Employee Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -49,7 +49,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type
+    /// Employee Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -67,7 +67,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type
+    /// Employee Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -85,7 +85,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type
+    /// Employee Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -110,7 +110,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type
+    /// Employee Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
