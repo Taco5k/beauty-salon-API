@@ -27,6 +27,13 @@ public class CustomersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Customer Creation Type:
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[Authorize]
@@ -39,6 +46,13 @@ public class CustomersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    /// 
+    /// Enums
+    /// ---
+    /// Customer Creation Type:
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -50,6 +64,13 @@ public class CustomersController : BaseController
 	/// </summary>
 	/// <remarks>
 	/// Required Roles: `Any`
+    /// 
+    /// Enums
+    /// ---
+    /// Customer Creation Type:
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
@@ -64,6 +85,13 @@ public class CustomersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    /// 
+    /// Enums
+    /// ---
+    /// Customer Creation Type:
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -81,6 +109,13 @@ public class CustomersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    /// 
+    /// Enums
+    /// ---
+    /// Customer Creation Type:
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]

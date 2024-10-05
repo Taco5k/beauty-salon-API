@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
 
 public class EmployeeDTO : BaseDTO
 {
     #region Auto
+    public EmployeeCreationType CreationType { get; set; }
 
     public string? Name { get; set; }
     public string? Phone { get; set; }

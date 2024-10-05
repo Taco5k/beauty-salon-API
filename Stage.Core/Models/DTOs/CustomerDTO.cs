@@ -1,12 +1,16 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
 
 public class CustomerDTO : BaseDTO
 {
     #region Auto
+
+    public CustomerCreationType CreationType { get; set; }
+    
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
     

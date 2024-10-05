@@ -8,6 +8,8 @@ public class Employee : BaseEntity
     #endregion
     
     #region Functional
+
+    public EmployeeCreationType CreationType { get; set; }
     #endregion
     
     #region Non-Functional
@@ -23,4 +25,11 @@ public class Employee : BaseEntity
     
     #region Many-To-N
     #endregion
+}
+
+public enum EmployeeCreationType
+{
+    SEEDED = 0,
+    NORMAL_CRUD = 2,
+    BY_ANOTHER_FORM = 4
 }

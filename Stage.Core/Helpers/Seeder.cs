@@ -15,11 +15,34 @@ public class Seeder
     private MasterDbContext _masterDbContext;
     private Random random = new Random();
 
+    #region Useful data for seeding
+
+    private List<string> names = new List<string>()
+    {
+        "حسين",
+        "محمد",
+        "خالد",
+        "سيف",
+        "عبدالله",
+        "مروان",
+        "زيد",
+        "حسن",
+        "كامل",
+        "عمر",
+        "سامي",
+        "عادل",
+        "مجتبى",
+        "مهيمن",
+        "مؤمل",
+    };
+    #endregion
+
     public Seeder(MasterDbContext masterDbContext)
     {
         _masterDbContext = masterDbContext;
     }
 
+    #region Users
     public async Task SeedSuperAdmin(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -40,4 +63,35 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
+    
+    #endregion
+
+    #region Other
+    public async Task SeedDummyCustomers()
+    {
+        if (!await _masterDbContext.Customers.AnyAsync())
+        {
+            var newCustomers = names.Select(e => new Customer()
+            {
+                CreationType = CustomerCreationType.SEEDED,
+                Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
+            });
+            await _masterDbContext.Customers.AddRangeAsync(newCustomers);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+    public async Task SeedDummyEmployees()
+    {
+        if (!await _masterDbContext.Employees.AnyAsync())
+        {
+            var newEmployees = names.Select(e => new Employee()
+            {
+                CreationType = EmployeeCreationType.SEEDED,
+                Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
+            });
+            await _masterDbContext.Employees.AddRangeAsync(newEmployees);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+    #endregion
 }

@@ -27,6 +27,13 @@ public class EmployeesController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Employee Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[Authorize]
@@ -39,6 +46,13 @@ public class EmployeesController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Employee Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -50,6 +64,13 @@ public class EmployeesController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Employee Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpPost]
@@ -61,6 +82,13 @@ public class EmployeesController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Employee Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -79,6 +107,13 @@ public class EmployeesController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Employee Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpDelete("{id}")]

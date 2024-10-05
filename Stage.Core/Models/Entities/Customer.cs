@@ -12,6 +12,7 @@ public class Customer : BaseEntity
     #endregion
     
     #region Functional
+    public CustomerCreationType CreationType { get; set; }
     #endregion
     
     #region Non-Functional
@@ -27,4 +28,11 @@ public class Customer : BaseEntity
     
     #region Many-To-N
     #endregion
+}
+
+public enum CustomerCreationType
+{
+    SEEDED = 0,
+    NORMAL_CRUD = 2,
+    BY_ANOTHER_FORM = 4
 }

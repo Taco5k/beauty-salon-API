@@ -112,6 +112,9 @@ using (var scope = app.Services.CreateScope())
     var seeder = new Seeder(dataContext);
     
     await seeder.SeedSuperAdmin("sa@example.com");
+
+    await seeder.SeedDummyCustomers();
+    await seeder.SeedDummyEmployees();
     if (app.Environment.IsDevelopment())
     {
         bool ignoreExistingRecords = false;
