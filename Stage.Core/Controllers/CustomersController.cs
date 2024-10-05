@@ -36,7 +36,7 @@ public class CustomersController : BaseController
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-	[Authorize]
+	//[Authorize]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerDTO>>>> GetAll([FromQuery] CustomerFilter filter) =>
 		Ok(await _customersService.GetAll(filter));
