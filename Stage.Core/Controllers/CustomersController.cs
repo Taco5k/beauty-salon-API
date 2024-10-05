@@ -43,15 +43,19 @@ public class CustomersController : BaseController
 	public async Task<ActionResult<Response<CustomerDTO>>> GetById(Guid id) =>
 		Ok(await _customersService.GetById(id));
 
-    /// <summary>
-    /// Creates a new instance
-    /// </summary>
-    /// <remarks>
-    /// Required Roles: `Any`
-    /// </remarks>
+	/// <summary>
+	/// Creates a new instance
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
 	[HttpPost]
-	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form) =>
-		Ok(await _customersService.Create(form));
+	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
+	{
+		form.CreatorId = CurId;
+		return Ok(await _customersService.Create(form));
+	}
 
     /// <summary>
     /// Updates an instance determined by its ID
@@ -61,7 +65,7 @@ public class CustomersController : BaseController
     /// </remarks>
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
-	public async Task<ActionResult<Response<CustomerDTO>>> Update([FromBody] CustomerUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([FromBody] CustomerUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _customersService.Update(update);

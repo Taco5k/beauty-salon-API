@@ -61,7 +61,8 @@ public class {{ENTITY_NAME_PLUR}}Controller : BaseController
     /// </remarks>
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
-	public async Task<ActionResult<Response<{{ENTITY_NAME}}DTO>>> Update([FromBody] {{ENTITY_NAME}}UpdateDTO update, Guid id)
+	[ProducesResponseType(404)]
+	public async Task<IActionResult> Update([FromBody] {{ENTITY_NAME}}UpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _{{ENTITY_NAME_CC_PLUR}}Service.Update(update);
