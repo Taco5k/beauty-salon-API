@@ -21,6 +21,9 @@ public class Employee : BaseEntity
     
     [MaxLength(64)]
     public string? Email { get; set; }
+    
+    [MaxLength(1024)]
+    public string? Notes { get; set; }
     #endregion
     
     #region Many-To-N

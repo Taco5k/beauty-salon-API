@@ -19,6 +19,8 @@ public class CustomerDTO : BaseDTO
     public string? Phone { get; set; }
     
     public string? Email { get; set; }
+    
+    public string? Notes { get; set; }
     #endregion
     
     #region Manual
@@ -33,6 +35,8 @@ public class CustomerDTOSimplified : BaseDTO
     public string? Phone { get; set; }
     
     public string? Email { get; set; }
+    
+    public string? Notes { get; set; }
     #endregion
     
     #region Manual
@@ -54,6 +58,9 @@ public class CustomerFormDTO : BaseFormDTO
     
     [StringLength(64, MinimumLength = 5)]
     public string? Email { get; set; }
+    
+    [StringLength(1024)]
+    public string? Notes { get; set; }
 }
 
 public class CustomerUpdateDTO : BaseUpdateDTO
@@ -66,6 +73,9 @@ public class CustomerUpdateDTO : BaseUpdateDTO
     
     [StringLength(64, MinimumLength = 5)]
     public string? Email { get; set; }
+    
+    [StringLength(1024)]
+    public string? Notes { get; set; }
 }
 
 public class CustomerFilter : BaseFilter

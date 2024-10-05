@@ -9,9 +9,12 @@ public class EmployeeDTO : BaseDTO
     public EmployeeCreationType CreationType { get; set; }
 
     public string? Name { get; set; }
+    
     public string? Phone { get; set; }
+    
     public string? Email { get; set; }
-
+    
+    public string? Notes { get; set; }
     #endregion
 
     #region Manual
@@ -30,6 +33,9 @@ public class EmployeeFormDTO : BaseFormDTO
     
     [StringLength(64, MinimumLength = 5)]
     public string? Email { get; set; }
+    
+    [StringLength(1024)]
+    public string? Notes { get; set; }
 }
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
@@ -42,6 +48,9 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     
     [StringLength(64, MinimumLength = 5)]
     public string? Email { get; set; }
+    
+    [StringLength(1024)]
+    public string? Notes { get; set; }
 }
 
 public class EmployeeFilter : BaseFilter
