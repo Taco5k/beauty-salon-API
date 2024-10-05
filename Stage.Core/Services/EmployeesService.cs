@@ -1,0 +1,63 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Models.DTOs;
+using Stage.Core.Data;
+using Stage.Core.Extensions;
+using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs;
+using Stage.Core.Models.Entities;
+
+namespace Stage.Core.Services;
+
+public interface IEmployeesService
+{
+	Task<Response<PagedList<EmployeeDTO>>> GetAll(EmployeeFilter filter);
+	Task<Response<EmployeeDTO>> GetById(Guid id);
+	Task<Response<EmployeeDTO>> Create(EmployeeFormDTO form);
+	Task Update(EmployeeUpdateDTO update);
+	Task Delete(Guid id);
+}
+
+public class EmployeesService : BaseService, IEmployeesService
+{
+	public EmployeesService(MasterDbContext context, IMapper mapper): base(context, mapper)
+	{}
+
+	public async Task<Response<PagedList<EmployeeDTO>>> GetAll(EmployeeFilter filter)
+	{
+		var employees = await _context.Employees
+			.WhereBaseFilter(filter)
+			
+			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
+			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
+			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))
+			
+			.OrderByCreationDate()
+			.ProjectTo<EmployeeDTO>(_mapper.ConfigurationProvider)
+			.Paginate(filter);
+
+		return new Response<PagedList<EmployeeDTO>>(employees, null, 200);
+	}
+
+	public async Task<Response<EmployeeDTO>> GetById(Guid id)
+	{
+        var dto = await _context.GetByIdOrException<Employee, EmployeeDTO>(id);
+		return new Response<EmployeeDTO>(dto, null, 200);
+	}
+
+	public async Task<Response<EmployeeDTO>> Create(EmployeeFormDTO form)
+	{
+	    var dto = await _context.CreateWithMapper<Employee,EmployeeDTO>(form, _mapper);
+
+		return new Response<EmployeeDTO>(dto, null, 200);
+	}
+
+	public async Task Update(EmployeeUpdateDTO update)
+	{
+	    await _context.UpdateWithMapperOrException<Employee,EmployeeUpdateDTO>(update, _mapper);
+	}
+
+	public async Task Delete(Guid id) =>
+	    await _context.SoftDeleteOrException<Employee>(id);
+}

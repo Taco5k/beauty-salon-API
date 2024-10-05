@@ -27,6 +27,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<Employee,EmployeeDTO>();
+        CreateMap<EmployeeFormDTO,Employee>();
+        CreateMap<EmployeeUpdateDTO,Employee>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<Customer,CustomerDTO>();
         CreateMap<CustomerFormDTO,Customer>();
         CreateMap<CustomerUpdateDTO,Customer>()

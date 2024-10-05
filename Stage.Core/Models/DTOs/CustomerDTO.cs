@@ -57,7 +57,7 @@ public class CustomerUpdateDTO : BaseUpdateDTO
     [StringLength(128, MinimumLength = 2)]
     public string? Name { get; set; }
     
-    [StringLength(128, MinimumLength = 2)]
+    [StringLength(16)]
     public string? Phone { get; set; }
     
     [StringLength(64, MinimumLength = 5)]
