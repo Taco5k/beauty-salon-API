@@ -9,6 +9,9 @@ using {{PROJECT_NAME}}.Services;
 
 namespace {{PROJECT_NAME}}.Controllers;
 
+/// <summary>
+/// Basic cruds
+/// </summary>
 public class {{ENTITY_NAME_PLUR}}Controller : BaseController
 {
 	private readonly I{{ENTITY_NAME_PLUR}}Service _{{ENTITY_NAME_CC_PLUR}}Service;

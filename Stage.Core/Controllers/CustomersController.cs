@@ -9,6 +9,9 @@ using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
 
+/// <summary>
+/// Basic cruds
+/// </summary>
 public class CustomersController : BaseController
 {
 	private readonly ICustomersService _customersService;
