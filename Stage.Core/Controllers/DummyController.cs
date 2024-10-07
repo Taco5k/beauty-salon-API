@@ -44,8 +44,6 @@ public class DummyController : BaseController
 
     [HttpGet("fuck")]
     public IActionResult Fuck() => Ok();
-
-
 }
 #endif
 

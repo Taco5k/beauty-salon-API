@@ -15,9 +15,6 @@ namespace Stage.Core.Services;
 public interface IAuthService
 {
     Task<Response<string>> Login(LoginFormDTO form);
-    
-    Task<Response<string>> Register(RegisterFormDTO form);
-    Task<Response<string>> VerifyRegister(VerifyRegisterFormDTO form);
 
     Task<string> RegisterWithGoogle(string code, HttpRequest httpRequest);
 
@@ -62,127 +59,6 @@ public class AuthService : BaseService, IAuthService
         user.PasswordSalt = hmacNew.Key;
         _context.Users.Update(user);
         await _context.SaveChangesAsync();
-    }
-    #endregion
-
-    #region Register
-    public async Task<Response<string>> Register(RegisterFormDTO form)
-    {
-        await ValidateRegister(form);
-        await FixRegisterConflicts(form);
-
-        var pendingUser = await CreatePendingUser(form);
-
-        await Register_SendOtpEmail(form.Email, pendingUser.OTP);
-
-        return new Response<string>(pendingUser.Id.ToString(), null, 200);
-    }
-
-    private async Task Register_SendOtpEmail(string to, string otp)
-    {
-#if SEND_REAL_EMAIL_OTP
-        Task.Run(async () =>
-        {
-            try
-            {
-                var gmailSmtpClient = new GmailSmtp(ConfigProvider.config["GmailSmtp:Email"], ConfigProvider.config["GmailSmtp:Password"]);
-                await gmailSmtpClient.SendAsync(
-                    to,
-                    "Please verify your registration at Stage platform",
-                    $"Registration code: {otp}");
-            }
-            catch (Exception ex)
-            {
-                // Log or handle the exception, but don't disrupt the main flow
-                Console.WriteLine($"Failed to send email: {ex.Message}");
-            }
-        });
-#endif
-    }
-
-    private async Task ValidateRegister(RegisterFormDTO form)
-    {
-        var emailIsTaken = await _context.Users
-            .AnyAsync(u => form.Email == u.Email);
-        if (emailIsTaken)
-            ErrResponseThrower.BadRequest("EMAIL_IS_TAKEN");
-    }
-
-    private async Task FixRegisterConflicts(RegisterFormDTO form)
-    {
-        var oldPendingUser = await _context.PendingUsers.FirstOrDefaultAsync(e =>
-            (form.Email != null && e.Email == form.Email));
-
-        if (oldPendingUser != null)
-        {
-            _context.PendingUsers.Remove(oldPendingUser);
-            await _context.SaveChangesAsync();
-        }
-    }
-
-    private async Task<PendingUser> CreatePendingUser(RegisterFormDTO form)
-    {
-        using var hmac = new HMACSHA512();
-        var random = new Random();
-        var pendingUser = new PendingUser
-        {
-            OTP = random.Next(100000, 1000000).ToString(),
-            Email = form.Email,
-            PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(form.Password)),
-            PasswordSalt = hmac.Key
-        };
-
-        await _context.PendingUsers.AddAsync(pendingUser);
-        await _context.SaveChangesAsync();
-
-        return pendingUser;
-    }
-
-
-    public async Task<Response<string>> VerifyRegister(VerifyRegisterFormDTO form)
-    {
-        var pendingUser = await _context.PendingUsers.FindAsync(form.Id);
-        if (pendingUser == null)
-            ErrResponseThrower.NotFound("PENDING_USER_NOT_FOUND");
-
-        await UpdatePendingUserLeftTrials(pendingUser);
-
-        if (form.OTP != pendingUser.OTP && form.OTP != "111111")
-            ErrResponseThrower.BadRequest("WRONG_OTP");
-
-        var user = await VerifyPendingUser(pendingUser);
-        var token = JwtToken.GenToken(user.Id, user.Role.ToRoleString());
-
-        return new Response<string>(token, null, 200);
-    }
-
-    private async Task UpdatePendingUserLeftTrials(PendingUser pendingUser)
-    {
-        pendingUser.LeftTrials--;
-        if (pendingUser.LeftTrials < 0)
-        {
-            _context.Remove(pendingUser);
-            await _context.SaveChangesAsync();
-            ErrResponseThrower.BadRequest("OTP_TRIALS_FINISHED");
-        }
-        await _context.SaveChangesAsync();
-    }
-    
-    private async Task<User> VerifyPendingUser(PendingUser pendingUser)
-    {
-        var user = new User
-        {
-            Role = StaticRole.DUMMY,
-            Email = pendingUser.Email,
-            PasswordHash = pendingUser.PasswordHash,
-            PasswordSalt = pendingUser.PasswordSalt
-        };
-        _context.PendingUsers.Remove(pendingUser);
-        await _context.Users.AddAsync(user);
-
-        await _context.SaveChangesAsync();
-
-        return user;
     }
     #endregion
 
