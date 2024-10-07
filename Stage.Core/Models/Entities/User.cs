@@ -24,7 +24,6 @@ public class User : BaseEntity
     [MaxLength(128)] public string Name { get; set; }
     
     [MaxLength(64)] public string? ProfileImg { get; set; }
-    [MaxLength(64)] public string? CoverImg { get; set; }
     #endregion
 
     #region Many-To-N

@@ -21,7 +21,6 @@ public class UserDTO : BaseDTO
     
     public string? Name { get; set; }
     public string? ProfileImg { get; set; }
-    public string? CoverImg { get; set; }
     #endregion
 
     #region Manual
@@ -54,7 +53,6 @@ public class UserFormDTO : BaseFormDTO
     public string Name { get; set; }
     
     [MaxLength(64)] public string? ProfileImg { get; set; }
-    [MaxLength(64)] public string? CoverImg { get; set; }
 }
 public class UserFormValidator : AbstractValidator<UserFormDTO>
 {
@@ -76,7 +74,6 @@ public class UserUpdateDTO : BaseUpdateDTO
     [MaxLength(128)] public string? Name { get; set; }
     
     [MaxLength(64)] public string? ProfileImg { get; set; }
-    [MaxLength(64)] public string? CoverImg { get; set; }
 }
 
 public class UserFilterDTO : BaseFilter
