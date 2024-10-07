@@ -5,6 +5,7 @@ using Stage.Core.Models.DTOs;
 using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
+using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
@@ -77,6 +78,7 @@ public class CustomersController : BaseController
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
 	{
 		form.CreatorId = CurId;
+		form.CreationType = CustomerCreationType.NORMAL_CRUD;
 		return Ok(await _customersService.Create(form));
 	}
 

@@ -1,0 +1,47 @@
+using System.Collections;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Stage.Core.Models.Entities;
+
+public class Reservation : BaseEntity
+{
+    #region One-To-N
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public User? Creator { get; set; }
+    public Guid? CreatorId { get; set; }
+    
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Customer? Customer { get; set; }
+    public Guid? CustomerId { get; set; }
+    #endregion
+    
+    #region Functional
+    public ReservationState State { get; set; }
+    
+    public DateTime DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+    #endregion
+    
+    #region Non-Functional
+
+    [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
+
+    #endregion
+
+    #region Many-To-N
+
+    public ICollection<ReservationLog> Logs { get; set; } = new List<ReservationLog>();
+
+    #endregion
+}
+
+public enum ReservationState
+{
+    PENDING = 0,
+    WAITING = 2,
+    PROCESSING = 4,
+    
+    DONE = 100,
+    CANCELED = 102
+}

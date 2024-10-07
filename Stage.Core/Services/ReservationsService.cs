@@ -1,0 +1,144 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Models.DTOs;
+using Stage.Core.Data;
+using Stage.Core.Extensions;
+using Stage.Core.Helpers;
+using Stage.Core.Models.Entities;
+
+namespace Stage.Core.Services;
+
+public interface IReservationsService
+{
+	Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter);
+	Task<Response<ReservationDTO>> GetById(Guid id);
+	Task<Response<ReservationDTO>> Create(ReservationFormDTO form);
+	Task Update(ReservationUpdateDTO update);
+	Task Delete(Guid id);
+
+	Task Act(ReservationActionForm actionForm);
+}
+
+public class ReservationsService : BaseService, IReservationsService
+{
+	public ReservationsService(MasterDbContext context, IMapper mapper) : base(context, mapper)
+	{
+	}
+
+	#region CRUDs
+
+	public async Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter)
+	{
+		var reservations = await _context.Reservations
+			.WhereBaseFilter(filter)
+			
+			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
+			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
+			
+			.Where(e => filter.State == null || e.State == filter.State)
+
+			.Where(e => filter.MinDateStart == null || e.DateStart >= filter.MinDateStart)
+			.Where(e => filter.MaxDateStart == null || e.DateStart <= filter.MaxDateStart)
+
+			.Where(e => filter.MinDateEnd == null || e.DateEnd >= filter.MinDateEnd)
+			.Where(e => filter.MaxDateEnd == null || e.DateEnd <= filter.MaxDateEnd)
+			
+			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
+			.ThenBy(e => filter.SortByEnd ? e.DateEnd : DateTime.MinValue)
+
+			.OrderByCreationDate()
+			.ProjectTo<ReservationDTO>(_mapper.ConfigurationProvider)
+			.Paginate(filter);
+
+		return new Response<PagedList<ReservationDTO>>(reservations, null, 200);
+	}
+
+	public async Task<Response<ReservationDTO>> GetById(Guid id)
+	{
+		var dto = await _context.GetByIdOrException<Reservation, ReservationDTO>(id);
+		return new Response<ReservationDTO>(dto, null, 200);
+	}
+
+	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form)
+	{
+		if (form.NewCustomer != null)
+		{
+			form.NewCustomer.CreationType = CustomerCreationType.BY_ANOTHER_FORM;
+			var newCustomer = await _context.CreateWithMapper<Customer, CustomerDTO>(form.NewCustomer, _mapper);
+			form.CustomerId = newCustomer.Id;
+		}
+		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
+		
+
+		var dto = await _context.CreateWithMapper<Reservation, ReservationDTO>(form, _mapper);
+
+		await ReservationLog.Capture(dto.Id, form.CreatorId, _context);
+		
+		return new Response<ReservationDTO>(dto, null, 200);
+	}
+
+	public async Task Update(ReservationUpdateDTO update)
+	{
+		#region Stupid validation
+		var res = await _context.GetByIdOrException<Reservation>(update.Id, "NOT_FOUND");
+		_mapper.Map(update,res);
+		if (res.DateEnd != null && res.DateEnd < res.DateStart)
+			ErrResponseThrower.BadRequest("Reservation end date must be greater or equal to its start date");
+		#endregion
+		
+		await _context.UpdateWithMapperOrException<Reservation, ReservationUpdateDTO>(update, _mapper);
+	}
+
+	public async Task Delete(Guid id) =>
+		await _context.SoftDeleteOrException<Reservation>(id);
+
+	#endregion
+
+	public async Task Act(ReservationActionForm actionForm)
+	{
+		var reservation = await _context.GetByIdOrException<Reservation>(actionForm.Id, "RESERVATION_NOT_FOUND");
+		if (actionForm.Action == ReservationAction.CANCEL)
+		{
+			if (reservation.State != ReservationState.PENDING)
+				ErrResponseThrower.BadRequest("This reservation is not pending");
+
+			reservation.State = ReservationState.CANCELED;
+			_context.Update(reservation);
+			await _context.SaveChangesAsync();
+		}
+		else if (actionForm.Action == ReservationAction.SET_WAITING)
+		{
+			if (reservation.State != ReservationState.PENDING)
+				ErrResponseThrower.BadRequest("This reservation is not pending");
+
+			reservation.State = ReservationState.WAITING;
+			_context.Update(reservation);
+			await _context.SaveChangesAsync();
+		}
+		else if (actionForm.Action == ReservationAction.SET_PROCESSING)
+		{
+			if (reservation.State != ReservationState.PENDING && reservation.State != ReservationState.WAITING)
+				ErrResponseThrower.BadRequest("This reservation is not pending nor waiting");
+
+			reservation.State = ReservationState.PROCESSING;
+			_context.Update(reservation);
+			await _context.SaveChangesAsync();
+		}
+		else if (actionForm.Action == ReservationAction.SET_DONE)
+		{
+			if (reservation.State == ReservationState.CANCELED)
+				ErrResponseThrower.BadRequest("This reservation is canceled");
+
+			reservation.State = ReservationState.DONE;
+			_context.Update(reservation);
+			await _context.SaveChangesAsync();
+		}
+		else
+		{
+			ErrResponseThrower.InternalServerErr("This action is not implemented yet");
+		}
+		
+		await ReservationLog.Capture(reservation.Id, actionForm.ActorId, _context);
+	}
+}

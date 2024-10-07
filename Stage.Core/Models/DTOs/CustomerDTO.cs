@@ -27,9 +27,10 @@ public class CustomerDTO : BaseDTO
     #endregion
 } 
 
-public class CustomerDTOSimplified : BaseDTO
+public class CustomerDTOSimplified
 {
-    #region Auto
+    public Guid? Id { get; set; }
+    
     public string? Name { get; set; }
     
     public string? Phone { get; set; }
@@ -37,14 +38,14 @@ public class CustomerDTOSimplified : BaseDTO
     public string? Email { get; set; }
     
     public string? Notes { get; set; }
-    #endregion
-    
-    #region Manual
-    #endregion
 } 
 
 public class CustomerFormDTO : BaseFormDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public CustomerCreationType CreationType { get; set; }
+    
     [JsonIgnore]
     [BindNever]
     public Guid CreatorId { get; set; }
@@ -53,14 +54,17 @@ public class CustomerFormDTO : BaseFormDTO
     [StringLength(128, MinimumLength = 2)]
     public string Name { get; set; }
     
-    [StringLength(16)]
+    [MaxLength(16)]
     public string? Phone { get; set; }
     
     [StringLength(64, MinimumLength = 5)]
     public string? Email { get; set; }
     
-    [StringLength(1024)]
+    [MaxLength(1024)]
     public string? Notes { get; set; }
+    
+    [MaxLength(128)]
+    public string? Img { get; set; }
 }
 
 public class CustomerUpdateDTO : BaseUpdateDTO
@@ -76,6 +80,9 @@ public class CustomerUpdateDTO : BaseUpdateDTO
     
     [StringLength(1024)]
     public string? Notes { get; set; }
+
+    [MaxLength(128)]
+    public string Img { get; set; }
 }
 
 public class CustomerFilter : BaseFilter

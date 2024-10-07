@@ -44,6 +44,10 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
+                    b.Property<string>("Img")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -66,7 +70,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CreatorId");
 
-                    b.ToTable("Customers");
+                    b.ToTable("Customers", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
@@ -108,7 +112,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employees", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
@@ -164,7 +168,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("NotifierId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Permission", b =>
@@ -201,7 +205,89 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("Permissions");
+                    b.ToTable("Permissions", (string)null);
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DateEnd")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("DateStart")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string[]>("Notes")
+                        .HasMaxLength(32)
+                        .HasColumnType("text[]");
+
+                    b.Property<int>("State")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("Reservations", (string)null);
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.ReservationLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ActorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("ReservationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("State")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("ReservationId");
+
+                    b.ToTable("ReservationLogs", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>
@@ -228,7 +314,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Roles");
+                    b.ToTable("Roles", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.SystemSettings", b =>
@@ -271,7 +357,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettingses");
+                    b.ToTable("SystemSettingses", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.User", b =>
@@ -326,7 +412,7 @@ namespace Stage.Core.Data.Migrations
                         .IsUnique()
                         .HasFilter("\"Email\" IS NOT NULL");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
@@ -361,6 +447,52 @@ namespace Stage.Core.Data.Migrations
                     b.HasOne("Stage.Core.Models.Entities.Role", null)
                         .WithMany("Permissions")
                         .HasForeignKey("RoleId");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Stage.Core.Models.Entities.Customer", "Customer")
+                        .WithMany("Reservations")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Creator");
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.ReservationLog", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.User", "Actor")
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.Reservation", "Reservation")
+                        .WithMany("Logs")
+                        .HasForeignKey("ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Actor");
+
+                    b.Navigation("Reservation");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
+                {
+                    b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
+                {
+                    b.Navigation("Logs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>

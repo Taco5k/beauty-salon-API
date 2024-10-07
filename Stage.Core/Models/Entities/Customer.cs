@@ -27,9 +27,13 @@ public class Customer : BaseEntity
 
     [MaxLength(1024)]
     public string? Notes { get; set; }
+
+    [MaxLength(128)]
+    public string? Img { get; set; }
     #endregion
     
     #region Many-To-N
+    public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
     #endregion
 }
 

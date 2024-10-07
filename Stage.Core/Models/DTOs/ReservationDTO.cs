@@ -1,0 +1,102 @@
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using FluentValidation;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Stage.Core.Models.Entities;
+
+namespace Stage.Core.Models.DTOs;
+
+public class ReservationDTO : BaseDTO
+{
+    #region Auto
+    public UserDTOSimplified Creator { get; set; }
+
+    public CustomerDTOSimplified Customer { get; set; }
+
+    public DateTime? DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+
+    public List<string>? Notes { get; set; }
+    #endregion
+    
+    #region Manual
+    #endregion
+} 
+
+public class ReservationFormDTO : BaseFormDTO
+{
+    [JsonIgnore]
+    [BindNever]
+    public Guid CreatorId { get; set; }
+    
+    public Guid? CustomerId { get; set; }
+    public CustomerFormDTO? NewCustomer { get; set; }
+    
+    [Required]
+    public DateTime DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+
+    [MaxLength(32)]
+    public List<string>? Notes { get; set; }
+}
+
+public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
+{
+    public ReservationFormValidator()
+    {
+        RuleFor(e => e.NewCustomer)
+            .NotNull().NotEmpty()
+            .When(e => e.CustomerId == null);
+        RuleFor(e => e.DateEnd)
+            .GreaterThanOrEqualTo(e => e.DateStart)
+            .When(e => e.DateEnd != null);
+    }
+}
+
+public class ReservationUpdateDTO : BaseUpdateDTO
+{
+    public DateTime? DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+    
+    [MaxLength(32)]
+    public List<string>? Notes { get; set; }
+}
+
+public class ReservationFilter : BaseFilter
+{
+    public Guid? CreatorId { get; set; }
+    public Guid? CustomerId { get; set; }
+
+    public ReservationState? State { get; set; }
+    
+    public DateTime? MinDateStart { get; set; }
+    public DateTime? MaxDateStart { get; set; }
+    
+    public DateTime? MinDateEnd { get; set; }
+    public DateTime? MaxDateEnd { get; set; }
+
+    #region Sorting
+    public bool SortByStartDate { get; set; }
+    public bool SortByEnd { get; set; }
+    #endregion
+}
+
+public class ReservationActionForm
+{
+    [JsonIgnore]
+    [BindNever]
+    public Guid Id { get; set; }
+
+    [JsonIgnore]
+    [BindNever]
+    public Guid ActorId { get; set; }
+    
+    public ReservationAction Action { get; set; }
+}
+public enum ReservationAction
+{
+    CANCEL = 0,
+    SET_WAITING = 2,
+    SET_PROCESSING = 4,
+    SET_DONE = 6
+}

@@ -1,0 +1,152 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Stage.Core.Models.DTOs;
+using Stage.Core.ActionFilters;
+using Stage.Core.Helpers;
+using Stage.Core.Services;
+
+namespace Stage.Core.Controllers;
+
+/// <summary>
+/// Basic cruds and OPS
+/// </summary>
+public class ReservationsController : BaseController
+{
+	private readonly IReservationsService _reservationsService;
+
+	public ReservationsController(IReservationsService reservationsService)
+	{
+		_reservationsService = reservationsService;
+	}
+	
+	#region CRUDs
+    /// <summary>
+    /// Retrieves a paged list
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+    /// </remarks>
+	[Authorize]
+	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
+	[HttpGet]
+	public async Task<ActionResult<Response<PagedList<ReservationDTO>>>> GetAll([FromQuery] ReservationFilter filter) =>
+		Ok(await _reservationsService.GetAll(filter));
+
+    /// <summary>
+    /// Retrieves a single instance by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+    /// </remarks>
+	[Authorize]
+	[HttpGet("{id}")]
+	public async Task<ActionResult<Response<ReservationDTO>>> GetById(Guid id) =>
+		Ok(await _reservationsService.GetById(id));
+
+	/// <summary>
+	/// Creates a new instance
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	///
+	/// Notes:
+	/// - `newCustomer` is required when `customerId` is null.
+	/// - `dateEnd` must be greater or equal to `dateStart`.
+    ///
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+	/// </remarks>
+	[Authorize]
+	[HttpPost]
+	public async Task<ActionResult<Response<ReservationDTO>>> Create([FromBody] ReservationFormDTO form)
+	{
+		form.CreatorId = CurId;
+		if (form.NewCustomer != null)
+			form.NewCustomer.CreatorId = CurId;
+		return Ok(await _reservationsService.Create(form));
+	}
+
+    /// <summary>
+    /// Updates an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    ///
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+    /// </remarks>
+	[HttpPut("{id}")]
+	[ProducesResponseType(204)]
+	[ProducesResponseType(404)]
+	public async Task<IActionResult> Update([FromBody] ReservationUpdateDTO update, Guid id)
+	{
+		update.Id = id;
+		await _reservationsService.Update(update);
+		
+		return Ok();
+	}
+	#endregion
+
+	/// <summary>
+	/// Act upon a reservation, e.g. canceling it
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// 
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+    ///
+    /// Action:
+    /// - CANCEL = 0
+    /// - SET_WAITING = 2
+    /// - SET_PROCESSING = 4
+    /// - SET_DONE = 6
+	/// </remarks>
+	[Authorize]
+	[HttpPut("{id}/act")]
+	public async Task<IActionResult> Act(Guid id, [Required] ReservationActionForm actionForm)
+	{
+		actionForm.Id = id;
+		actionForm.ActorId = CurId;
+		await _reservationsService.Act(actionForm);
+		return Ok();
+	}
+}

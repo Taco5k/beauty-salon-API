@@ -22,6 +22,8 @@ public class MasterDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     
     //{{INSERTION_POINT}}  
+    public DbSet<ReservationLog> ReservationLogs { get; set; }
+    public DbSet<Reservation> Reservations { get; set; }
     public DbSet<Employee> Employees { get; set; }
     public DbSet<Customer> Customers { get; set; }
     public DbSet<SystemSettings> SystemSettingses { get; set; }
@@ -57,6 +59,7 @@ public class MasterDbContext : DbContext
 //  Content    => MaxLength(1024) (Long content)
 //  Description    => MaxLength(1024)
 //  Notes    => MaxLength(1024)
+//  Array of notes  =>  MaxLength(32)
 
 //  Attachment    => MaxLength(128)
 //  Attachments    => MaxLength(32)

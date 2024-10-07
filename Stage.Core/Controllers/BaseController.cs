@@ -5,7 +5,7 @@ using Stage.Core.ActionFilters;
 namespace Stage.Core.Controllers;
 
 [TypeFilter(typeof(ModelValidationActionFilter))]
-[TypeFilter(typeof(AdminDynamicAuthActionFilter))]
+//[TypeFilter(typeof(AdminDynamicAuthActionFilter))]
 [Route("api/[controller]")]
 [ApiController]
 public class BaseController : ControllerBase

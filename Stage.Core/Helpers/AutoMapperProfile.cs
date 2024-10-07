@@ -12,6 +12,7 @@ public class AutoMapperProfile : Profile
     public AutoMapperProfile()
     {
         CreateMap<User, UserDTO>();
+        CreateMap<User, UserDTOSimplified>();
         CreateMap<UserFormDTO, User>()
             .ForMember(dest => dest.PasswordHash, opt => opt.MapFrom((src, dest) => 
             {
@@ -27,12 +28,20 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<ReservationLog,ReservationLogDTO>();
+        
+        CreateMap<Reservation,ReservationDTO>();
+        CreateMap<ReservationFormDTO,Reservation>();
+        CreateMap<ReservationUpdateDTO,Reservation>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<Employee,EmployeeDTO>();
         CreateMap<EmployeeFormDTO,Employee>();
         CreateMap<EmployeeUpdateDTO,Employee>()
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<Customer,CustomerDTO>();
+        CreateMap<Customer,CustomerDTOSimplified>();
         CreateMap<CustomerFormDTO,Customer>();
         CreateMap<CustomerUpdateDTO,Customer>()
             .IgnoreNullAndEmptyGuids();
