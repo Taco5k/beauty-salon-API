@@ -30,7 +30,7 @@ public class UserDTO : BaseDTO
 
 public class UserFormDTO : BaseFormDTO
 {
-    [Required] public StaticRole StaticRole { get; set; }
+    [Required] public StaticRole Role { get; set; }
     
     [JsonIgnore]
     [BindNever]

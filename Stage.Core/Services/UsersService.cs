@@ -51,6 +51,9 @@ public class UsersService : BaseService, IUsersService
     public async Task<Response<UserDTO>> Create(UserFormDTO form)
     {
         await _context.EnsureUserEmailIsUnique(form.Email);
+        
+        if (form.Role == StaticRole.SUPER_ADMIN)
+            ErrResponseThrower.BadRequest("You can't create other super admins");
 
         var dto = await _context.CreateWithMapper<User, UserDTO>(form, _mapper);
         return new Response<UserDTO>(dto, null, 200);
