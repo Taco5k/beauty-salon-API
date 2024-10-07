@@ -1,5 +1,6 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
 using Stage.Core.Extensions;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
@@ -66,7 +67,11 @@ public class UsersService : BaseService, IUsersService
 
     public async Task Delete(Guid id)
     {
-        var user = await _context.GetByIdOrException<User>(id);
-        await user.Delete(_context);
+        var userIsSuperAdmin = await _context.Users
+            .AnyAsync(e => e.Id == id && e.Role == StaticRole.SUPER_ADMIN);
+        if (userIsSuperAdmin)
+            ErrResponseThrower.BadRequest("Deleting super admins is not premitted");
+        
+	    await _context.SoftDeleteOrException<User>(id);
     }
 }
