@@ -31,13 +31,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - DUMMY = 6.
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
     /// </remarks>
     [TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
     [Authorize]
@@ -54,13 +54,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
     /// </remarks>
     [Authorize]
     [HttpGet("{id}")]
@@ -76,13 +76,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0.
+    /// - ADMIN = 10.
+    /// - DUMMY = 69.
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0.
+    /// - NORMAL_CRUD = 2.
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPost]
@@ -97,6 +97,17 @@ public class UsersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    /// 
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// - SUPER_ADMIN = 0.
+    /// - ADMIN = 10.
+    /// - DUMMY = 69.
+    /// 
+    /// User Creation Type:
+    /// - SEEDED = 0.
+    /// - NORMAL_CRUD = 2.
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPut("{id}")]
@@ -115,13 +126,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpDelete("{id}")]
@@ -143,13 +154,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
     /// </remarks>
     [Authorize]
     [HttpGet("current")]
@@ -169,13 +180,13 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// SUPER_ADMIN = 0
-    /// ADMIN = 10
-    /// DUMMY = 69
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
-    /// SEEDED = 0
-    /// NORMAL_CRUD = 2
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
     /// </remarks>
     [HttpPut("current")]
     public async Task<ActionResult<Response<UserDTO>>> UpdateCurrent([FromBody] UserUpdateDTO update)
