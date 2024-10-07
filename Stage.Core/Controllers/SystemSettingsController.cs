@@ -43,7 +43,6 @@ public class SystemSettingsController : BaseController
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([FromBody] SystemSettingsUpdateDTO update)
 	{
 		await _systemSettingsesService.Update(update);
-		
 		return Ok();
 	}
 	#endregion

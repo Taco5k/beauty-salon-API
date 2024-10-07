@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using FluentValidation;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
@@ -8,6 +10,8 @@ public class UserDTO : BaseDTO
 {
     #region Auto
     public StaticRole? Role { get; set; }
+
+    public UserCreationType? UserCreationType { get; set; }
     
     
     public string? Email { get; set; }
@@ -27,6 +31,10 @@ public class UserDTO : BaseDTO
 public class UserFormDTO : BaseFormDTO
 {
     [Required] public StaticRole StaticRole { get; set; }
+    
+    [JsonIgnore]
+    [BindNever]
+    public UserCreationType CreationType { get; set; }
 
     
     [EmailAddress] 

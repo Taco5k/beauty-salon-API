@@ -50,9 +50,32 @@ public class Seeder
             var user = new User
             {
                 StaticRole = StaticRole.SUPER_ADMIN,
+                CreationType = UserCreationType.SEEDED,
                 Email = email,
                 Phone = "+96477882233",
                 Name = "Mohammed Thaier",
+            };
+
+            using var hmac = new HMACSHA512();
+            user.PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes("string"));
+            user.PasswordSalt = hmac.Key;
+
+            await _masterDbContext.Users.AddAsync(user);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+    
+    public async Task SeedAdmin(string email)
+    {
+        if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
+        {
+            var user = new User
+            {
+                StaticRole = StaticRole.ADMIN,
+                CreationType = UserCreationType.SEEDED,
+                Email = email,
+                Phone = "+96461021",
+                Name = "Khalid Waleed",
             };
 
             using var hmac = new HMACSHA512();

@@ -51,8 +51,11 @@ public class UsersController : BaseController
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPost]
-    public async Task<ActionResult<Response<UserDTO>>> Create([FromBody] UserFormDTO form) =>
-        Ok(await _usersService.Create(form));
+    public async Task<ActionResult<Response<UserDTO>>> Create([FromBody] UserFormDTO form)
+    {
+        form.CreationType = UserCreationType.NORMAL_CRUD;
+        return Ok(await _usersService.Create(form));
+    }
 
     /// <summary>
     /// Updates an instance determined by its ID

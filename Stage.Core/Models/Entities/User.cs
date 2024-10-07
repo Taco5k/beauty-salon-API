@@ -14,6 +14,10 @@ public class User : BaseEntity
     [JsonIgnore] public byte[] PasswordSalt { get; set; }
     #endregion
 
+    #region Functional
+    public UserCreationType CreationType { get; set; }
+    #endregion
+
     #region Non-Functional
     [MaxLength(16)] public string? Phone { get; set; }
     
@@ -36,4 +40,10 @@ public enum StaticRole
     DUMMY = 69,
     
     RECEPTIONIST = 100
+}
+
+public enum UserCreationType
+{
+    SEEDED = 0,
+    NORMAL_CRUD = 2
 }

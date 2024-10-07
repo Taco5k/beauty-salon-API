@@ -110,8 +110,11 @@ using (var scope = app.Services.CreateScope())
 {
     var dataContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
     var seeder = new Seeder(dataContext);
-    
+
+    #region Users
     await seeder.SeedSuperAdmin("sa@example.com");
+    await seeder.SeedAdmin("a@example.com");
+    #endregion
 
     await seeder.SeedDummyCustomers();
     await seeder.SeedDummyEmployees();
