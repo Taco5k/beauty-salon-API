@@ -361,7 +361,7 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
-                    b.Property<int>("StaticRole")
+                    b.Property<int>("Role")
                         .HasColumnType("integer");
 
                     b.Property<DateTime?>("UpdatedAt")
