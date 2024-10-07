@@ -11,7 +11,7 @@ public class UserDTO : BaseDTO
     #region Auto
     public StaticRole? Role { get; set; }
 
-    public UserCreationType? UserCreationType { get; set; }
+    public UserCreationType? CreationType { get; set; }
     
     
     public string? Email { get; set; }
