@@ -41,7 +41,7 @@ public class AuthService : BaseService, IAuthService
         if (!user.PasswordHash.SequenceEqual(dtoHash))
             ErrResponseThrower.Unauthorized();
 
-        var token = JwtToken.GenToken(user.Id, user.StaticRole.ToRoleString());
+        var token = JwtToken.GenToken(user.Id, user.Role.ToRoleString());
         _context.Update(user);
         await _context.SaveChangesAsync();
             
@@ -151,7 +151,7 @@ public class AuthService : BaseService, IAuthService
             ErrResponseThrower.BadRequest("WRONG_OTP");
 
         var user = await VerifyPendingUser(pendingUser);
-        var token = JwtToken.GenToken(user.Id, user.StaticRole.ToRoleString());
+        var token = JwtToken.GenToken(user.Id, user.Role.ToRoleString());
 
         return new Response<string>(token, null, 200);
     }
@@ -172,7 +172,7 @@ public class AuthService : BaseService, IAuthService
     {
         var user = new User
         {
-            StaticRole = StaticRole.DUMMY,
+            Role = StaticRole.DUMMY,
             Email = pendingUser.Email,
             PasswordHash = pendingUser.PasswordHash,
             PasswordSalt = pendingUser.PasswordSalt

@@ -6,7 +6,7 @@ namespace Stage.Core.Models.Entities;
 public class User : BaseEntity
 {
     #region Auth
-    public StaticRole StaticRole { get; set; }
+    public StaticRole Role { get; set; }
     
     [MaxLength(320)] public string? Email { get; set; }
     

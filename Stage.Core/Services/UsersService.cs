@@ -29,7 +29,7 @@ public class UsersService : BaseService, IUsersService
         var users = await _context.Users
             .WhereBaseFilter(filter)
             
-            .Where(e => filter.Role == null || e.StaticRole == filter.Role)
+            .Where(e => filter.Role == null || e.Role == filter.Role)
             
             .Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email))
             .Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name))

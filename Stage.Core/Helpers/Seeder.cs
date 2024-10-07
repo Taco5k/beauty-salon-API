@@ -49,7 +49,7 @@ public class Seeder
         {
             var user = new User
             {
-                StaticRole = StaticRole.SUPER_ADMIN,
+                Role = StaticRole.SUPER_ADMIN,
                 CreationType = UserCreationType.SEEDED,
                 Email = email,
                 Phone = "+96477882233",
@@ -71,7 +71,7 @@ public class Seeder
         {
             var user = new User
             {
-                StaticRole = StaticRole.ADMIN,
+                Role = StaticRole.ADMIN,
                 CreationType = UserCreationType.SEEDED,
                 Email = email,
                 Phone = "+96461021",

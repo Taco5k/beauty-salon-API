@@ -35,7 +35,7 @@ public class OneSignalNotificationsService : INotificationsService
     public async Task Send(NotificationForm form)
     {
         form.NotifiersIds.AddRange(await _context.Users
-            .Where(e => form.RolesToIncludeAllTheirUsers.Contains(e.StaticRole))
+            .Where(e => form.RolesToIncludeAllTheirUsers.Contains(e.Role))
             .Select(e => e.Id)
             .ToListAsync());
         
