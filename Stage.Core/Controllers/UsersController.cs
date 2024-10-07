@@ -25,9 +25,22 @@ public class UsersController : BaseController
     /// <summary>
     /// Retrieves a paged list
     /// </summary>
-    /// Required Roles: `Super Admin` `Admin`
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
+    /// </remarks>
     [TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-    [Authorize(Roles = "super-admin")]
+    [Authorize]
     [HttpGet]
     public async Task<ActionResult<Response<PagedList<UserDTO>>>> GetAll([FromQuery] UserFilterDTO filter) =>
         Ok(await _usersService.GetAll(filter));
@@ -37,6 +50,17 @@ public class UsersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
     /// </remarks>
     [Authorize]
     [HttpGet("{id}")]
@@ -48,6 +72,17 @@ public class UsersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPost]
@@ -76,8 +111,19 @@ public class UsersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
     /// </remarks>
-    [Authorize(Roles = "super-admin")]
+    [Authorize(Roles = "super-admin,admin")]
     [HttpDelete("{id}")]
     [ProducesResponseType(200)]
     public async Task<IActionResult> Delete(Guid id)
@@ -93,6 +139,17 @@ public class UsersController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
     /// </remarks>
     [Authorize]
     [HttpGet("current")]
@@ -108,6 +165,17 @@ public class UsersController : BaseController
     /// Notes:
     /// - `email` if enforced to be null.
     /// - `phone` if enforced to be null.
+    ///
+    /// Enums
+    /// ---
+    /// Static Role:
+    /// SUPER_ADMIN = 0
+    /// ADMIN = 10
+    /// DUMMY = 69
+    /// 
+    /// User Creation Type:
+    /// SEEDED = 0
+    /// NORMAL_CRUD = 2
     /// </remarks>
     [HttpPut("current")]
     public async Task<ActionResult<Response<UserDTO>>> UpdateCurrent([FromBody] UserUpdateDTO update)

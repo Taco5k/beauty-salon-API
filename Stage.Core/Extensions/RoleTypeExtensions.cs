@@ -15,9 +15,6 @@ public static class RoleTypeExtensions
                 return "admin";
             case StaticRole.DUMMY:
                 return "dummy";
-            
-            case StaticRole.RECEPTIONIST:
-                return "receptionist";
             default:
                 ErrResponseThrower.BadRequest("");
                 throw new NotImplementedException();

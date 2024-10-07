@@ -37,11 +37,8 @@ public enum StaticRole
 {
     SUPER_ADMIN = 0,
     ADMIN = 10,
-    DUMMY = 69,
-    
-    RECEPTIONIST = 100
+    DUMMY = 69
 }
-
 public enum UserCreationType
 {
     SEEDED = 0,
