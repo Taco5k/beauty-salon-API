@@ -23,6 +23,21 @@ namespace Stage.Core.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ItemItemTag", b =>
+                {
+                    b.Property<Guid>("ItemsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TagsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ItemsId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("ItemItemTag");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.Property<Guid>("Id")
@@ -163,6 +178,38 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("CreatorId");
 
                     b.ToTable("Items");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.ToTable("ItemTags");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
@@ -465,6 +512,21 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("ItemItemTag", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Item", null)
+                        .WithMany()
+                        .HasForeignKey("ItemsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.ItemTag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
@@ -476,6 +538,16 @@ namespace Stage.Core.Data.Migrations
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Creator");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
                         .WithMany()

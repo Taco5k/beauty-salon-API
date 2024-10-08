@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using AutoMapper;
+using Stage.Core.Data;
 using Stage.Core.Extensions;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
@@ -28,10 +29,28 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
-        CreateMap<Item,ItemDTO>();
-        CreateMap<ItemFormDTO,Item>();
-        CreateMap<ItemUpdateDTO,Item>()
+        CreateMap<ItemTag,ItemTagDTO>();
+        CreateMap<ItemTag,ItemTagDTOSimplified>();
+        CreateMap<ItemTagFormDTO,ItemTag>();
+        CreateMap<ItemTagUpdateDTO,ItemTag>()
             .IgnoreNullAndEmptyGuids();
+        
+        CreateMap<Item,ItemDTO>();
+        CreateMap<ItemFormDTO, Item>()
+            .ForMember(
+                dest => dest.Tags,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
+                        : new List<ItemTag>()));
+        CreateMap<ItemUpdateDTO, Item>()
+            .IgnoreNullAndEmptyGuids()
+            .ForMember(
+                dest => dest.Tags,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
+                        : new List<ItemTag>()));
         
         CreateMap<ReservationLog,ReservationLogDTO>();
         

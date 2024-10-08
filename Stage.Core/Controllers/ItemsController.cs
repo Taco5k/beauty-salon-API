@@ -82,7 +82,7 @@ public class ItemsController : BaseController
 	}
 
     /// <summary>
-    /// Updates an instance determined by its ID
+    /// NOT IMPLEMENTED YET DON'T USE IT Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`

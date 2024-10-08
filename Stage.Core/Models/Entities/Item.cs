@@ -30,6 +30,7 @@ public class Item : BaseEntity
     #endregion
 
     #region Many-To-N
+    public ICollection<ItemTag> Tags { get; set; }
     #endregion
 }
 

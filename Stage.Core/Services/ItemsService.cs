@@ -51,13 +51,21 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task<Response<ItemDTO>> Create(ItemFormDTO form)
 	{
-	    var dto = await _context.CreateWithMapper<Item,ItemDTO>(form, _mapper);
+		await _context.EnsureEntitiesIdsExists<ItemTag>(form.TagsIds, "Item tag id not found");
+		
+	    //var dto = await _context.CreateWithMapper<Item,ItemDTO>(form, _mapper);
+	    var entity = _mapper.Map<Item>(form, opts => opts.Items["DbContext"] = _context);
+	    await _context.Items.AddAsync(entity);
+	    await _context.SaveChangesAsync();
 
+	    var dto = await _context.GetById<Item, ItemDTO>(entity.Id);
 		return new Response<ItemDTO>(dto, null, 200);
 	}
 
 	public async Task Update(ItemUpdateDTO update)
 	{
+		throw new NotImplementedException();
+		//_mapper.Map<>()
 	    await _context.UpdateWithMapperOrException<Item,ItemUpdateDTO>(update, _mapper);
 	}
 

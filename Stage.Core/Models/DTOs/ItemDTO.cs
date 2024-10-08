@@ -19,9 +19,12 @@ public class ItemDTO : BaseDTO
     
     public string? Img { get; set; }
     public List<string>? Imgs { get; set; }
+
+    public List<ItemTagDTOSimplified> Tags { get; set; }
     #endregion
-    
+
     #region Manual
+
     #endregion
 } 
 
@@ -50,6 +53,9 @@ public class ItemFormDTO : BaseFormDTO
     public string? Img { get; set; }
     [MaxLength(32)]
     public List<string>? Imgs { get; set; }
+
+
+    public List<Guid>? TagsIds { get; set; } = new List<Guid>();
 }
 
 public class ItemUpdateDTO : BaseUpdateDTO
@@ -66,6 +72,8 @@ public class ItemUpdateDTO : BaseUpdateDTO
      public string? Img { get; set; }
      [MaxLength(32)]
      public List<string>? Imgs { get; set; }
+
+     public List<Guid>? TagsIds { get; set; }
 }
 
 public class ItemFilter : BaseFilter
