@@ -79,6 +79,7 @@ public static class AppServicesExtensions
         services.AddScoped<IRolesService, RolesService>();
         
         //{{INSERTION_POINT}}
+        services.AddScoped<IItemsService, ItemsService>();
         services.AddScoped<IReservationLogsService, ReservationLogsService>();
         services.AddScoped<IReservationsService, ReservationsService>();
         services.AddScoped<ICustomersService, CustomersService>();

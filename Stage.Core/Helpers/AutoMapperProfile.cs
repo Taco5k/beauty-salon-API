@@ -28,6 +28,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<Item,ItemDTO>();
+        CreateMap<ItemFormDTO,Item>();
+        CreateMap<ItemUpdateDTO,Item>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<ReservationLog,ReservationLogDTO>();
         
         CreateMap<Reservation,ReservationDTO>();
