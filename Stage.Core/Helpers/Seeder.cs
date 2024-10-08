@@ -135,7 +135,7 @@ public class Seeder
                 Img = "string.jpg",
 
                 Name = e,
-                Price = random.Next()
+                Price = random.Next(250, 250_000)
             });
             await _masterDbContext.AddRangeAsync(newItems);
             await _masterDbContext.SaveChangesAsync();
