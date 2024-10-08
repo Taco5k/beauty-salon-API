@@ -5,6 +5,7 @@ using Stage.Core.Models.DTOs;
 using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
+using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
@@ -27,6 +28,13 @@ public class ItemsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0,
+    /// - NORMAL_CURD = 2,
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -39,6 +47,13 @@ public class ItemsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0,
+    /// - NORMAL_CURD = 2,
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ItemDTO>>> GetById(Guid id) =>
@@ -49,12 +64,20 @@ public class ItemsController : BaseController
 	/// </summary>
 	/// <remarks>
 	/// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0,
+    /// - NORMAL_CURD = 2,
+    /// - BY_ANOTHER_FORM = 4
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ItemDTO>>> Create([FromBody] ItemFormDTO form)
 	{
 		form.CreatorId = CurId;
+		form.CreationType = ItemCreationType.NORMAL_CURD;
 		return Ok(await _itemsService.Create(form));
 	}
 
@@ -63,6 +86,13 @@ public class ItemsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0,
+    /// - NORMAL_CURD = 2,
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -81,6 +111,13 @@ public class ItemsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0,
+    /// - NORMAL_CURD = 2,
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]

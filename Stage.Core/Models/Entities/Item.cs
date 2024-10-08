@@ -12,6 +12,8 @@ public class Item : BaseEntity
     #endregion
     
     #region Functional
+    public ItemCreationType? CreationType { get; set; }
+    
     public decimal Price { get; set; }
     #endregion
     
@@ -29,4 +31,11 @@ public class Item : BaseEntity
 
     #region Many-To-N
     #endregion
+}
+
+public enum ItemCreationType
+{
+    SEEDED = 0,
+    NORMAL_CURD = 2,
+    BY_ANOTHER_FORM = 4
 }

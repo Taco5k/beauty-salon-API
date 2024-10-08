@@ -35,6 +35,14 @@ public class Seeder
         "مهيمن",
         "مؤمل",
     };
+
+    private List<string> itemsNames = new List<string>()
+    {
+        "تقشير اضافر",
+        "ليزر",
+        "طلاء اضافر",
+        "صبغ شعر",
+    };
     #endregion
 
     public Seeder(MasterDbContext masterDbContext)
@@ -113,6 +121,23 @@ public class Seeder
                 Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
             });
             await _masterDbContext.Employees.AddRangeAsync(newEmployees);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+
+    public async Task SeedDummyItems()
+    {
+        if (!await _masterDbContext.Items.AnyAsync())
+        {
+            var newItems = names.Select(e => new Item()
+            {
+                CreationType = ItemCreationType.SEEDED,
+                Img = "string.jpg",
+
+                Name = e,
+                Price = random.Next()
+            });
+            await _masterDbContext.AddRangeAsync(newItems);
             await _masterDbContext.SaveChangesAsync();
         }
     }

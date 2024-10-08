@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
 
@@ -8,6 +9,8 @@ public class ItemDTO : BaseDTO
 {
     #region Auto
     public UserDTOSimplified? Creator { get; set; }
+
+    public ItemCreationType? CreationType { get; set; }
 
     public decimal? Price { get; set; }
 
@@ -27,8 +30,12 @@ public class ItemFormDTO : BaseFormDTO
     [JsonIgnore]
     [BindNever]
     public Guid? CreatorId { get; set; }
-    
 
+    [JsonIgnore]
+    [BindNever]
+    public ItemCreationType? CreationType { get; set; }
+    
+    
     [Required]
     [Range(1, (double)decimal.MaxValue)]
     public decimal Price { get; set; }
@@ -64,6 +71,8 @@ public class ItemUpdateDTO : BaseUpdateDTO
 public class ItemFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
+
+    public ItemCreationType CreationType { get; set; }
 
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
