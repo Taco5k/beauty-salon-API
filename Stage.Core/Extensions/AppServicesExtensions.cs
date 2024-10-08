@@ -7,6 +7,7 @@ using Hangfire;
 using Hangfire.PostgreSql;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -100,6 +101,7 @@ public static class AppServicesExtensions
         {
             opt.OutputFormatters.Add(new XmlSerializerOutputFormatter());
             opt.OutputFormatters.Add(new StringOutputFormatter());
+            opt.Conventions.Add(new RouteTokenTransformerConvention(new KebabCaseControllerModelConvention()) );
         });
         return services;
     }

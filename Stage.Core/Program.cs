@@ -77,8 +77,8 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddServices();
 
-builder.Services.AddCustomRouting();
 builder.Services.AddCustomControllers();
+builder.Services.AddCustomRouting();
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
