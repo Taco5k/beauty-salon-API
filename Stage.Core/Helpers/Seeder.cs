@@ -129,7 +129,7 @@ public class Seeder
     {
         if (!await _masterDbContext.Items.AnyAsync())
         {
-            var newItems = names.Select(e => new Item()
+            var newItems = itemsNames.Select(e => new Item()
             {
                 CreationType = ItemCreationType.SEEDED,
                 Img = "string.jpg",
