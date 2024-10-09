@@ -13,8 +13,11 @@ public class Item : BaseEntity
     
     #region Functional
     public ItemCreationType? CreationType { get; set; }
+
+    public ItemType Type { get; set; }
     
     public decimal Price { get; set; }
+    public decimal? Discount { get; set; }
     #endregion
     
     #region Non-Functional
@@ -32,6 +35,11 @@ public class Item : BaseEntity
     #region Many-To-N
     public ICollection<ItemTag> Tags { get; set; }
     #endregion
+
+    #region Helper Methods
+    public async Task<decimal> GetFinalPrice() =>
+        Price * (Discount ?? 1);
+    #endregion
 }
 
 public enum ItemCreationType
@@ -39,4 +47,10 @@ public enum ItemCreationType
     SEEDED = 0,
     NORMAL_CURD = 2,
     BY_ANOTHER_FORM = 4
+}
+
+public enum ItemType
+{
+    SERVICE = 0,
+    PRODUCT = 2
 }

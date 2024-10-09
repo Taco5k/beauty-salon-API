@@ -31,8 +31,14 @@ public class ItemsService : BaseService, IItemsService
 			
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
 			
+			.Where(e => filter.CreationType == null || e.CreationType == filter.CreationType)
+			.Where(e => filter.Type == null || e.Type == filter.Type)
+			
 			.Where(e => filter.MinPrice == null || e.Price >= filter.MinPrice)
 			.Where(e => filter.MaxPrice == null || e.Price <= filter.MaxPrice)
+			
+			.Where(e => filter.MinDiscount == null || e.Discount >= filter.MinDiscount)
+			.Where(e => filter.MaxDiscount == null || e.Discount <= filter.MaxDiscount)
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			

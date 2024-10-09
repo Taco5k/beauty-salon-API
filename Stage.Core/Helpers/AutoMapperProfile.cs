@@ -34,8 +34,10 @@ public class AutoMapperProfile : Profile
         CreateMap<ItemTagFormDTO,ItemTag>();
         CreateMap<ItemTagUpdateDTO,ItemTag>()
             .IgnoreNullAndEmptyGuids();
-        
-        CreateMap<Item,ItemDTO>();
+
+        CreateMap<Item, ItemDTO>()
+            .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
+            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
         CreateMap<ItemFormDTO, Item>()
             .ForMember(
                 dest => dest.Tags,

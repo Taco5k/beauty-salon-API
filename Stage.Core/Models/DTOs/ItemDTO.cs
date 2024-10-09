@@ -11,8 +11,9 @@ public class ItemDTO : BaseDTO
     public UserDTOSimplified? Creator { get; set; }
 
     public ItemCreationType? CreationType { get; set; }
+     
+    public ItemType? Type { get; set; }
 
-    public decimal? Price { get; set; }
 
     public string? Name { get; set; }
     public string? Description { get; set; }
@@ -24,7 +25,8 @@ public class ItemDTO : BaseDTO
     #endregion
 
     #region Manual
-
+    public decimal? PriceOriginal { get; set; }
+    public decimal? PriceFinal { get; set; }
     #endregion
 } 
 
@@ -38,10 +40,17 @@ public class ItemFormDTO : BaseFormDTO
     [BindNever]
     public ItemCreationType? CreationType { get; set; }
     
+    [Required]
+    public ItemType Type { get; set; }
+    
     
     [Required]
     [Range(1, (double)decimal.MaxValue)]
     public decimal Price { get; set; }
+    
+    [Required]
+    [Range(0, 1)]
+    public decimal Discount { get; set; }
     
     [Required]
     [StringLength(128, MinimumLength = 2)]
@@ -63,6 +72,9 @@ public class ItemUpdateDTO : BaseUpdateDTO
      [Range(1, (double)decimal.MaxValue)]
      public decimal? Price { get; set; }
      
+     [Range(0, 1)]
+     public decimal? Discount { get; set; }
+     
      [StringLength(128, MinimumLength = 2)]
      public string? Name { get; set; }
      
@@ -80,10 +92,14 @@ public class ItemFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
 
-    public ItemCreationType CreationType { get; set; }
+    public ItemCreationType? CreationType { get; set; }
+    
+    public ItemType? Type { get; set; }
 
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
+    public decimal? MinDiscount { get; set; }
+    public decimal? MaxDiscount { get; set; }
 
     public string? Name { get; set; }
 }
