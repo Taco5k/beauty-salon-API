@@ -48,9 +48,10 @@ public class AutoMapperProfile : Profile
             .ForMember(
                 dest => dest.Tags,
                 opt => opt.MapFrom((src, dest, destMember, context) =>
-                    context.Items["DbContext"] is MasterDbContext dbContext
+                    src.TagsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
                         ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
-                        : new List<ItemTag>()));
+                        : dest.Tags) // Keep existing tags if TagsIds is null
+            );
         
         CreateMap<ReservationLog,ReservationLogDTO>();
         

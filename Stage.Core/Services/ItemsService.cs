@@ -64,9 +64,14 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task Update(ItemUpdateDTO update)
 	{
-		throw new NotImplementedException();
-		//_mapper.Map<>()
-	    await _context.UpdateWithMapperOrException<Item,ItemUpdateDTO>(update, _mapper);
+		var item = await _context.GetOrException<Item>(e =>
+			e.Id == update.Id,
+			i => i.Include(e => e.Tags));
+
+		_mapper.Map(update, item, opts: opts => opts.Items["DbContext"] = _context);
+	    //await _context.UpdateWithMapperOrException<Item,ItemUpdateDTO>(update, _mapper);
+	    _context.Update(item);
+	    await _context.SaveChangesAsync();
 	}
 
 	public async Task Delete(Guid id) =>
