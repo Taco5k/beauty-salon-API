@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
+using Stage.Core.Helpers;
 
 namespace Stage.Core.Models.Entities;
 
@@ -9,6 +10,10 @@ public class Item : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public User? Creator { get; set; }
     public Guid? CreatorId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Discount Discount { get; set; }
+    public Guid? DiscountId { get; set; }
     #endregion
     
     #region Functional
@@ -17,7 +22,6 @@ public class Item : BaseEntity
     public ItemType Type { get; set; }
     
     public decimal Price { get; set; }
-    public decimal? Discount { get; set; }
     #endregion
     
     #region Non-Functional
@@ -39,7 +43,13 @@ public class Item : BaseEntity
     #region Helper Methods
 
     public decimal GetFinalPrice() =>
-        Price * (1 - (Discount ?? 0)) ;
+        Discount?.Calculate(Price) ?? Price;
+
+    public async Task EnsureFinalPriceIsValid()
+    {
+        if (GetFinalPrice() <= 0)
+            ErrResponseThrower.BadRequest("Item price is negative");
+    }
 
     #endregion
 }

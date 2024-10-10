@@ -89,6 +89,35 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("Customers");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal?>("Percentage")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Discounts");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
                 {
                     b.Property<Guid>("Id")
@@ -153,8 +182,8 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(1024)
                         .HasColumnType("character varying(1024)");
 
-                    b.Property<decimal?>("Discount")
-                        .HasColumnType("numeric");
+                    b.Property<Guid?>("DiscountId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Img")
                         .HasColumnType("text");
@@ -182,6 +211,8 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CreatorId");
+
+                    b.HasIndex("DiscountId");
 
                     b.ToTable("Items");
                 });
@@ -550,7 +581,14 @@ namespace Stage.Core.Data.Migrations
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Stage.Core.Models.Entities.Discount", "Discount")
+                        .WithMany()
+                        .HasForeignKey("DiscountId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Creator");
+
+                    b.Navigation("Discount");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>

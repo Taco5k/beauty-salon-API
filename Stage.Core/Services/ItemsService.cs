@@ -37,8 +37,11 @@ public class ItemsService : BaseService, IItemsService
 			.Where(e => filter.MinPrice == null || e.Price >= filter.MinPrice)
 			.Where(e => filter.MaxPrice == null || e.Price <= filter.MaxPrice)
 			
-			.Where(e => filter.MinDiscount == null || e.Discount >= filter.MinDiscount)
-			.Where(e => filter.MaxDiscount == null || e.Discount <= filter.MaxDiscount)
+			.Where(e => filter.MinDiscountPercentage == null || e.Discount.Percentage >= filter.MinDiscountPercentage)
+			.Where(e => filter.MaxDiscountPercentage == null || e.Discount.Percentage <= filter.MaxDiscountPercentage)
+			
+			.Where(e => filter.MinDiscountAmount == null || e.Discount.Amount >= filter.MinDiscountAmount)
+			.Where(e => filter.MaxDiscountAmount == null || e.Discount.Amount <= filter.MaxDiscountAmount)
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			
@@ -59,27 +62,33 @@ public class ItemsService : BaseService, IItemsService
 	{
 		await _context.EnsureEntitiesIdsExists<ItemTag>(form.TagsIds, "Item tag id not found");
 		
-	    //var dto = await _context.CreateWithMapper<Item,ItemDTO>(form, _mapper);
-	    var entity = _mapper.Map<Item>(form, opts => opts.Items["DbContext"] = _context);
-	    await _context.Items.AddAsync(entity);
+	    var item = _mapper.Map<Item>(form, opts => opts.Items["DbContext"] = _context);
+	    await item.EnsureFinalPriceIsValid();
+	    
+	    await _context.Items.AddAsync(item);
 	    await _context.SaveChangesAsync();
 
-	    var dto = await _context.GetById<Item, ItemDTO>(entity.Id);
+	    var dto = await _context.GetById<Item, ItemDTO>(item.Id);
 		return new Response<ItemDTO>(dto, null, 200);
 	}
 
 	public async Task Update(ItemUpdateDTO update)
 	{
 		var item = await _context.GetOrException<Item>(e =>
-			e.Id == update.Id,
-			i => i.Include(e => e.Tags));
+				e.Id == update.Id,
+			i => i
+				.Include(e => e.Tags)
+				.Include(e => e.Discount));
+		var tmp = item.Price; //TODO-FIX this is a temporary solution
+		
 
 		_mapper.Map(update, item, opts: opts => opts.Items["DbContext"] = _context);
-	    //await _context.UpdateWithMapperOrException<Item,ItemUpdateDTO>(update, _mapper);
+		item.Price = update.Price ?? tmp;
+		await item.EnsureFinalPriceIsValid();
 	    _context.Update(item);
 	    await _context.SaveChangesAsync();
 	}
-
+	
 	public async Task Delete(Guid id) =>
 	    await _context.SoftDeleteOrException<Item>(id);
 }

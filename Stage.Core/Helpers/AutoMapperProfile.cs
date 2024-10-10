@@ -29,6 +29,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<Discount,DiscountDTO>();
+        CreateMap<DiscountFormDTO,Discount>();
+        CreateMap<DiscountUpdateDTO,Discount>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<ItemTag,ItemTagDTO>();
         CreateMap<ItemTag,ItemTagDTOSimplified>();
         CreateMap<ItemTagFormDTO,ItemTag>();
@@ -46,14 +51,14 @@ public class AutoMapperProfile : Profile
                         ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
                         : new List<ItemTag>()));
         CreateMap<ItemUpdateDTO, Item>()
-            .IgnoreNullAndEmptyGuids()
             .ForMember(
                 dest => dest.Tags,
                 opt => opt.MapFrom((src, dest, destMember, context) =>
                     src.TagsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
                         ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
                         : dest.Tags) // Keep existing tags if TagsIds is null
-            );
+            )
+            .IgnoreNullAndEmptyGuids();
         
         CreateMap<ReservationLog,ReservationLogDTO>();
         

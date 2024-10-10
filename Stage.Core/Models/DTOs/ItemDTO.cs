@@ -10,6 +10,8 @@ public class ItemDTO : BaseDTO
     #region Auto
     public UserDTOSimplified? Creator { get; set; }
 
+    public DiscountDTO Discount { get; set; }
+
     public ItemCreationType? CreationType { get; set; }
      
     public ItemType? Type { get; set; }
@@ -49,8 +51,7 @@ public class ItemFormDTO : BaseFormDTO
     public decimal Price { get; set; }
     
     [Required]
-    [Range(0, 1)]
-    public decimal Discount { get; set; }
+    public DiscountFormDTO? Discount { get; set; }
     
     [Required]
     [StringLength(128, MinimumLength = 2)]
@@ -72,8 +73,7 @@ public class ItemUpdateDTO : BaseUpdateDTO
      [Range(1, (double)decimal.MaxValue)]
      public decimal? Price { get; set; }
      
-     [Range(0, 1)]
-     public decimal? Discount { get; set; }
+     public DiscountUpdateDTO? Discount { get; set; }
      
      [StringLength(128, MinimumLength = 2)]
      public string? Name { get; set; }
@@ -98,8 +98,10 @@ public class ItemFilter : BaseFilter
 
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
-    public decimal? MinDiscount { get; set; }
-    public decimal? MaxDiscount { get; set; }
+    public decimal? MinDiscountPercentage { get; set; }
+    public decimal? MaxDiscountPercentage { get; set; }
+    public decimal? MinDiscountAmount { get; set; }
+    public decimal? MaxDiscountAmount { get; set; }
 
     public string? Name { get; set; }
 }
