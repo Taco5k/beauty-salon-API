@@ -37,8 +37,10 @@ public class Item : BaseEntity
     #endregion
 
     #region Helper Methods
-    public async Task<decimal> GetFinalPrice() =>
-        Price * (Discount ?? 1);
+
+    public decimal GetFinalPrice() =>
+        Price * (1 - (Discount ?? 0)) ;
+
     #endregion
 }
 
