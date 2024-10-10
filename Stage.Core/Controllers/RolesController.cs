@@ -1,3 +1,4 @@
+#if false
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -51,3 +52,4 @@ public class RolesController : BaseController
 	}
 	#endregion
 }
+#endif

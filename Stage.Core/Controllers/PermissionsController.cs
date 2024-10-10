@@ -1,3 +1,4 @@
+#if false
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -32,3 +33,4 @@ public class PermissionsController : BaseController
 		Ok(await _permissionsService.GetById(id));
 	#endregion
 }
+#endif
