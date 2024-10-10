@@ -29,6 +29,12 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<CustomerTag,CustomerTagDTO>();
+        CreateMap<CustomerTag,CustomerTagDTOSimplified>();
+        CreateMap<CustomerTagFormDTO,CustomerTag>();
+        CreateMap<CustomerTagUpdateDTO,CustomerTag>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<Discount,DiscountDTO>();
         CreateMap<DiscountFormDTO,Discount>();
         CreateMap<DiscountUpdateDTO,Discount>()
@@ -74,8 +80,21 @@ public class AutoMapperProfile : Profile
         
         CreateMap<Customer,CustomerDTO>();
         CreateMap<Customer,CustomerDTOSimplified>();
-        CreateMap<CustomerFormDTO,Customer>();
+        CreateMap<CustomerFormDTO,Customer>()
+            .ForMember(
+                dest => dest.Tags,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.CustomerTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
+                        : new List<CustomerTag>()));
         CreateMap<CustomerUpdateDTO,Customer>()
+            .ForMember(
+                dest => dest.Tags,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    src.TagsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.CustomerTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
+                        : dest.Tags)
+            )
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<SystemSettings,SystemSettingsDTO>();

@@ -23,6 +23,21 @@ namespace Stage.Core.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CustomerCustomerTag", b =>
+                {
+                    b.Property<Guid>("CustomersId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TagsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("CustomersId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("CustomerCustomerTag");
+                });
+
             modelBuilder.Entity("ItemItemTag", b =>
                 {
                     b.Property<Guid>("ItemsId")
@@ -87,6 +102,33 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("CreatorId");
 
                     b.ToTable("Customers");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerTag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CustomerTags");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
@@ -547,6 +589,21 @@ namespace Stage.Core.Data.Migrations
                         .HasFilter("\"Email\" IS NOT NULL");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("CustomerCustomerTag", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Customer", null)
+                        .WithMany()
+                        .HasForeignKey("CustomersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.CustomerTag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ItemItemTag", b =>

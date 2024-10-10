@@ -22,6 +22,7 @@ public class MasterDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     
     //{{INSERTION_POINT}}  
+    public DbSet<CustomerTag> CustomerTags { get; set; }
     public DbSet<Discount> Discounts { get; set; }
     public DbSet<ItemTag> ItemTags { get; set; }
     public DbSet<Item> Items { get; set; }

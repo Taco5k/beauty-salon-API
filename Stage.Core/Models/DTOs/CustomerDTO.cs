@@ -21,6 +21,8 @@ public class CustomerDTO : BaseDTO
     public string? Email { get; set; }
     
     public string? Notes { get; set; }
+
+    public List<CustomerTagDTOSimplified> Tags { get; set; }
     #endregion
     
     #region Manual
@@ -38,6 +40,8 @@ public class CustomerDTOSimplified
     public string? Email { get; set; }
     
     public string? Notes { get; set; }
+
+    public List<CustomerTagDTOSimplified> Tags { get; set; }
 } 
 
 public class CustomerFormDTO : BaseFormDTO
@@ -65,6 +69,8 @@ public class CustomerFormDTO : BaseFormDTO
     
     [MaxLength(128)]
     public string? Img { get; set; }
+
+    public List<Guid>? TagsIds { get; set; }
 }
 
 public class CustomerUpdateDTO : BaseUpdateDTO
@@ -83,6 +89,8 @@ public class CustomerUpdateDTO : BaseUpdateDTO
 
     [MaxLength(128)]
     public string Img { get; set; }
+    
+    public List<Guid>? TagsIds { get; set; }
 }
 
 public class CustomerFilter : BaseFilter
