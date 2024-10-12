@@ -71,6 +71,7 @@ public class ReservationsService : BaseService, IReservationsService
 			form.CustomerId = newCustomer.Id;
 		}
 		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
+		form.Serial = await _context.GetNextReservationSerial();
 		
 
 		var dto = await _context.CreateWithMapper<Reservation, ReservationDTO>(form, _mapper);

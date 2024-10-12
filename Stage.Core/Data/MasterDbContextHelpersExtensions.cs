@@ -17,4 +17,37 @@ public static class MasterDbContextHelpersExtensions
 
         return serial;
     }
+    public static async Task<long> GetNextCustomerSerial(this MasterDbContext ctx)
+    {
+        var sysSettings = await SystemSettings.Get(ctx);
+
+        var serial = sysSettings.SerialLastCustomer + 1;
+        sysSettings.SerialLastCustomer = serial;
+
+        ctx.Update(sysSettings);
+
+        return serial;
+    }
+    public static async Task<long> GetNextEmployeeSerial(this MasterDbContext ctx)
+    {
+        var sysSettings = await SystemSettings.Get(ctx);
+
+        var serial = sysSettings.SerialLastEmployee + 1;
+        sysSettings.SerialLastEmployee = serial;
+
+        ctx.Update(sysSettings);
+
+        return serial;
+    }
+    public static async Task<long> GetNextReservationSerial(this MasterDbContext ctx)
+    {
+        var sysSettings = await SystemSettings.Get(ctx);
+
+        var serial = sysSettings.SerialLastReservation + 1;
+        sysSettings.SerialLastReservation = serial;
+
+        ctx.Update(sysSettings);
+
+        return serial;
+    }
 }

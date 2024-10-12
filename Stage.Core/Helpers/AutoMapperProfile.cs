@@ -34,8 +34,8 @@ public class AutoMapperProfile : Profile
         CreateMap<EmployeeJobTitleFormDTO,EmployeeJobTitle>();
         CreateMap<EmployeeJobTitleUpdateDTO,EmployeeJobTitle>()
             .IgnoreNullAndEmptyGuids();
-        
-        CreateMap<CustomerTag,CustomerTagDTO>();
+
+        CreateMap<CustomerTag, CustomerTagDTO>();
         CreateMap<CustomerTag,CustomerTagDTOSimplified>();
         CreateMap<CustomerTagFormDTO,CustomerTag>();
         CreateMap<CustomerTagUpdateDTO,CustomerTag>()
@@ -76,17 +76,23 @@ public class AutoMapperProfile : Profile
         
         CreateMap<ReservationLog,ReservationLogDTO>();
         
-        CreateMap<Reservation,ReservationDTO>();
+        CreateMap<Reservation,ReservationDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<ReservationFormDTO,Reservation>();
         CreateMap<ReservationUpdateDTO,Reservation>()
             .IgnoreNullAndEmptyGuids();
         
-        CreateMap<Employee,EmployeeDTO>();
+        CreateMap<Employee,EmployeeDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<EmployeeFormDTO,Employee>();
         CreateMap<EmployeeUpdateDTO,Employee>()
             .IgnoreNullAndEmptyGuids();
-        
-        CreateMap<Customer,CustomerDTO>();
+
+        CreateMap<Customer, CustomerDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<Customer,CustomerDTOSimplified>();
         CreateMap<CustomerFormDTO,Customer>()
             .ForMember(

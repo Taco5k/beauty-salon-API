@@ -30,6 +30,9 @@ public class SystemSettings : BaseEntity
 
     #region Serials
     public long SerialLastItem { get; set; } = 0;
+    public long SerialLastCustomer { get; set; } = 0;
+    public long SerialLastEmployee { get; set; } = 0;
+    public long SerialLastReservation { get; set; } = 0;
     #endregion
     
     #region Many-To-N

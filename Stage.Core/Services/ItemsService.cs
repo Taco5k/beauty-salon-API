@@ -63,6 +63,7 @@ public class ItemsService : BaseService, IItemsService
 	public async Task<Response<ItemDTO>> Create(ItemFormDTO form)
 	{
 		await _context.EnsureEntitiesIdsExists<ItemTag>(form.TagsIds, "Item tag id not found");
+		form.Serial = await _context.GetNextItemSerial();
 		
 	    var item = _mapper.Map<Item>(form, opts => opts.Items["DbContext"] = _context);
 	    await item.EnsureFinalPriceIsValid();

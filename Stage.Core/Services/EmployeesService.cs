@@ -49,6 +49,8 @@ public class EmployeesService : BaseService, IEmployeesService
 	public async Task<Response<EmployeeDTO>> Create(EmployeeFormDTO form)
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(form.JobTitleId, "Job title not found");
+
+		form.Serial = await _context.GetNextEmployeeSerial();
 		
 	    var dto = await _context.CreateWithMapper<Employee,EmployeeDTO>(form, _mapper);
 

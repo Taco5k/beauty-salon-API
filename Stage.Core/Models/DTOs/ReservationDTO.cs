@@ -20,11 +20,16 @@ public class ReservationDTO : BaseDTO
     #endregion
     
     #region Manual
+    public string? Serial { get; set; }
     #endregion
 } 
 
 public class ReservationFormDTO : BaseFormDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public long Serial { get; set; }
+    
     [JsonIgnore]
     [BindNever]
     public Guid CreatorId { get; set; }

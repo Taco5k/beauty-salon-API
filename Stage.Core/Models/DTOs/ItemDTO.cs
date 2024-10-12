@@ -34,12 +34,15 @@ public class ItemDTO : BaseDTO
     public string? Serial { get; set; }
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
-    
     #endregion
 } 
 
 public class ItemFormDTO : BaseFormDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public long Serial { get; set; }
+    
     [JsonIgnore]
     [BindNever]
     public Guid? CreatorId { get; set; }

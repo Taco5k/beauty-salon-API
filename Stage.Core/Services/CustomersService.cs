@@ -52,6 +52,8 @@ public class CustomersService : BaseService, ICustomersService
 	public async Task<Response<CustomerDTO>> Create(CustomerFormDTO form)
 	{
 		await _context.EnsureEntitiesIdsExists<CustomerTag>(form.TagsIds, "Customer tag ID not found");
+		
+		form.Serial = await _context.GetNextCustomerSerial();
 			
 	    var dto = await _context.CreateWithMapper<Customer,CustomerDTO>(form, _mapper);
 

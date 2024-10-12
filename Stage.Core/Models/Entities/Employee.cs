@@ -12,6 +12,8 @@ public class Employee : BaseEntity
     #endregion
     
     #region Functional
+    public long Serial { get; set; }
+    
     public EmployeeCreationType CreationType { get; set; }
     #endregion
     

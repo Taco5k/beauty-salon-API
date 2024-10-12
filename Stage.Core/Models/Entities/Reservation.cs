@@ -17,6 +17,8 @@ public class Reservation : BaseEntity
     #endregion
     
     #region Functional
+    public long Serial { get; set; }
+    
     public ReservationState State { get; set; }
     
     public DateTime DateStart { get; set; }

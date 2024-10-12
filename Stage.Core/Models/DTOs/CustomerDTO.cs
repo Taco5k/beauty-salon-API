@@ -28,6 +28,7 @@ public class CustomerDTO : BaseDTO
     #endregion
     
     #region Manual
+    public string Serial { get; set; }
     #endregion
 } 
 
@@ -50,6 +51,10 @@ public class CustomerDTOSimplified
 
 public class CustomerFormDTO : BaseFormDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public long Serial { get; set; }
+    
     [JsonIgnore]
     [BindNever]
     public CustomerCreationType CreationType { get; set; }

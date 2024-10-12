@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
@@ -20,12 +22,16 @@ public class EmployeeDTO : BaseDTO
     #endregion
 
     #region Manual
-
+    public string? Serial { get; set; }
     #endregion
 }
 
 public class EmployeeFormDTO : BaseFormDTO
 {
+    [BindNever]
+    [JsonIgnore]
+    public long Serial { get; set; }
+    
     public Guid? JobTitleId { get; set; }
     
     [Required]

@@ -12,6 +12,8 @@ public class Customer : BaseEntity
     #endregion
     
     #region Functional
+    public long Serial { get; set; }
+    
     public CustomerCreationType CreationType { get; set; }
     #endregion
     
