@@ -10,7 +10,7 @@ public class EmployeeDTO : BaseDTO
     #region Auto
     public EmployeeJobTitleDTOSimplified JobTitle { get; set; }
     
-    public EmployeeCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
 
     public string? Name { get; set; }
     

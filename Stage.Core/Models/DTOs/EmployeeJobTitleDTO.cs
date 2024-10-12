@@ -8,7 +8,7 @@ namespace Stage.Core.Models.DTOs;
 public class EmployeeJobTitleDTO : BaseDTO
 {
     #region Auto
-    public EmployeeJobTitleCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
     
     public string? Name { get; set; }
     #endregion
@@ -27,7 +27,7 @@ public class EmployeeJobTitleFormDTO : BaseFormDTO
 {
     [BindNever]
     [JsonIgnore]
-    public EmployeeCreationType? CreationType { get; set; }
+    public CreationType? CreationType { get; set; }
     
     [BindNever]
     [JsonIgnore]

@@ -14,7 +14,7 @@ public class Employee : BaseEntity
     #region Functional
     public long Serial { get; set; }
     
-    public EmployeeCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
     #endregion
     
     #region Non-Functional
@@ -32,12 +32,6 @@ public class Employee : BaseEntity
     #endregion
     
     #region Many-To-N
+    public ICollection<EmployeeJobSpecification> JobSpecifications { get; set; } = new List<EmployeeJobSpecification>();
     #endregion
-}
-
-public enum EmployeeCreationType
-{
-    SEEDED = 0,
-    NORMAL_CRUD = 2,
-    BY_ANOTHER_FORM = 4
 }

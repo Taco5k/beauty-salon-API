@@ -19,7 +19,7 @@ public class Item : BaseEntity
     #region Functional
     public long Serial { get; set; }
     
-    public ItemCreationType? CreationType { get; set; }
+    public CreationType? CreationType { get; set; }
 
     public ItemType Type { get; set; }
     
@@ -58,13 +58,6 @@ public class Item : BaseEntity
     }
 
     #endregion
-}
-
-public enum ItemCreationType
-{
-    SEEDED = 0,
-    NORMAL_CURD = 2,
-    BY_ANOTHER_FORM = 4
 }
 
 public enum ItemType

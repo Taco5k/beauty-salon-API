@@ -104,7 +104,7 @@ public class Seeder
         {
             var newCustomers = names.Select(e => new Customer()
             {
-                CreationType = CustomerCreationType.SEEDED,
+                CreationType = CreationType.SEEDED,
                 Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
             });
             foreach (var customer in newCustomers)
@@ -121,7 +121,7 @@ public class Seeder
         {
             var newEmployees = names.Select(e => new Employee()
             {
-                CreationType = EmployeeCreationType.SEEDED,
+                CreationType = CreationType.SEEDED,
                 Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
             });
             foreach (var employee in newEmployees)
@@ -139,7 +139,7 @@ public class Seeder
         {
             var newItems = itemsNames.Select(e => new Item()
             {
-                CreationType = ItemCreationType.SEEDED,
+                CreationType = CreationType.SEEDED,
                 Img = "string.jpg",
                 
                 Name = e,

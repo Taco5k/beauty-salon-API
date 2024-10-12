@@ -9,7 +9,7 @@ public class CustomerDTO : BaseDTO
 {
     #region Auto
 
-    public CustomerCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
     
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
@@ -57,7 +57,7 @@ public class CustomerFormDTO : BaseFormDTO
     
     [JsonIgnore]
     [BindNever]
-    public CustomerCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
     
     [JsonIgnore]
     [BindNever]

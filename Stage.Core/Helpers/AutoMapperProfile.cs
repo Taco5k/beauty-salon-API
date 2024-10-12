@@ -29,6 +29,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<EmployeeJobSpecification,EmployeeJobSpecificationDTO>();
+        CreateMap<EmployeeJobSpecificationFormDTO,EmployeeJobSpecification>();
+        CreateMap<EmployeeJobSpecificationUpdateDTO,EmployeeJobSpecification>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<EmployeeJobTitle,EmployeeJobTitleDTO>();
         CreateMap<EmployeeJobTitle,EmployeeJobTitleDTOSimplified>();
         CreateMap<EmployeeJobTitleFormDTO,EmployeeJobTitle>();

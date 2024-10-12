@@ -86,7 +86,7 @@ public class CustomersController : BaseController
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
 	{
 		form.CreatorId = CurId;
-		form.CreationType = CustomerCreationType.NORMAL_CRUD;
+		form.CreationType = CreationType.NORMAL_CRUD;
 		return Ok(await _customersService.Create(form));
 	}
 

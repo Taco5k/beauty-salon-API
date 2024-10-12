@@ -38,6 +38,21 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("CustomerCustomerTag");
                 });
 
+            modelBuilder.Entity("EmployeeEmployeeJobSpecification", b =>
+                {
+                    b.Property<Guid>("EmployeesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("JobSpecificationsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("EmployeesId", "JobSpecificationsId");
+
+                    b.HasIndex("JobSpecificationsId");
+
+                    b.ToTable("EmployeeEmployeeJobSpecification");
+                });
+
             modelBuilder.Entity("ItemItemTag", b =>
                 {
                     b.Property<Guid>("ItemsId")
@@ -214,6 +229,38 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("JobTitleId");
 
                     b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobSpecification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("EmployeeJobSpecifications");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>
@@ -674,6 +721,21 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("EmployeeEmployeeJobSpecification", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Employee", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.EmployeeJobSpecification", null)
+                        .WithMany()
+                        .HasForeignKey("JobSpecificationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ItemItemTag", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.Item", null)
@@ -707,6 +769,16 @@ namespace Stage.Core.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("JobTitle");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobSpecification", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>

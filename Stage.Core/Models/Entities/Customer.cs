@@ -14,7 +14,7 @@ public class Customer : BaseEntity
     #region Functional
     public long Serial { get; set; }
     
-    public CustomerCreationType CreationType { get; set; }
+    public CreationType CreationType { get; set; }
     #endregion
     
     #region Non-Functional
@@ -41,13 +41,6 @@ public class Customer : BaseEntity
 
     public ICollection<CustomerTag> Tags { get; set; }
     #endregion
-}
-
-public enum CustomerCreationType
-{
-    SEEDED = 0,
-    NORMAL_CRUD = 2,
-    BY_ANOTHER_FORM = 4
 }
 
 public enum Gender

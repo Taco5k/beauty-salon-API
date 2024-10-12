@@ -78,7 +78,7 @@ public class EmployeeJobTitlesController : BaseController
 	public async Task<ActionResult<Response<EmployeeJobTitleDTO>>> Create([FromBody] EmployeeJobTitleFormDTO form)
 	{
 		form.CreatorId = CurId;
-		form.CreationType = EmployeeCreationType.NORMAL_CRUD;
+		form.CreationType = CreationType.NORMAL_CRUD;
 		return Ok(await _employeeJobTitlesService.Create(form));
 	}
 

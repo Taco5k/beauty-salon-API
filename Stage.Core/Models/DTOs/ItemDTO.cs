@@ -12,7 +12,7 @@ public class ItemDTO : BaseDTO
 
     public DiscountDTO Discount { get; set; }
 
-    public ItemCreationType? CreationType { get; set; }
+    public CreationType? CreationType { get; set; }
      
     public ItemType? Type { get; set; }
     
@@ -49,7 +49,7 @@ public class ItemFormDTO : BaseFormDTO
 
     [JsonIgnore]
     [BindNever]
-    public ItemCreationType? CreationType { get; set; }
+    public CreationType? CreationType { get; set; }
     
     [Required]
     public ItemType Type { get; set; }
@@ -112,7 +112,7 @@ public class ItemFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
 
-    public ItemCreationType? CreationType { get; set; }
+    public CreationType? CreationType { get; set; }
     
     public ItemType? Type { get; set; }
     

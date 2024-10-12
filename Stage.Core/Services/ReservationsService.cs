@@ -66,7 +66,7 @@ public class ReservationsService : BaseService, IReservationsService
 	{
 		if (form.NewCustomer != null)
 		{
-			form.NewCustomer.CreationType = CustomerCreationType.BY_ANOTHER_FORM;
+			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
 			var newCustomer = _mapper.Map<Customer>(form.NewCustomer, opt => opt.Items["DbContext"] = _context);
 			await _context.AddAsync(newCustomer);
 			await _context.SaveChangesAsync();

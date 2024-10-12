@@ -24,3 +24,10 @@ public class BaseEntity
         DeletedAt = null;
     }
 }
+
+public enum CreationType
+{
+    SEEDED = 0,
+    NORMAL_CRUD = 2,
+    BY_ANOTHER_FORM = 4
+}

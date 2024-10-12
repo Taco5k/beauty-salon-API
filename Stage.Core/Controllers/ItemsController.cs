@@ -113,7 +113,7 @@ public class ItemsController : BaseController
 	public async Task<ActionResult<Response<ItemDTO>>> Create([FromBody] ItemFormDTO form)
 	{
 		form.CreatorId = CurId;
-		form.CreationType = ItemCreationType.NORMAL_CURD;
+		form.CreationType = CreationType.NORMAL_CRUD;
 		return Ok(await _itemsService.Create(form));
 	}
 
