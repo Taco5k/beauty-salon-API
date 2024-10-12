@@ -27,7 +27,15 @@ public class EmployeeJobSpecificationsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
+	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<EmployeeJobSpecificationDTO>>>> GetAll([FromQuery] EmployeeJobSpecificationFilter filter) =>
@@ -38,7 +46,15 @@ public class EmployeeJobSpecificationsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
+	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<EmployeeJobSpecificationDTO>>> GetById(Guid id) =>
 		Ok(await _employeeJobSpecificationsService.GetById(id));
@@ -47,8 +63,16 @@ public class EmployeeJobSpecificationsController : BaseController
     /// Creates a new instance
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<EmployeeJobSpecificationDTO>>> Create([FromBody] EmployeeJobSpecificationFormDTO form) =>
 		Ok(await _employeeJobSpecificationsService.Create(form));
@@ -57,8 +81,16 @@ public class EmployeeJobSpecificationsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -74,8 +106,16 @@ public class EmployeeJobSpecificationsController : BaseController
     /// Deletes an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
+    ///
+    /// Enums
+    /// ---
+    /// Creation Type
+    /// - SEEDED = 0
+    /// - NORMAL_CRUD = 2
+    /// - BY_ANOTHER_FORM = 4
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

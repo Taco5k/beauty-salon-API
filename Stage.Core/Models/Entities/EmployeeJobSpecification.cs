@@ -12,6 +12,7 @@ public class EmployeeJobSpecification : BaseEntity
     #endregion
     
     #region Functional
+    public CreationType? CreationType { get; set; }
     #endregion
     
     #region Non-Functional
