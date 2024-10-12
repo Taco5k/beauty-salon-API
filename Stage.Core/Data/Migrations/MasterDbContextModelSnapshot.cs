@@ -35,7 +35,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("TagsId");
 
-                    b.ToTable("CustomerCustomerTag");
+                    b.ToTable("CustomerCustomerTag", (string)null);
                 });
 
             modelBuilder.Entity("ItemItemTag", b =>
@@ -50,7 +50,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("TagsId");
 
-                    b.ToTable("ItemItemTag");
+                    b.ToTable("ItemItemTag", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
@@ -104,7 +104,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CreatorId");
 
-                    b.ToTable("Customers");
+                    b.ToTable("Customers", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CustomerTag", b =>
@@ -131,7 +131,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CustomerTags");
+                    b.ToTable("CustomerTags", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
@@ -160,7 +160,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Discounts");
+                    b.ToTable("Discounts", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
@@ -185,6 +185,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<Guid?>("JobTitleId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Name")
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
@@ -202,7 +205,39 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Employees");
+                    b.HasIndex("JobTitleId");
+
+                    b.ToTable("Employees", (string)null);
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int?>("CreationType")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmployeeJobTitles", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
@@ -250,7 +285,7 @@ namespace Stage.Core.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
 
-                    b.Property<long?>("Serial")
+                    b.Property<long>("Serial")
                         .HasColumnType("bigint");
 
                     b.Property<int>("State")
@@ -268,7 +303,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("DiscountId");
 
-                    b.ToTable("Items");
+                    b.ToTable("Items", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>
@@ -300,7 +335,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CreatorId");
 
-                    b.ToTable("ItemTags");
+                    b.ToTable("ItemTags", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
@@ -356,7 +391,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("NotifierId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Permission", b =>
@@ -393,7 +428,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("Permissions");
+                    b.ToTable("Permissions", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
@@ -439,7 +474,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("Reservations");
+                    b.ToTable("Reservations", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ReservationLog", b =>
@@ -475,7 +510,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ReservationId");
 
-                    b.ToTable("ReservationLogs");
+                    b.ToTable("ReservationLogs", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>
@@ -502,7 +537,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Roles");
+                    b.ToTable("Roles", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.SystemSettings", b =>
@@ -548,7 +583,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettingses");
+                    b.ToTable("SystemSettings", (string)null);
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.User", b =>
@@ -603,7 +638,7 @@ namespace Stage.Core.Data.Migrations
                         .IsUnique()
                         .HasFilter("\"Email\" IS NOT NULL");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("CustomerCustomerTag", b =>
@@ -644,6 +679,16 @@ namespace Stage.Core.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Creator");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.EmployeeJobTitle", "JobTitle")
+                        .WithMany()
+                        .HasForeignKey("JobTitleId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("JobTitle");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>

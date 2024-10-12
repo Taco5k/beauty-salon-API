@@ -29,7 +29,7 @@ public class ItemDTO : BaseDTO
 
     public List<ItemTagDTOSimplified> Tags { get; set; }
     #endregion
-
+    
     #region Manual
     public string? Serial { get; set; }
     public decimal? PriceOriginal { get; set; }

@@ -1,14 +1,17 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace Stage.Core.Models.Entities;
 
 public class Employee : BaseEntity
 {
     #region One-To-N
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public EmployeeJobTitle? JobTitle { get; set; }
+    public Guid? JobTitleId { get; set; }
     #endregion
     
     #region Functional
-
     public EmployeeCreationType CreationType { get; set; }
     #endregion
     

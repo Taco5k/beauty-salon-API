@@ -39,7 +39,7 @@ public class SystemSettings : BaseEntity
 
     public static async Task<SystemSettings> Get(MasterDbContext _dbContext)
     {
-        var entity = await _dbContext.SystemSettingses
+        var entity = await _dbContext.SystemSettings
             .FirstOrDefaultAsync();
         if (entity == null)
         {
@@ -54,7 +54,7 @@ public class SystemSettings : BaseEntity
     }
     public static async Task<SystemSettingsDTO> GetDto(MasterDbContext _dbContext, IMapper _mapper)
     {
-        var dto = await _dbContext.SystemSettingses
+        var dto = await _dbContext.SystemSettings
             .ProjectTo<SystemSettingsDTO>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
         if (dto == null)
@@ -63,7 +63,7 @@ public class SystemSettings : BaseEntity
             await _dbContext.AddAsync(newSysSettings);
             await _dbContext.SaveChangesAsync();
             
-            dto = await _dbContext.SystemSettingses
+            dto = await _dbContext.SystemSettings
                 .ProjectTo<SystemSettingsDTO>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
         }

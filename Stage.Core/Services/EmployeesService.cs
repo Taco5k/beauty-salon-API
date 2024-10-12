@@ -48,6 +48,8 @@ public class EmployeesService : BaseService, IEmployeesService
 
 	public async Task<Response<EmployeeDTO>> Create(EmployeeFormDTO form)
 	{
+		await _context.EnsureEntityExists<EmployeeJobTitle>(form.JobTitleId, "Job title not found");
+		
 	    var dto = await _context.CreateWithMapper<Employee,EmployeeDTO>(form, _mapper);
 
 		return new Response<EmployeeDTO>(dto, null, 200);
@@ -55,6 +57,7 @@ public class EmployeesService : BaseService, IEmployeesService
 
 	public async Task Update(EmployeeUpdateDTO update)
 	{
+		await _context.EnsureEntityExists<EmployeeJobTitle>(update.JobTitleId, "Job title not found");
 	    await _context.UpdateWithMapperOrException<Employee,EmployeeUpdateDTO>(update, _mapper);
 	}
 

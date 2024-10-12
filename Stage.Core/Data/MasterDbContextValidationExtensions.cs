@@ -7,10 +7,12 @@ namespace Stage.Core.Data;
 public static class MasterDbContextValidationExtensions
 {
     public static async Task EnsureEntityExists<T>(this MasterDbContext context,
-        Guid id,
+        Guid? id,
         string errMsgKey = null)
     where T : BaseEntity
     {
+        if (!id.HasValue)
+            return;
         var entityExists = await context.Set<T>().AnyAsync(e => e.Id == id && !e.IsDeleted);
         if (!entityExists)
             ErrResponseThrower.NotFound(errMsgKey);

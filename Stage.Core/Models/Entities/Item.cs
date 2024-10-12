@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
-using Stage.Core.Data;
 using Stage.Core.Helpers;
 
 namespace Stage.Core.Models.Entities;
@@ -18,6 +17,8 @@ public class Item : BaseEntity
     #endregion
     
     #region Functional
+    public long Serial { get; set; }
+    
     public ItemCreationType? CreationType { get; set; }
 
     public ItemType Type { get; set; }
@@ -25,8 +26,6 @@ public class Item : BaseEntity
     public ItemState State { get; set; }
     
     public decimal Price { get; set; }
-
-    public long? Serial { get; set; }
     #endregion
     
     #region Non-Functional

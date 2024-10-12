@@ -22,6 +22,7 @@ public class MasterDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     
     //{{INSERTION_POINT}}  
+    public DbSet<EmployeeJobTitle> EmployeeJobTitles { get; set; }
     public DbSet<CustomerTag> CustomerTags { get; set; }
     public DbSet<Discount> Discounts { get; set; }
     public DbSet<ItemTag> ItemTags { get; set; }
@@ -30,7 +31,7 @@ public class MasterDbContext : DbContext
     public DbSet<Reservation> Reservations { get; set; }
     public DbSet<Employee> Employees { get; set; }
     public DbSet<Customer> Customers { get; set; }
-    public DbSet<SystemSettings> SystemSettingses { get; set; }
+    public DbSet<SystemSettings> SystemSettings { get; set; }
 
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)

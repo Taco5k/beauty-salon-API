@@ -6,6 +6,8 @@ namespace Stage.Core.Models.DTOs;
 public class EmployeeDTO : BaseDTO
 {
     #region Auto
+    public EmployeeJobTitleDTOSimplified JobTitle { get; set; }
+    
     public EmployeeCreationType CreationType { get; set; }
 
     public string? Name { get; set; }
@@ -24,6 +26,8 @@ public class EmployeeDTO : BaseDTO
 
 public class EmployeeFormDTO : BaseFormDTO
 {
+    public Guid? JobTitleId { get; set; }
+    
     [Required]
     [StringLength(128, MinimumLength = 2)]
     public string Name { get; set; }
@@ -40,6 +44,8 @@ public class EmployeeFormDTO : BaseFormDTO
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
 {
+    public Guid? JobTitleId { get; set; }
+    
     [StringLength(128, MinimumLength = 2)]
     public string? Name { get; set; }
     
