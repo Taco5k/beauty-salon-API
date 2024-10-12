@@ -107,8 +107,12 @@ public class Seeder
                 CreationType = CustomerCreationType.SEEDED,
                 Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
             });
-            await _masterDbContext.Customers.AddRangeAsync(newCustomers);
-            await _masterDbContext.SaveChangesAsync();
+            foreach (var customer in newCustomers)
+            {
+                customer.Serial = await _masterDbContext.GetNextCustomerSerial();
+                await _masterDbContext.Customers.AddAsync(customer);
+                await _masterDbContext.SaveChangesAsync();
+            }
         }
     }
     public async Task SeedDummyEmployees()
@@ -120,8 +124,12 @@ public class Seeder
                 CreationType = EmployeeCreationType.SEEDED,
                 Name = $"{names[random.Next(names.Count)]} {names[random.Next(names.Count)]}"
             });
-            await _masterDbContext.Employees.AddRangeAsync(newEmployees);
-            await _masterDbContext.SaveChangesAsync();
+            foreach (var employee in newEmployees)
+            {
+                employee.Serial = await _masterDbContext.GetNextEmployeeSerial();
+                await _masterDbContext.Employees.AddAsync(employee);
+                await _masterDbContext.SaveChangesAsync();
+            }
         }
     }
 

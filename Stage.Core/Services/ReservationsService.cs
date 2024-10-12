@@ -67,17 +67,20 @@ public class ReservationsService : BaseService, IReservationsService
 		if (form.NewCustomer != null)
 		{
 			form.NewCustomer.CreationType = CustomerCreationType.BY_ANOTHER_FORM;
-			var newCustomer = await _context.CreateWithMapper<Customer, CustomerDTO>(form.NewCustomer, _mapper);
+			var newCustomer = _mapper.Map<Customer>(form.NewCustomer, opt => opt.Items["DbContext"] = _context);
+			await _context.AddAsync(newCustomer);
+			await _context.SaveChangesAsync();
 			form.CustomerId = newCustomer.Id;
 		}
 		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
 		form.Serial = await _context.GetNextReservationSerial();
-		
 
-		var dto = await _context.CreateWithMapper<Reservation, ReservationDTO>(form, _mapper);
+		var reservation = _mapper.Map<Reservation>(form);
+		await _context.AddAsync(reservation);
+		await _context.SaveChangesAsync();
+		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
 
-		await ReservationLog.Capture(dto.Id, form.CreatorId, _context);
-		
+		var dto = await _context.GetById<Reservation,ReservationDTO>(reservation.Id);
 		return new Response<ReservationDTO>(dto, null, 200);
 	}
 

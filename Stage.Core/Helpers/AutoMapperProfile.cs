@@ -75,8 +75,8 @@ public class AutoMapperProfile : Profile
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<ReservationLog,ReservationLogDTO>();
-        
-        CreateMap<Reservation,ReservationDTO>()
+
+        CreateMap<Reservation, ReservationDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<ReservationFormDTO,Reservation>();
