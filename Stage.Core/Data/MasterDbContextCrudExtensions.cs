@@ -11,17 +11,17 @@ namespace Stage.Core.Data;
 public static class MasterDbContextCrudCreateExtensions
 {
     public static async Task<TDto> CreateWithMapper<TEntity,TDto>(
-        this MasterDbContext context,
+        this MasterDbContext ctx,
         object form,
         IMapper mapper
     )
         where TEntity : BaseEntity
     {
         var entity = mapper.Map<TEntity>(form);
-        await context.Set<TEntity>().AddAsync(entity);
-        await context.SaveChangesAsync();
+        await ctx.Set<TEntity>().AddAsync(entity);
+        await ctx.SaveChangesAsync();
 
-        var dto = await context.Set<TEntity>()
+        var dto = await ctx.Set<TEntity>()
             .Where(e => e.Id == entity.Id)
             .ProjectTo<TDto>(mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
@@ -32,22 +32,22 @@ public static class MasterDbContextCrudCreateExtensions
 public static class MasterDbContextCrudReadExtensions
 {
      public static async Task<T> GetOrException<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Expression<Func<T, bool>> predicate,
          string errMsgKey = null)
          where T : BaseEntity
      {
-         return await context.GetOrException(predicate, null, errMsgKey);
+         return await ctx.GetOrException(predicate, null, errMsgKey);
      }
  
      public static async Task<T> GetOrException<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Expression<Func<T, bool>> predicate,
          Expression<Func<IQueryable<T>, IQueryable<T>>> includes,
          string errMsgKey = null)
          where T : BaseEntity
      {
-         var query = context.Set<T>().Where(predicate).Where(e => !e.IsDeleted);
+         var query = ctx.Set<T>().Where(predicate).Where(e => !e.IsDeleted);
          
          if (includes != null)
          {
@@ -62,16 +62,16 @@ public static class MasterDbContextCrudReadExtensions
      }
  
      public static async Task<TDto> GetOrException<T, TDto>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Expression<Func<T, bool>> predicate,
          string errMsgKey = null)
          where T : BaseEntity
          where TDto : BaseDTO
      {
-         var dto = await context.Set<T>()
+         var dto = await ctx.Set<T>()
              .Where(predicate)
              .Where(e => !e.IsDeleted)
-             .ProjectTo<TDto>(context._mapper.ConfigurationProvider)
+             .ProjectTo<TDto>(ctx._mapper.ConfigurationProvider)
              .FirstOrDefaultAsync();
 
          if (dto == null)
@@ -81,22 +81,22 @@ public static class MasterDbContextCrudReadExtensions
      }
      
      public static async Task<T> GetByIdOrException<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id,
          string errMsgKey = null)
          where T : BaseEntity
      {
-         return await context.GetByIdOrException<T>(id, null, errMsgKey);
+         return await ctx.GetByIdOrException<T>(id, null, errMsgKey);
      }
  
      public static async Task<T> GetByIdOrException<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id,
          Expression<Func<IQueryable<T>, IQueryable<T>>> includes,
          string errMsgKey = null)
          where T : BaseEntity
      {
-         var query = context.Set<T>().Where(e => e.Id == id && !e.IsDeleted);
+         var query = ctx.Set<T>().Where(e => e.Id == id && !e.IsDeleted);
  
          if (includes != null)
              query = includes.Compile()(query);
@@ -109,15 +109,15 @@ public static class MasterDbContextCrudReadExtensions
      }
  
      public static async Task<TDto> GetByIdOrException<T, TDto>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id,
          string errMsgKey = null)
          where T : BaseEntity
          where TDto : BaseDTO
      {
-         var dto = await context.Set<T>()
+         var dto = await ctx.Set<T>()
              .Where(e => e.Id == id && !e.IsDeleted)
-             .ProjectTo<TDto>(context._mapper.ConfigurationProvider)
+             .ProjectTo<TDto>(ctx._mapper.ConfigurationProvider)
              .FirstOrDefaultAsync();
  
          if (dto == null)
@@ -127,20 +127,20 @@ public static class MasterDbContextCrudReadExtensions
      }
      
      public static async Task<T> GetById<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id) 
          where T : BaseEntity
      {
-         return await context.GetById<T>(id, null);
+         return await ctx.GetById<T>(id, null);
      }
  
      public static async Task<T> GetById<T>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id,
          Expression<Func<IQueryable<T>, IQueryable<T>>> includes)
          where T : BaseEntity
      {
-         var query = context.Set<T>().Where(e => e.Id == id && !e.IsDeleted);
+         var query = ctx.Set<T>().Where(e => e.Id == id && !e.IsDeleted);
  
          if (includes != null)
              query = includes.Compile()(query);
@@ -150,13 +150,13 @@ public static class MasterDbContextCrudReadExtensions
      }
      
      public static async Task<TDto> GetById<T,TDto>(
-         this MasterDbContext context,
+         this MasterDbContext ctx,
          Guid id)
          where T : BaseEntity
      {
-         var dto = await context.Set<T>()
+         var dto = await ctx.Set<T>()
              .Where(e => e.Id == id)
-             .ProjectTo<TDto>(context._mapper.ConfigurationProvider)
+             .ProjectTo<TDto>(ctx._mapper.ConfigurationProvider)
              .FirstOrDefaultAsync();
          return dto;
      }   
@@ -165,39 +165,39 @@ public static class MasterDbContextCrudReadExtensions
 public static class MasterDbContextCrudUpdateExtensions
 {
     public static async Task UpdateWithMapperOrException<TEntity, TUpdate>(
-        this MasterDbContext context,
+        this MasterDbContext ctx,
         TUpdate update,
         IMapper mapper)
         where TEntity : BaseEntity
         where TUpdate : BaseUpdateDTO
     {
-        var entity = await context.Set<TEntity>().FindAsync(update.Id);
+        var entity = await ctx.Set<TEntity>().FindAsync(update.Id);
         if (entity == null) 
             ErrResponseThrower.NotFound();
         mapper.Map(update, entity);
-        context.Update(entity);
-        await context.SaveChangesAsync();
+        ctx.Update(entity);
+        await ctx.SaveChangesAsync();
     }
 }
 
 public static class MasterDbContextCrudDeleteExtensions
 {
     public static async Task SoftDeleteOrException<T>(
-        this MasterDbContext context,
+        this MasterDbContext ctx,
         Guid id,
         string? errMsgEn = null,
         string? errMsgAr = null,
         string? errMsgKu = null)
         where T : BaseEntity
     {
-        var entity = await context.Set<T>()
+        var entity = await ctx.Set<T>()
             .Where(e => e.Id == id && !e.IsDeleted)
             .FirstOrDefaultAsync();
         if (entity == null)
             ErrResponseThrower.NotFound();
 
-        await entity.Delete(context);
-        context.Update(entity);
-        await context.SaveChangesAsync();
+        await entity.Delete(ctx);
+        ctx.Update(entity);
+        await ctx.SaveChangesAsync();
     }
 }
