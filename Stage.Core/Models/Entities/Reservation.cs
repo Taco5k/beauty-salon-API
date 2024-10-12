@@ -24,9 +24,7 @@ public class Reservation : BaseEntity
     #endregion
     
     #region Non-Functional
-
     [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
-
     #endregion
 
     #region Many-To-N

@@ -15,7 +15,7 @@ public class ReservationDTO : BaseDTO
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
-
+    
     public List<string>? Notes { get; set; }
     #endregion
     
@@ -65,7 +65,9 @@ public class ReservationUpdateDTO : BaseUpdateDTO
 public class ReservationFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
+    
     public Guid? CustomerId { get; set; }
+    public string? CustomerName { get; set; }
 
     public ReservationState? State { get; set; }
     
