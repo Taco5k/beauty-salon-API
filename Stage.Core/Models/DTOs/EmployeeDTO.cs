@@ -9,6 +9,7 @@ public class EmployeeDTO : BaseDTO
 {
     #region Auto
     public EmployeeJobTitleDTOSimplified JobTitle { get; set; }
+    public List<EmployeeJobSpecificationDTO>? JobSpecifications { get; set; }
     
     public CreationType CreationType { get; set; }
 
@@ -46,6 +47,8 @@ public class EmployeeFormDTO : BaseFormDTO
     
     [StringLength(1024)]
     public string? Notes { get; set; }
+
+    public List<Guid>? JobSpecificationsIds { get; set; }
 }
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
@@ -63,6 +66,8 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     
     [StringLength(1024)]
     public string? Notes { get; set; }
+    
+    public List<Guid>? JobSpecificationsIds { get; set; }
 }
 
 public class EmployeeFilter : BaseFilter

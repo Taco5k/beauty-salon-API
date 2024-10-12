@@ -49,10 +49,15 @@ public class EmployeesService : BaseService, IEmployeesService
 	public async Task<Response<EmployeeDTO>> Create(EmployeeFormDTO form)
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(form.JobTitleId, "Job title not found");
+		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(form.JobSpecificationsIds, "Job specification not found");
 
 		form.Serial = await _context.GetNextEmployeeSerial();
-		
-	    var dto = await _context.CreateWithMapper<Employee,EmployeeDTO>(form, _mapper);
+
+		var employee = _mapper.Map<Employee>(form, opts: opts => opts.Items["DbContext"] = _context);
+		await _context.AddAsync(employee);
+		await _context.SaveChangesAsync();
+
+		var dto = await _context.GetById<Employee, EmployeeDTO>(employee.Id);
 
 		return new Response<EmployeeDTO>(dto, null, 200);
 	}
@@ -60,9 +65,17 @@ public class EmployeesService : BaseService, IEmployeesService
 	public async Task Update(EmployeeUpdateDTO update)
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(update.JobTitleId, "Job title not found");
-	    await _context.UpdateWithMapperOrException<Employee,EmployeeUpdateDTO>(update, _mapper);
+		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(update.JobSpecificationsIds);
+
+		var employee = await _context.GetOrException<Employee>(e => e.Id == update.Id,
+			includes: e => e.Include(e => e.JobSpecifications),
+			"Employee not found");
+		_mapper.Map(update, employee);
+
+		_context.Update(employee);
+		await _context.SaveChangesAsync();
 	}
 
-	public async Task Delete(Guid id) =>
-	    await _context.SoftDeleteOrException<Employee>(id);
+	public async Task Delete(Guid id) => await _context.SoftDeleteOrException<Employee>(id);
+	
 }

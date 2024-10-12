@@ -12,6 +12,11 @@ public class EmployeeJobSpecificationDTO : BaseDTO
     #region Manual
     #endregion
 } 
+public class EmployeeJobSpecificationDTOSimplified
+{
+    public Guid? Id { get; set; }
+    public string? Name { get; set; }
+} 
 
 public class EmployeeJobSpecificationFormDTO : BaseFormDTO
 {

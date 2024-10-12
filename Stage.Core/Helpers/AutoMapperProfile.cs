@@ -30,6 +30,7 @@ public class AutoMapperProfile : Profile
         //{{INSERTION_POINT}}
         
         CreateMap<EmployeeJobSpecification,EmployeeJobSpecificationDTO>();
+        CreateMap<EmployeeJobSpecification,EmployeeJobSpecificationDTOSimplified>();
         CreateMap<EmployeeJobSpecificationFormDTO,EmployeeJobSpecification>();
         CreateMap<EmployeeJobSpecificationUpdateDTO,EmployeeJobSpecification>()
             .IgnoreNullAndEmptyGuids();
@@ -91,7 +92,13 @@ public class AutoMapperProfile : Profile
         CreateMap<Employee,EmployeeDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
-        CreateMap<EmployeeFormDTO,Employee>();
+        CreateMap<EmployeeFormDTO,Employee>()
+            .ForMember(
+                dest => dest.JobSpecifications,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeeJobSpecifications.Where(e => src.JobSpecificationsIds.Contains(e.Id)).ToList()
+                        : new List<EmployeeJobSpecification>()));
         CreateMap<EmployeeUpdateDTO,Employee>()
             .IgnoreNullAndEmptyGuids();
 
