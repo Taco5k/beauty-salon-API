@@ -75,6 +75,9 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
+                    b.Property<int?>("Gender")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Img")
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");

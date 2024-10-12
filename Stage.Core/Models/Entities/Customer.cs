@@ -30,6 +30,8 @@ public class Customer : BaseEntity
 
     [MaxLength(128)]
     public string? Img { get; set; }
+
+    public Gender? Gender { get; set; }
     #endregion
     
     #region Many-To-N
@@ -44,4 +46,10 @@ public enum CustomerCreationType
     SEEDED = 0,
     NORMAL_CRUD = 2,
     BY_ANOTHER_FORM = 4
+}
+
+public enum Gender
+{
+    MALE = 0,
+    FEMALE = 1
 }

@@ -34,6 +34,8 @@ public class CustomersService : BaseService, ICustomersService
 			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
 			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))
 			
+			.Where(e => filter.Gender == null || e.Gender == filter.Gender)
+			
 			.OrderByCreationDate()
 			.ProjectTo<CustomerDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);

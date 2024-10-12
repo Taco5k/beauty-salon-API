@@ -54,6 +54,10 @@ public class CustomersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
+    ///
+    /// Gender
+    /// - MALE = 0
+    /// - FEMALE = 1
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -72,6 +76,10 @@ public class CustomersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
+    ///
+    /// Gender
+    /// - MALE = 0
+    /// - FEMALE = 1
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
@@ -94,6 +102,10 @@ public class CustomersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
+    ///
+    /// Gender
+    /// - MALE = 0
+    /// - FEMALE = 1
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -118,6 +130,10 @@ public class CustomersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
+    ///
+    /// Gender
+    /// - MALE = 0
+    /// - FEMALE = 1
     /// </remarks>
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
