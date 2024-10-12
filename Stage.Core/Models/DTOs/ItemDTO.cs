@@ -31,8 +31,10 @@ public class ItemDTO : BaseDTO
     #endregion
 
     #region Manual
+    public string? Serial { get; set; }
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
+    
     #endregion
 } 
 

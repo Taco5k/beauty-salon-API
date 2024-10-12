@@ -133,12 +133,17 @@ public class Seeder
             {
                 CreationType = ItemCreationType.SEEDED,
                 Img = "string.jpg",
-
+                
                 Name = e,
-                Price = random.Next(250, 250_000)
-            });
-            await _masterDbContext.AddRangeAsync(newItems);
-            await _masterDbContext.SaveChangesAsync();
+                Price = random.Next(250, 250_000),
+            }).ToList();
+            
+            foreach (var item in newItems)
+            {
+                item.Serial = await _masterDbContext.GetNextItemSerial();
+                await _masterDbContext.Items.AddAsync(item);
+                await _masterDbContext.SaveChangesAsync();
+            }
         }
     }
     #endregion
