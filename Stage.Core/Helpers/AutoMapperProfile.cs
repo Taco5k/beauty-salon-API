@@ -48,7 +48,7 @@ public class AutoMapperProfile : Profile
 
         CreateMap<Item, ItemDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5)))
+                src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
         CreateMap<ItemFormDTO, Item>()
