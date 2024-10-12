@@ -33,6 +33,8 @@ public class ItemsService : BaseService, IItemsService
 			
 			.Where(e => filter.CreationType == null || e.CreationType == filter.CreationType)
 			.Where(e => filter.Type == null || e.Type == filter.Type)
+			.Where(e => filter.State == null || e.State == filter.State)
+			.Where(e => filter.BelongsTo == null || e.BelongsTo == filter.BelongsTo)
 			
 			.Where(e => filter.MinPrice == null || e.Price >= filter.MinPrice)
 			.Where(e => filter.MaxPrice == null || e.Price <= filter.MaxPrice)

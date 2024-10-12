@@ -32,13 +32,21 @@ public class ItemsController : BaseController
     /// Enums
     /// ---
     /// Creation Type
-    /// - SEEDED = 0,
-    /// - NORMAL_CURD = 2,
+    /// - SEEDED = 0
+    /// - NORMAL_CURD = 2
     /// - BY_ANOTHER_FORM = 4
     ///
     /// Type
-    /// - SERVICE = 0,
+    /// - SERVICE = 0
     /// - PRODUCT = 2
+    ///
+    /// State
+    /// - ACTIVE = 0
+    /// - FROZEN = 2
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -55,13 +63,21 @@ public class ItemsController : BaseController
     /// Enums
     /// ---
     /// Creation Type
-    /// - SEEDED = 0,
-    /// - NORMAL_CURD = 2,
+    /// - SEEDED = 0
+    /// - NORMAL_CURD = 2
     /// - BY_ANOTHER_FORM = 4
     ///
     /// Type
-    /// - SERVICE = 0,
+    /// - SERVICE = 0
     /// - PRODUCT = 2
+    ///
+    /// State
+    /// - ACTIVE = 0
+    /// - FROZEN = 2
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ItemDTO>>> GetById(Guid id) =>
@@ -76,13 +92,21 @@ public class ItemsController : BaseController
     /// Enums
     /// ---
     /// Creation Type
-    /// - SEEDED = 0,
-    /// - NORMAL_CURD = 2,
+    /// - SEEDED = 0
+    /// - NORMAL_CURD = 2
     /// - BY_ANOTHER_FORM = 4
     ///
     /// Type
-    /// - SERVICE = 0,
+    /// - SERVICE = 0
     /// - PRODUCT = 2
+    ///
+    /// State
+    /// - ACTIVE = 0
+    /// - FROZEN = 2
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
@@ -102,13 +126,21 @@ public class ItemsController : BaseController
     /// Enums
     /// ---
     /// Creation Type
-    /// - SEEDED = 0,
-    /// - NORMAL_CURD = 2,
+    /// - SEEDED = 0
+    /// - NORMAL_CURD = 2
     /// - BY_ANOTHER_FORM = 4
     ///
     /// Type
-    /// - SERVICE = 0,
+    /// - SERVICE = 0
     /// - PRODUCT = 2
+    ///
+    /// State
+    /// - ACTIVE = 0
+    /// - FROZEN = 2
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -131,13 +163,21 @@ public class ItemsController : BaseController
     /// Enums
     /// ---
     /// Creation Type
-    /// - SEEDED = 0,
-    /// - NORMAL_CURD = 2,
+    /// - SEEDED = 0
+    /// - NORMAL_CURD = 2
     /// - BY_ANOTHER_FORM = 4
     ///
     /// Type
-    /// - SERVICE = 0,
+    /// - SERVICE = 0
     /// - PRODUCT = 2
+    ///
+    /// State
+    /// - ACTIVE = 0
+    /// - FROZEN = 2
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]

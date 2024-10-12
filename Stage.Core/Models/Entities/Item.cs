@@ -21,10 +21,14 @@ public class Item : BaseEntity
 
     public ItemType Type { get; set; }
     
+    public ItemState State { get; set; }
+    
     public decimal Price { get; set; }
     #endregion
     
     #region Non-Functional
+    public ItemBelongsTo BelongsTo { get; set; }
+    
     [MaxLength(128)]
     public string Name { get; set; }
 
@@ -65,4 +69,16 @@ public enum ItemType
 {
     SERVICE = 0,
     PRODUCT = 2
+}
+
+public enum ItemState
+{
+    ACTIVE = 0,
+    FROZEN = 2
+}
+
+public enum ItemBelongsTo
+{
+    CLINIC = 0,
+    SALON = 2
 }
