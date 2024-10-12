@@ -27,16 +27,19 @@ public class SystemSettings : BaseEntity
     [MaxLength(16)]
     public string? PhoneWhatsapp { get; set; }
     #endregion
+
+    #region Serials
+    public long SerialLastItem { get; set; } = 0;
+    #endregion
     
     #region Many-To-N
     #endregion
 
     #region Helper methods
 
-    public static async Task<SystemSettings> Get(MasterDbContext _dbContext, IMapper _mapper)
+    public static async Task<SystemSettings> Get(MasterDbContext _dbContext)
     {
         var entity = await _dbContext.SystemSettingses
-            .ProjectTo<SystemSettings>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
         if (entity == null)
         {

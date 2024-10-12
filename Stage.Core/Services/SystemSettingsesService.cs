@@ -24,7 +24,7 @@ public class SystemSettingsesService : BaseService, ISystemSettingsesService
 	}
 	public async Task Update(SystemSettingsUpdateDTO update)
 	{
-		var entity = await SystemSettings.Get(_context, _mapper);
+		var entity = await SystemSettings.Get(_context);
 		_mapper.Map(update,entity);
 		_context.Update(entity);
 		await _context.SaveChangesAsync();
