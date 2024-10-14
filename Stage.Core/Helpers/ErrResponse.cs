@@ -34,25 +34,25 @@ public static class ErrResponseThrower
     {
         throw new ErrResponseException(msgKey, 400, args);
     }
-    public static void Unauthorized(string msgKey = "UNAUTHORIZED")
+    public static void Unauthorized(string msgKey = "UNAUTHORIZED", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 401);
+        throw new ErrResponseException(msgKey, 401, args);
     }
-    public static void Forbidden(string msgKey = "FORBIDDEN")
+    public static void Forbidden(string msgKey = "FORBIDDEN", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 403);
+        throw new ErrResponseException(msgKey, 403, args);
     }
-    public static void NotFound(string msgKey = "NOT_FOUND")
+    public static void NotFound(string msgKey = "NOT_FOUND", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 404);
+        throw new ErrResponseException(msgKey, 404, args);
     }
-    public static void Conflict(string msgKey = "CONFLICT")
+    public static void Conflict(string msgKey = "CONFLICT", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 409);
+        throw new ErrResponseException(msgKey, 409, args);
     }
     
-    public static void InternalServerErr(string msgKey = "INTERNAL_SERVER_ERROR")
+    public static void InternalServerErr(string msgKey = "INTERNAL_SERVER_ERROR", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 500);
+        throw new ErrResponseException(msgKey, 500, args);
     }
 }
