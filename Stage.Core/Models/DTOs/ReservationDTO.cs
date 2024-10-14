@@ -13,6 +13,8 @@ public class ReservationDTO : BaseDTO
 
     public CustomerDTOSimplified Customer { get; set; }
 
+    public CartDTOSimplified Cart { get; set; }
+
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     

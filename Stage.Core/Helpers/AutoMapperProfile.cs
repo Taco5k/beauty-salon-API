@@ -37,6 +37,7 @@ public class AutoMapperProfile : Profile
         CreateMap<CartItemFormDTO,CartItem>();
         
         CreateMap<Cart,CartDTO>();
+        CreateMap<Cart,CartDTOSimplified>();
         CreateMap<CartUpdateDTO,Cart>()
             .IgnoreNullAndEmptyGuids();
         
