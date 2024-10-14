@@ -37,9 +37,11 @@ public class ItemDTO : BaseDTO
     #endregion
 } 
 
-public class ItemDTOSimplified : BaseDTO
+public class ItemDTOSimplified
 {
     #region Auto
+    public Guid? Id { get; set; }
+    
     public DiscountDTO Discount { get; set; }
 
     public CreationType? CreationType { get; set; }
