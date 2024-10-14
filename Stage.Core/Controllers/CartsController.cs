@@ -10,7 +10,7 @@ using Stage.Core.Services;
 namespace Stage.Core.Controllers;
 
 /// <summary>
-/// Basic cruds and OPS
+/// Basic cruds and reservation carts OPS
 /// </summary>
 public class CartsController : BaseController
 {
