@@ -8,11 +8,14 @@ public class ErrResponseException : Exception
 {
     public int StatusCode { get; set; }
     public string MsgKey { get; set; }
+
+    private object[] _args;
     
     public ErrResponseException(string msgKey, int statusCode, params object[] args)
     {
         MsgKey = msgKey;
         StatusCode = statusCode;
+        _args = args;
     }
 
 
@@ -23,7 +26,7 @@ public class ErrResponseException : Exception
         return JsonSerializer.Serialize(new
         {
             statusCode = StatusCode,
-            msg = Localizer.GetLocalized(MsgKey, lang)
+            msg = Localizer.GetLocalized(MsgKey, lang, _args)
         });
     }
 }

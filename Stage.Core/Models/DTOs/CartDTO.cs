@@ -13,6 +13,8 @@ public class CartDTO : BaseDTO
     #endregion
     
     #region Manual
+    public decimal? PriceOriginal { get; set; }
+    public decimal? PriceFinal { get; set; }
     #endregion
 } 
 

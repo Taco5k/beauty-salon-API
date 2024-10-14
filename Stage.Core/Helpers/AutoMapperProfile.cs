@@ -36,7 +36,11 @@ public class AutoMapperProfile : Profile
                 src => src.GetFinalPrice()));
         CreateMap<CartItemFormDTO,CartItem>();
         
-        CreateMap<Cart,CartDTO>();
+        CreateMap<Cart,CartDTO>()
+            .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
+                src => src.GetOriginalPrice()))
+            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
+                src => src.GetFinalPrice()));
         CreateMap<Cart,CartDTOSimplified>();
         CreateMap<CartUpdateDTO,Cart>()
             .IgnoreNullAndEmptyGuids();

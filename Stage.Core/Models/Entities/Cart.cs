@@ -21,6 +21,14 @@ public class Cart : BaseEntity
     #region Many-To-N
     public ICollection<CartItem> Items { get; set; } = new List<CartItem>();
     #endregion
+
+    #region Helper Methods
+    public decimal GetOriginalPrice() =>
+        Items.Sum(e => e.GetOriginalPrice());
+    
+    public decimal GetFinalPrice() =>
+        Items.Sum(e => e.GetFinalPrice());
+    #endregion
 }
 
 public enum CartState
