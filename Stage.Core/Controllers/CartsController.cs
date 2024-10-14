@@ -27,6 +27,14 @@ public class CartsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State
+	/// - PENDING = 0
+	/// - PROCESSING = 2
+	/// - INVOICE = 4,
+	/// - COMPLETED = 6
     /// </remarks>
 	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -39,6 +47,14 @@ public class CartsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State
+	/// - PENDING = 0
+	/// - PROCESSING = 2
+	/// - INVOICE = 4,
+	/// - COMPLETED = 6
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -50,6 +66,14 @@ public class CartsController : BaseController
     /// </summary>
     /// <remarks>
     /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State
+	/// - PENDING = 0
+	/// - PROCESSING = 2
+	/// - INVOICE = 4,
+	/// - COMPLETED = 6
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]

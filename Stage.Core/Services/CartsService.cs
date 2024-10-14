@@ -28,6 +28,8 @@ public class CartsService : BaseService, ICartsService
 			
 			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
 			
+			.Where(e => filter.State == null || e.State == filter.State)
+			
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);

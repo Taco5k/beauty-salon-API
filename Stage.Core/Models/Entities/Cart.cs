@@ -11,11 +11,22 @@ public class Cart : BaseEntity
     #endregion
     
     #region Functional
+
+    public CartState State { get; set; } = CartState.PENDING;
     #endregion
     
     #region Non-Functional
     #endregion
     
     #region Many-To-N
+    public ICollection<CartItem> Items { get; set; } = new List<CartItem>();
     #endregion
+}
+
+public enum CartState
+{
+    PENDING = 0,
+    PROCESSING = 2,
+    INVOICE = 4,
+    COMPLETED = 6
 }

@@ -37,6 +37,37 @@ public class ItemDTO : BaseDTO
     #endregion
 } 
 
+public class ItemDTOSimplified : BaseDTO
+{
+    #region Auto
+    public DiscountDTO Discount { get; set; }
+
+    public CreationType? CreationType { get; set; }
+     
+    public ItemType? Type { get; set; }
+    
+    public ItemState? State { get; set; }
+    
+    public ItemBelongsTo? BelongsTo { get; set; }
+
+
+    public string? Name { get; set; }
+    public string? Description { get; set; }
+    
+    public string? Img { get; set; }
+    public List<string>? Imgs { get; set; }
+
+    public List<ItemTagDTOSimplified> Tags { get; set; }
+    #endregion
+    
+    #region Manual
+    public string? Serial { get; set; }
+    public decimal? PriceOriginal { get; set; }
+    public decimal? PriceFinal { get; set; }
+    #endregion
+} 
+
+
 public class ItemFormDTO : BaseFormDTO
 {
     [JsonIgnore]

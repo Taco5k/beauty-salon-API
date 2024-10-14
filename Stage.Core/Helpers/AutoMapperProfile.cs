@@ -28,6 +28,13 @@ public class AutoMapperProfile : Profile
         
         
         //{{INSERTION_POINT}}
+
+        CreateMap<CartItem, CartItemDTO>()
+            .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
+                src => src.GetOriginalPrice()))
+            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
+                src => src.GetFinalPrice()));
+        CreateMap<CartItemFormDTO,CartItem>();
         
         CreateMap<Cart,CartDTO>();
         CreateMap<CartUpdateDTO,Cart>()
@@ -63,6 +70,11 @@ public class AutoMapperProfile : Profile
             .IgnoreNullAndEmptyGuids();
 
         CreateMap<Item, ItemDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
+            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
+        CreateMap<Item, ItemDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
