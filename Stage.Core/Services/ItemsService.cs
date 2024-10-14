@@ -27,6 +27,8 @@ public class ItemsService : BaseService, IItemsService
 	public async Task<Response<PagedList<ItemDTO>>> GetAll(ItemFilter filter)
 	{
 		var items = await _context.Items
+			.Include(e => e.Discount)
+			
 			.WhereBaseFilter(filter)
 			
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
@@ -56,7 +58,12 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task<Response<ItemDTO>> GetById(Guid id)
 	{
-        var dto = await _context.GetByIdOrException<Item, ItemDTO>(id);
+        var dto = await _context.Items.Where(e => e.Id == id)
+	        .Include(e => e.Discount)
+	        .ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)
+	        .FirstOrDefaultAsync();
+        if (dto == null)
+	        ErrResponseThrower.BadRequest("Item not found");
 		return new Response<ItemDTO>(dto, null, 200);
 	}
 
