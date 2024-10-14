@@ -22,6 +22,6 @@ public class CartItemFormDTO : BaseFormDTO
     public Guid ItemId { get; set; }
     
     [Required]
-    [Range(1, Int32.MaxValue)]
+    [Range(1, 30)]
     public int Quantity { get; set; }
 }
