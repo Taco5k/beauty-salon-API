@@ -11,8 +11,10 @@ public class Cart : BaseEntity
     #endregion
     
     #region Functional
-
     public CartState State { get; set; } = CartState.PENDING;
+
+    public decimal? PricePaid { get; set; }
+    public decimal? PriceTotal { get; set; }
     #endregion
     
     #region Non-Functional

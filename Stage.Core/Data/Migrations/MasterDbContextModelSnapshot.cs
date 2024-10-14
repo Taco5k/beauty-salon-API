@@ -83,6 +83,12 @@ namespace Stage.Core.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<decimal?>("PricePaid")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("PriceTotal")
+                        .HasColumnType("numeric");
+
                     b.Property<Guid?>("ReservationId")
                         .HasColumnType("uuid");
 

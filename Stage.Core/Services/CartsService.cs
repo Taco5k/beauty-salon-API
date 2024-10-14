@@ -34,8 +34,14 @@ public class CartsService : BaseService, ICartsService
 			.WhereBaseFilter(filter)
 			
 			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
-			
-			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
+	        
+			.Where(e => filter.State == null || e.State == filter.State)
+	        
+			.Where(e => filter.MinPricePaid == null || e.PricePaid >= filter.MinPricePaid)
+			.Where(e => filter.MaxPricePaid == null || e.PricePaid <= filter.MaxPricePaid)
+	        
+			.Where(e => filter.MinPriceTotal == null || e.PriceTotal >= filter.MinPriceTotal)
+			.Where(e => filter.MaxPriceTotal == null || e.PriceTotal <= filter.MaxPriceTotal)
 			
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
@@ -94,11 +100,20 @@ public class CartsService : BaseService, ICartsService
 
 		if (actionForm.Action == CartAction.SET_TO_INVOICE)
 		{
+			if (cart.State != CartState.PROCESSING)
+				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			cart.State = CartState.INVOICE;
+		}
+		else if (actionForm.Action == CartAction.PAY)
+		{
+			ErrResponseThrower.InternalServerErr("Not implemented yet");
 		}
 		else
 		{
 			ErrResponseThrower.InternalServerErr("Not implemented yet");
 		}
+
+		_context.Update(cart);
+		await _context.SaveChangesAsync();
 	}
 }

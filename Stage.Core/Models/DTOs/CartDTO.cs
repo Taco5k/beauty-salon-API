@@ -12,6 +12,9 @@ public class CartDTO : BaseDTO
 
     public CartState? State { get; set; }
 
+    public decimal? PricePaid { get; set; }
+    public decimal? PriceTotal { get; set; }
+
     public List<CartItemDTO>? Items { get; set; }
     #endregion
     
@@ -21,13 +24,17 @@ public class CartDTO : BaseDTO
     #endregion
 } 
 
-public class CartDTOSimplified : BaseDTO
+public class CartDTOSimplified
 {
+    public Guid? Id { get; set; }
+    
     #region Auto
     public CartState? State { get; set; }
+    
+    public decimal? PricePaid { get; set; }
+    public decimal? PriceTotal { get; set; }
 
     public List<CartItemDTO>? Items { get; set; } = new List<CartItemDTO>();
-
     #endregion
 
     #region Manual
@@ -45,6 +52,11 @@ public class CartFilter : BaseFilter
     public Guid? ReservationId { get; set; }
 
     public CartState? State { get; set; }
+
+    public decimal? MinPricePaid { get; set; }
+    public decimal? MaxPricePaid { get; set; }
+    public decimal? MinPriceTotal { get; set; }
+    public decimal? MaxPriceTotal { get; set; }
 }
 
 public class CartActionForm
@@ -59,5 +71,6 @@ public class CartActionForm
 
 public enum CartAction
 {
-    SET_TO_INVOICE = 0
+    SET_TO_INVOICE = 0,
+    PAY = 2
 }

@@ -111,6 +111,7 @@ public class CartsController : BaseController
     ///
     /// Action
     /// - SET_TO_INVOICE = 0 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
+    /// - PAY = 2 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// </remarks>
     [Authorize]
     [HttpPut("{id}/act")]
