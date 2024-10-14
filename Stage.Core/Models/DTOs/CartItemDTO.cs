@@ -5,7 +5,8 @@ namespace Stage.Core.Models.DTOs;
 public class CartItemDTO : BaseDTO
 {
     #region Auto
-    public ItemDTOSimplified? Item { get; set; }
+    //public ItemDTOSimplified? Item { get; set; }
+    public ItemDTO? Item { get; set; }
 
     public int? Quantity { get; set; }
     #endregion

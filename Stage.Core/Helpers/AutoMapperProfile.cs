@@ -30,6 +30,7 @@ public class AutoMapperProfile : Profile
         //{{INSERTION_POINT}}
 
         CreateMap<CartItem, CartItemDTO>()
+            .ForMember(dest => dest.Item, opt => opt.MapFrom(src => src.Item))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
                 src => src.GetOriginalPrice()))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
