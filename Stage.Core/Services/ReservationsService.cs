@@ -105,7 +105,11 @@ public class ReservationsService : BaseService, IReservationsService
 	{
 		var reservation = await _context.GetByIdOrException<Reservation>(
 			actionForm.Id,
-			includes: e => e.Include(e => e.Cart)
+			includes: e => e
+				.Include(e => e.Cart)
+				.ThenInclude(e => e.Items)
+				.ThenInclude(e => e.Item)
+				.ThenInclude(e => e.Discount)
 			,"RESERVATION_NOT_FOUND");
 		if (actionForm.Action == ReservationAction.CANCEL)
 		{
@@ -133,6 +137,9 @@ public class ReservationsService : BaseService, IReservationsService
 
 			reservation.State = ReservationState.PROCESSING;
 			reservation.Cart.State = CartState.PROCESSING;
+			reservation.Cart.PricePaid = 0;
+			reservation.Cart.PriceTotal = reservation.Cart.GetFinalPrice();
+				
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
