@@ -63,7 +63,7 @@ public class ItemsService : BaseService, IItemsService
 	        .ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)
 	        .FirstOrDefaultAsync();
         if (dto == null)
-	        ErrResponseThrower.BadRequest("Item not found");
+	        ErrResponseThrower.NotFound("Item not found");
 		return new Response<ItemDTO>(dto, null, 200);
 	}
 

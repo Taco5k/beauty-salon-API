@@ -25,6 +25,10 @@ public class CartsService : BaseService, ICartsService
 	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
 	{
 		var carts = await _context.Carts
+	        .Include(e => e.Items)
+	        .ThenInclude(e => e.Item)
+	        .ThenInclude(e => e.Discount)
+	        
 			.WhereBaseFilter(filter)
 			
 			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
@@ -40,7 +44,16 @@ public class CartsService : BaseService, ICartsService
 
 	public async Task<Response<CartDTO>> GetById(Guid id)
 	{
-        var dto = await _context.GetByIdOrException<Cart, CartDTO>(id);
+        var dto = await _context.Carts.Where(e => e.Id == id)
+	        .Include(e => e.Items)
+	        .ThenInclude(e => e.Item)
+	        .ThenInclude(e => e.Discount)
+	        
+	        .ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
+	        .FirstOrDefaultAsync();
+        if (dto == null)
+	        ErrResponseThrower.NotFound("Cart not found");
+        
 		return new Response<CartDTO>(dto, null, 200);
 	}
 
