@@ -27,6 +27,9 @@ public enum CartState
 {
     PENDING = 0,
     PROCESSING = 2,
+    
     INVOICE = 4,
-    COMPLETED = 6
+    
+    COMPLETED = 10,
+    CANCELED = 12
 }

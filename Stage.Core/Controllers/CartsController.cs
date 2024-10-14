@@ -31,10 +31,11 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-	/// - PENDING = 0
-	/// - PROCESSING = 2
-	/// - INVOICE = 4,
-	/// - COMPLETED = 6
+    /// - PENDING = 0,
+    /// - PROCESSING = 2,
+    /// - INVOICE = 4,
+    /// - COMPLETED = 10,
+    /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -51,10 +52,11 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-	/// - PENDING = 0
-	/// - PROCESSING = 2
-	/// - INVOICE = 4,
-	/// - COMPLETED = 6
+    /// - PENDING = 0,
+    /// - PROCESSING = 2,
+    /// - INVOICE = 4,
+    /// - COMPLETED = 10,
+    /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -70,10 +72,11 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-	/// - PENDING = 0
-	/// - PROCESSING = 2
-	/// - INVOICE = 4,
-	/// - COMPLETED = 6
+    /// - PENDING = 0,
+    /// - PROCESSING = 2,
+    /// - INVOICE = 4,
+    /// - COMPLETED = 10,
+    /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
