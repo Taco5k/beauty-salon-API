@@ -103,13 +103,17 @@ public class ReservationsService : BaseService, IReservationsService
 
 	public async Task Act(ReservationActionForm actionForm)
 	{
-		var reservation = await _context.GetByIdOrException<Reservation>(actionForm.Id, "RESERVATION_NOT_FOUND");
+		var reservation = await _context.GetByIdOrException<Reservation>(
+			actionForm.Id,
+			includes: e => e.Include(e => e.Cart)
+			,"RESERVATION_NOT_FOUND");
 		if (actionForm.Action == ReservationAction.CANCEL)
 		{
 			if (reservation.State != ReservationState.PENDING)
 				ErrResponseThrower.BadRequest("This reservation is not pending");
 
 			reservation.State = ReservationState.CANCELED;
+			reservation.Cart.State = CartState.CANCELED;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}

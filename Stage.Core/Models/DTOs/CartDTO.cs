@@ -14,6 +14,16 @@ public class CartDTO : BaseDTO
     #endregion
 } 
 
+public class CartDTOSimplified : BaseDTO
+{
+    #region Auto
+    public CartState? State { get; set; }
+    #endregion
+    
+    #region Manual
+    #endregion
+} 
+
 public class CartUpdateDTO : BaseUpdateDTO
 {
 }
