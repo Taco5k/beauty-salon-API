@@ -1,0 +1,65 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Models.DTOs;
+using Stage.Core.ActionFilters;
+using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs;
+using Stage.Core.Services;
+
+namespace Stage.Core.Controllers;
+
+/// <summary>
+/// Basic cruds and OPS
+/// </summary>
+public class CartsController : BaseController
+{
+	private readonly ICartsService _cartsService;
+
+	public CartsController(ICartsService cartsService)
+	{
+		_cartsService = cartsService;
+	}
+	
+	#region CRUDs
+    /// <summary>
+    /// Retrieves a paged list
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[Authorize]
+	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
+	[HttpGet]
+	public async Task<ActionResult<Response<PagedList<CartDTO>>>> GetAll([FromQuery] CartFilter filter) =>
+		Ok(await _cartsService.GetAll(filter));
+
+    /// <summary>
+    /// Retrieves a single instance by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[Authorize]
+	[HttpGet("{id}")]
+	public async Task<ActionResult<Response<CartDTO>>> GetById(Guid id) =>
+		Ok(await _cartsService.GetById(id));
+
+    /// <summary>
+    /// Updates an instance determined by its ID
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    /// </remarks>
+	[Authorize]
+	[HttpPut("{id}")]
+	[ProducesResponseType(204)]
+	[ProducesResponseType(404)]
+	public async Task<IActionResult> Update([FromBody] CartUpdateDTO update, Guid id)
+	{
+		update.Id = id;
+		
+		return Ok();
+	}
+	#endregion
+}

@@ -14,6 +14,8 @@ public class Reservation : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Customer? Customer { get; set; }
     public Guid? CustomerId { get; set; }
+
+    public Cart? Cart { get; set; }
     #endregion
     
     #region Functional

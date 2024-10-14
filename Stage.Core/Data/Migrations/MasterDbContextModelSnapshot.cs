@@ -68,6 +68,35 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("ItemItemTag");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid?>("ReservationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReservationId")
+                        .IsUnique();
+
+                    b.ToTable("Carts");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.Property<Guid>("Id")
@@ -754,6 +783,16 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Reservation", "Reservation")
+                        .WithOne("Cart")
+                        .HasForeignKey("Stage.Core.Models.Entities.Cart", "ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Reservation");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
@@ -883,6 +922,8 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
                 {
+                    b.Navigation("Cart");
+
                     b.Navigation("Logs");
                 });
 

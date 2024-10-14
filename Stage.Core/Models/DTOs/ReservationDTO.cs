@@ -23,9 +23,30 @@ public class ReservationDTO : BaseDTO
     public string? Serial { get; set; }
     #endregion
 } 
+public class ReservationDTOSimplified
+{
+    #region Auto
+    public Guid? Id { get; set; }
+    
+    public CustomerDTOSimplified Customer { get; set; }
+
+    public DateTime? DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+    
+    public List<string>? Notes { get; set; }
+    #endregion
+    
+    #region Manual
+    public string? Serial { get; set; }
+    #endregion
+} 
 
 public class ReservationFormDTO : BaseFormDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public Cart Cart { get; set; } = new Cart();
+    
     [JsonIgnore]
     [BindNever]
     public long Serial { get; set; }

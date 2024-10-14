@@ -29,6 +29,10 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<Cart,CartDTO>();
+        CreateMap<CartUpdateDTO,Cart>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<EmployeeJobSpecification,EmployeeJobSpecificationDTO>();
         CreateMap<EmployeeJobSpecification,EmployeeJobSpecificationDTOSimplified>();
         CreateMap<EmployeeJobSpecificationFormDTO,EmployeeJobSpecification>();
@@ -83,6 +87,9 @@ public class AutoMapperProfile : Profile
         CreateMap<ReservationLog,ReservationLogDTO>();
 
         CreateMap<Reservation, ReservationDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')));
+        CreateMap<Reservation, ReservationDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<ReservationFormDTO,Reservation>();
