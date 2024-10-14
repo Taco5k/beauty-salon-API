@@ -96,13 +96,21 @@ public class CartsService : BaseService, ICartsService
 	{
 		await _context.EnsureEntityExists<Cart>(actionForm.Id, "Cart not found");
 
-		var cart = await _context.GetById<Cart>(actionForm.Id.Value);
+		var cart = await _context.GetById<Cart>(
+			actionForm.Id.Value,
+			e => e
+				.Include(e => e.Items)
+				.ThenInclude(e => e.Item)
+				.ThenInclude(e => e.Discount)
+			);
 
 		if (actionForm.Action == CartAction.SET_TO_INVOICE)
 		{
 			if (cart.State != CartState.PROCESSING)
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			cart.State = CartState.INVOICE;
+			cart.PricePaid = 0;
+			cart.PriceTotal = cart.GetFinalPrice();
 		}
 		else if (actionForm.Action == CartAction.PAY)
 		{
