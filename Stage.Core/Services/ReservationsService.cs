@@ -132,6 +132,7 @@ public class ReservationsService : BaseService, IReservationsService
 				ErrResponseThrower.BadRequest("This reservation is not pending nor waiting");
 
 			reservation.State = ReservationState.PROCESSING;
+			reservation.Cart.State = CartState.PROCESSING;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
