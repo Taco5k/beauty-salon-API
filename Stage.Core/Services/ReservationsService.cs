@@ -137,8 +137,6 @@ public class ReservationsService : BaseService, IReservationsService
 
 			reservation.State = ReservationState.PROCESSING;
 			reservation.Cart.State = CartState.PROCESSING;
-			reservation.Cart.PricePaid = 0;
-			reservation.Cart.PriceTotal = reservation.Cart.GetFinalPrice();
 				
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
