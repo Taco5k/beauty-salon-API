@@ -14,6 +14,7 @@ public interface ICartsService
 {
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
+	Task Update(CartUpdateDTO update);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -28,7 +29,7 @@ public class CartsService : BaseService, ICartsService
 			
 			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
 			
-			.Where(e => filter.State == null || e.State == filter.State)
+			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
 			
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
@@ -41,5 +42,32 @@ public class CartsService : BaseService, ICartsService
 	{
         var dto = await _context.GetByIdOrException<Cart, CartDTO>(id);
 		return new Response<CartDTO>(dto, null, 200);
+	}
+
+	public async Task Update(CartUpdateDTO update)
+	{
+		var cart = await _context.GetByIdOrException<Cart>(update.Id,
+			includes: e => e.Include(e => e.Items),
+			"Cart not found");
+		
+		if (cart.State != CartState.PROCESSING)
+			ErrResponseThrower.BadRequest("You can only modify the items of a cart of state Processing");
+
+		foreach (var cartItemForm in update.Items)
+		{
+			var item = await _context.Items
+				.Where(e => e.Id == cartItemForm.ItemId && !e.IsDeleted)
+				.FirstOrDefaultAsync();
+			if (item == null)
+				ErrResponseThrower.BadRequest("Item with Id {0} not found", cartItemForm.ItemId);
+		}
+
+		cart.Items = update.Items.Select(e => new CartItem()
+		{
+			ItemId = e.ItemId,
+			Quantity = e.Quantity
+		}).ToList();
+		_context.Update(cart);
+		await _context.SaveChangesAsync();
 	}
 }

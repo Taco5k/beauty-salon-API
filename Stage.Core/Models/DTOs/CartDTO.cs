@@ -8,6 +8,8 @@ public class CartDTO : BaseDTO
     public ReservationDTO Reservation { get; set; }
 
     public CartState? State { get; set; }
+
+    public List<CartItemDTO>? Items { get; set; }
     #endregion
     
     #region Manual
@@ -18,14 +20,19 @@ public class CartDTOSimplified : BaseDTO
 {
     #region Auto
     public CartState? State { get; set; }
+
+    public List<CartItemDTO>? Items { get; set; } = new List<CartItemDTO>();
+
     #endregion
-    
+
     #region Manual
+
     #endregion
 } 
 
 public class CartUpdateDTO : BaseUpdateDTO
 {
+    public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
 }
 
 public class CartFilter : BaseFilter

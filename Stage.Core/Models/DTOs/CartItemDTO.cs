@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Stage.Core.Models.DTOs;
 
 public class CartItemDTO : BaseDTO
@@ -16,6 +18,10 @@ public class CartItemDTO : BaseDTO
 
 public class CartItemFormDTO : BaseFormDTO
 {
-    public Guid? ItemId { get; set; }
-    public int? Quantity { get; set; }
+    [Required]
+    public Guid ItemId { get; set; }
+    
+    [Required]
+    [Range(1, Int32.MaxValue)]
+    public int Quantity { get; set; }
 }

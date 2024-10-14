@@ -69,6 +69,9 @@ public class CartsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     ///
+    /// Notes:
+    /// - You can only update a cart of state `PROCESSING`, such as adding or removing items.
+    ///
     /// Enums
     /// ---
     /// State

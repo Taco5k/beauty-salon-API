@@ -9,7 +9,7 @@ public class ErrResponseException : Exception
     public int StatusCode { get; set; }
     public string MsgKey { get; set; }
     
-    public ErrResponseException(string msgKey, int statusCode)
+    public ErrResponseException(string msgKey, int statusCode, params object[] args)
     {
         MsgKey = msgKey;
         StatusCode = statusCode;
@@ -30,7 +30,7 @@ public class ErrResponseException : Exception
 
 public static class ErrResponseThrower
 {
-    public static void BadRequest(string msgKey = "BAD_REQUEST")
+    public static void BadRequest(string msgKey = "BAD_REQUEST", params object[] args)
     {
         throw new ErrResponseException(msgKey, 400);
     }
