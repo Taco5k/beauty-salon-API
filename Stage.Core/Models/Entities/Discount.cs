@@ -9,6 +9,7 @@ public class Discount : BaseEntity
     public decimal? Percentage { get; set; }
     public decimal? Amount { get; set; }
     #endregion
+    
     #region Non-Functional
     #endregion
     

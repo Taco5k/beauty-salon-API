@@ -5,7 +5,7 @@ namespace Stage.Core.Models.DTOs;
 public class CartDTO : BaseDTO
 {
     #region Auto
-    public ReservationDTO Reservation { get; set; }
+    public ReservationDTOSimplified Reservation { get; set; }
 
     public CartState? State { get; set; }
 
