@@ -32,7 +32,7 @@ public static class ErrResponseThrower
 {
     public static void BadRequest(string msgKey = "BAD_REQUEST", params object[] args)
     {
-        throw new ErrResponseException(msgKey, 400);
+        throw new ErrResponseException(msgKey, 400, args);
     }
     public static void Unauthorized(string msgKey = "UNAUTHORIZED")
     {
