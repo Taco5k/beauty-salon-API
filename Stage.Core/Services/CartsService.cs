@@ -15,6 +15,8 @@ public interface ICartsService
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task Update(CartUpdateDTO update);
+
+	Task Act(CartActionForm actionForm);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -82,5 +84,21 @@ public class CartsService : BaseService, ICartsService
 		}).ToList();
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
+	}
+
+	public async Task Act(CartActionForm actionForm)
+	{
+		await _context.EnsureEntityExists<Cart>(actionForm.Id, "Cart not found");
+
+		var cart = await _context.GetById<Cart>(actionForm.Id.Value);
+
+		if (actionForm.Action == CartAction.SET_TO_INVOICE)
+		{
+			cart.State = CartState.INVOICE;
+		}
+		else
+		{
+			ErrResponseThrower.InternalServerErr("Not implemented yet");
+		}
 	}
 }

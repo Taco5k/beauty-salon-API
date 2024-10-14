@@ -31,10 +31,10 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-    /// - PENDING = 0,
-    /// - PROCESSING = 2,
-    /// - INVOICE = 4,
-    /// - COMPLETED = 10,
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
@@ -52,10 +52,10 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-    /// - PENDING = 0,
-    /// - PROCESSING = 2,
-    /// - INVOICE = 4,
-    /// - COMPLETED = 10,
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
@@ -75,10 +75,10 @@ public class CartsController : BaseController
     /// Enums
     /// ---
     /// State
-    /// - PENDING = 0,
-    /// - PROCESSING = 2,
-    /// - INVOICE = 4,
-    /// - COMPLETED = 10,
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
 	[Authorize]
@@ -91,6 +91,35 @@ public class CartsController : BaseController
 
 		await _cartsService.Update(update);
 		
+		return Ok();
+	}
+
+    /// <summary>
+    /// Acts upon a cart, such as converting it to an invoice
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
+    /// - CANCELED = 12
+    ///
+    /// Action
+    /// - SET_TO_INVOICE = 0
+    /// </remarks>
+    [Authorize]
+    [HttpPut("{id}/act")]
+	public async Task<IActionResult> Act([FromBody] CartActionForm actionForm, Guid id)
+	{
+		actionForm.Id = id;
+
+		await _cartsService.Act(actionForm);
+			
 		return Ok();
 	}
 	#endregion

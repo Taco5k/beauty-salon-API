@@ -1,3 +1,6 @@
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
@@ -42,4 +45,19 @@ public class CartFilter : BaseFilter
     public Guid? ReservationId { get; set; }
 
     public CartState? State { get; set; }
+}
+
+public class CartActionForm
+{
+    [JsonIgnore]
+    [BindNever]
+    public Guid? Id { get; set; }
+    
+    [Required]
+    public CartAction Action { get; set; }
+}
+
+public enum CartAction
+{
+    SET_TO_INVOICE = 0
 }
