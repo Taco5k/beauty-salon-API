@@ -88,6 +88,8 @@ public class CartsController : BaseController
 	public async Task<IActionResult> Update([FromBody] CartUpdateDTO update, Guid id)
 	{
 		update.Id = id;
+
+		await _cartsService.Update(update);
 		
 		return Ok();
 	}
