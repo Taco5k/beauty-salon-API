@@ -110,7 +110,7 @@ public class CartsController : BaseController
     /// - CANCELED = 12
     ///
     /// Action
-    /// - SET_TO_INVOICE = 0
+    /// - SET_TO_INVOICE = 0 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// </remarks>
     [Authorize]
     [HttpPut("{id}/act")]
