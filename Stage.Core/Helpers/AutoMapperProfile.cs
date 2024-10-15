@@ -28,6 +28,8 @@ public class AutoMapperProfile : Profile
         
         
         //{{INSERTION_POINT}}
+        
+        CreateMap<CartPaymentLog,CartPaymentLogDTO>();
 
         CreateMap<CartItem, CartItemDTO>()
             .ForMember(dest => dest.Item, opt => opt.MapFrom(src => src.Item))

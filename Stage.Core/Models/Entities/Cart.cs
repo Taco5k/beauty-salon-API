@@ -23,6 +23,8 @@ public class Cart : BaseEntity
     
     #region Many-To-N
     public ICollection<CartItem> Items { get; set; } = new List<CartItem>();
+
+    public ICollection<CartPaymentLog> PaymentLogs { get; set; }
     #endregion
 
     #region Helper Methods

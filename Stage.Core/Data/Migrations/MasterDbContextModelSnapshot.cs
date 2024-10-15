@@ -142,6 +142,40 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("CartItems");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.CartPaymentLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("CartState")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal?>("PricePaid")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CartId");
+
+                    b.ToTable("CartPaymentLogs");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.Property<Guid>("Id")
@@ -855,6 +889,16 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Item");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.CartPaymentLog", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Cart", "Cart")
+                        .WithMany("PaymentLogs")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Cart");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
@@ -975,6 +1019,8 @@ namespace Stage.Core.Data.Migrations
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
                     b.Navigation("Items");
+
+                    b.Navigation("PaymentLogs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
