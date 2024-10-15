@@ -100,6 +100,23 @@ public class CartsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     ///
+    /// Actions
+    /// ---
+    /// Converting a cart of state `PROCESSING` to `INVOICE`
+    /// ```
+    /// {
+    ///		"action": 0
+    /// }
+    /// ```
+    ///
+    /// Paying for a cart of state `INVOICE`
+    /// ```
+    /// {
+    ///		"action": 2,
+    ///		"amountToPay": 1000,
+    /// }
+    /// ```
+    ///
     /// Enums
     /// ---
     /// State
