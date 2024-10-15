@@ -19,6 +19,8 @@ public class ReservationDTO : BaseDTO
     public DateTime? DateEnd { get; set; }
     
     public List<string>? Notes { get; set; }
+
+    public List<ReservationTagDTOSimplified>? Tags { get; set; }
     #endregion
     
     #region Manual
@@ -66,6 +68,8 @@ public class ReservationFormDTO : BaseFormDTO
 
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
+
+    public List<Guid>? TagsIds { get; set; }
 }
 
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
@@ -88,6 +92,8 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
+
+    public List<Guid>? TagsIds { get; set; }
 }
 
 public class ReservationFilter : BaseFilter

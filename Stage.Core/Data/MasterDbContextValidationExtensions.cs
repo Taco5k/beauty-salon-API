@@ -28,7 +28,7 @@ public static class MasterDbContextValidationExtensions
         {
             var isValid = await context.Set<T>().AnyAsync(e => e.Id == id && !e.IsDeleted);
             if (!isValid)
-                ErrResponseThrower.NotFound();
+                ErrResponseThrower.NotFound(errMsgKey);
         }
     }
     #endregion

@@ -64,6 +64,7 @@ public class ReservationsService : BaseService, IReservationsService
 
 	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form)
 	{
+		await _context.EnsureEntitiesIdsExists<ReservationTag>(form.TagsIds, "Reservation tag not found");
 		if (form.NewCustomer != null)
 		{
 			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
@@ -73,9 +74,10 @@ public class ReservationsService : BaseService, IReservationsService
 			form.CustomerId = newCustomer.Id;
 		}
 		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
+		
 		form.Serial = await _context.GetNextReservationSerial();
 
-		var reservation = _mapper.Map<Reservation>(form);
+		var reservation = _mapper.Map<Reservation>(form, opts => opts.Items["DbContext"] = _context);
 		await _context.AddAsync(reservation);
 		await _context.SaveChangesAsync();
 		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
@@ -86,14 +88,20 @@ public class ReservationsService : BaseService, IReservationsService
 
 	public async Task Update(ReservationUpdateDTO update)
 	{
+		await _context.EnsureEntitiesIdsExists<ReservationTag>(update.TagsIds, "Reservation tag not found");
+		
 		#region Stupid validation
-		var res = await _context.GetByIdOrException<Reservation>(update.Id, "NOT_FOUND");
-		_mapper.Map(update,res);
-		if (res.DateEnd != null && res.DateEnd < res.DateStart)
+		var reservation = await _context.GetByIdOrException<Reservation>(
+			update.Id,
+			includes: e => e.Include(e => e.Tags)
+			);
+		_mapper.Map(update, reservation, opts => opts.Items["DbContext"] = _context);
+		if (reservation.DateEnd != null && reservation.DateEnd < reservation.DateStart)
 			ErrResponseThrower.BadRequest("Reservation end date must be greater or equal to its start date");
 		#endregion
-		
-		await _context.UpdateWithMapperOrException<Reservation, ReservationUpdateDTO>(update, _mapper);
+
+		_context.Update(reservation);
+		await _context.SaveChangesAsync();
 	}
 
 	public async Task Delete(Guid id) =>

@@ -12,6 +12,12 @@ public class ReservationTagDTO : BaseDTO
     #endregion
 } 
 
+public class ReservationTagDTOSimplified
+{
+    public Guid? Id { get; set; }
+    public string? Name { get; set; }
+} 
+
 public class ReservationTagFormDTO : BaseFormDTO
 {
     [Required]
