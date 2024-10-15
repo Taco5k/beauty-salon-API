@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Stage.Core.Models.Entities;
 
@@ -67,6 +68,19 @@ public class CartActionForm
     
     [Required]
     public CartAction Action { get; set; }
+
+    [Range(1, (double)decimal.MaxValue)]
+    public decimal AmountToPay { get; set; }
+}
+
+public class CartActionFormValidator : AbstractValidator<CartActionForm>
+{
+    public CartActionFormValidator()
+    {
+        RuleFor(e => e.AmountToPay)
+            .NotNull()
+            .When(e => e.Action == CartAction.PAY);
+    }
 }
 
 public enum CartAction

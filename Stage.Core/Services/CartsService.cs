@@ -108,13 +108,25 @@ public class CartsService : BaseService, ICartsService
 		{
 			if (cart.State != CartState.PROCESSING)
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
+			
+			if (!cart.Items.Any())
+				ErrResponseThrower.BadRequest("Cart is empty, please add at least one item");
+			
 			cart.State = CartState.INVOICE;
 			cart.PricePaid = 0;
 			cart.PriceTotal = cart.GetFinalPrice();
+			
+			cart.EnsurePaidPriceIsValid();
 		}
 		else if (actionForm.Action == CartAction.PAY)
 		{
-			ErrResponseThrower.InternalServerErr("Not implemented yet");
+			if (cart.State != CartState.INVOICE)
+				ErrResponseThrower.BadRequest("This cart is not an invoice yet");
+
+			cart.PricePaid += actionForm.AmountToPay;
+			cart.EnsurePaidPriceIsValid();
+			
+			//ErrResponseThrower.InternalServerErr("Not implemented yet");
 		}
 		else
 		{

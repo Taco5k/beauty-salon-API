@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Stage.Core.Helpers;
 
 namespace Stage.Core.Models.Entities;
 
@@ -30,6 +31,15 @@ public class Cart : BaseEntity
     
     public decimal GetFinalPrice() =>
         Items.Sum(e => e.GetFinalPrice());
+
+    public void EnsurePaidPriceIsValid()
+    {
+        if (PricePaid > PriceTotal)
+            ErrResponseThrower.BadRequest("Paid price is greater than total price");
+
+        if (PricePaid == PriceTotal)
+            State = CartState.COMPLETED;
+    }
     #endregion
 }
 
