@@ -16,5 +16,8 @@ public class ReservationTag : BaseEntity
     #endregion
     
     #region Many-To-N
+
+    public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+
     #endregion
 }

@@ -35,6 +35,8 @@ public class Reservation : BaseEntity
 
     public ICollection<ReservationLog> Logs { get; set; } = new List<ReservationLog>();
 
+    public ICollection<ReservationTag> Tags { get; set; } = new List<ReservationTag>();
+
     #endregion
 }
 

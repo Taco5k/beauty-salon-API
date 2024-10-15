@@ -68,6 +68,21 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("ItemItemTag");
                 });
 
+            modelBuilder.Entity("ReservationReservationTag", b =>
+                {
+                    b.Property<Guid>("ReservationsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TagsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ReservationsId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("ReservationReservationTag");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
                     b.Property<Guid>("Id")
@@ -883,6 +898,21 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("Stage.Core.Models.Entities.ItemTag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ReservationReservationTag", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Reservation", null)
+                        .WithMany()
+                        .HasForeignKey("ReservationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.ReservationTag", null)
                         .WithMany()
                         .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
