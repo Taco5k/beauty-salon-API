@@ -20,6 +20,8 @@ public class EmployeeDTO : BaseDTO
     public string? Email { get; set; }
     
     public string? Notes { get; set; }
+
+    public decimal? Salary { get; set; }
     #endregion
 
     #region Manual
@@ -47,6 +49,9 @@ public class EmployeeFormDTO : BaseFormDTO
     
     [StringLength(1024)]
     public string? Notes { get; set; }
+    
+    [Range(1, (double)decimal.MaxValue)] 
+    public decimal Salary { get; set; }
 
     public List<Guid>? JobSpecificationsIds { get; set; }
 }
@@ -67,6 +72,9 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     [StringLength(1024)]
     public string? Notes { get; set; }
     
+    [Range(1, (double)decimal.MaxValue)] 
+    public decimal Salary { get; set; }
+    
     public List<Guid>? JobSpecificationsIds { get; set; }
 }
 
@@ -75,4 +83,7 @@ public class EmployeeFilter : BaseFilter
     public string? Name { get; set; }
     public string? Phone { get; set; }
     public string? Email { get; set; }
+
+    public decimal? MinSalary { get; set; }
+    public decimal? MaxSalary { get; set; }
 }

@@ -341,6 +341,9 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
 
+                    b.Property<decimal?>("Salary")
+                        .HasColumnType("numeric");
+
                     b.Property<long>("Serial")
                         .HasColumnType("bigint");
 

@@ -29,6 +29,8 @@ public class Employee : BaseEntity
     
     [MaxLength(1024)]
     public string? Notes { get; set; }
+    
+    public decimal? Salary { get; set; }
     #endregion
     
     #region Many-To-N

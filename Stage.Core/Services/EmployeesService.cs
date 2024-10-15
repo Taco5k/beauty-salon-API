@@ -33,6 +33,9 @@ public class EmployeesService : BaseService, IEmployeesService
 			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
 			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))
 			
+			.Where(e => filter.MinSalary == null || e.Salary >= filter.MinSalary)
+			.Where(e => filter.MaxSalary == null || e.Salary <= filter.MaxSalary)
+			
 			.OrderByCreationDate()
 			.ProjectTo<EmployeeDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
