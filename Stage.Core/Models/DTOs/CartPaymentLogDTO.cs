@@ -5,7 +5,7 @@ namespace Stage.Core.Models.DTOs;
 public class CartPaymentLogDTO : BaseDTO
 {
     #region Auto
-    public CartDTOSimplified? Cart { get; set; }
+    public Guid? CartId { get; set; }
     
     public decimal? PricePaid { get; set; }
 
