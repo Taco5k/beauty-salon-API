@@ -19,6 +19,8 @@ public class ReservationDTO : BaseDTO
     public DateTime? DateEnd { get; set; }
     
     public List<string>? Notes { get; set; }
+    
+    public ReservationBelongsTo? BelongsTo { get; set; }
 
     public List<ReservationTagDTOSimplified>? Tags { get; set; }
     #endregion
@@ -38,6 +40,8 @@ public class ReservationDTOSimplified
     public DateTime? DateEnd { get; set; }
     
     public List<string>? Notes { get; set; }
+
+    public ReservationBelongsTo? BelongsTo { get; set; }
     #endregion
     
     #region Manual
@@ -68,6 +72,9 @@ public class ReservationFormDTO : BaseFormDTO
 
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
+
+    [Required]
+    public ReservationBelongsTo BelongsTo { get; set; }
 
     public List<Guid>? TagsIds { get; set; }
 }
@@ -103,6 +110,7 @@ public class ReservationFilter : BaseFilter
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
 
+    public ReservationBelongsTo? BelongsTo { get; set; }
     public ReservationState? State { get; set; }
     
     public DateTime? MinDateStart { get; set; }

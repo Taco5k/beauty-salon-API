@@ -22,12 +22,14 @@ public class Reservation : BaseEntity
     public long Serial { get; set; }
     
     public ReservationState State { get; set; }
-    
+
     public DateTime DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     #endregion
     
     #region Non-Functional
+    public ReservationBelongsTo? BelongsTo { get; set; }
+    
     [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
     #endregion
 
@@ -48,4 +50,10 @@ public enum ReservationState
     
     DONE = 100,
     CANCELED = 102
+}
+
+public enum ReservationBelongsTo
+{
+    CLINIC = 0,
+    SALON = 2
 }

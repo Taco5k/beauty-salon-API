@@ -39,6 +39,7 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			
 			.Where(e => filter.State == null || e.State == filter.State)
+			.Where(e => filter.BelongsTo == null || e.BelongsTo == filter.BelongsTo)
 
 			.Where(e => filter.MinDateStart == null || e.DateStart >= filter.MinDateStart)
 			.Where(e => filter.MaxDateStart == null || e.DateStart <= filter.MaxDateStart)

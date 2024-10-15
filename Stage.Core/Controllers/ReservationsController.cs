@@ -56,6 +56,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -80,6 +84,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
@@ -106,6 +114,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     /// </remarks>
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
@@ -133,6 +145,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
     ///
     /// Action:
     /// - CANCEL = 0

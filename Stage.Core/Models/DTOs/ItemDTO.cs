@@ -87,7 +87,6 @@ public class ItemFormDTO : BaseFormDTO
     [Required]
     public ItemType Type { get; set; }
     
-    
     [Required]
     public ItemState State { get; set; }
     
