@@ -102,14 +102,14 @@ public class CartsController : BaseController
     ///
     /// Actions
     /// ---
-    /// Converting a cart of state `PROCESSING` to `INVOICE`
+    /// 1. Converting a cart of state `PROCESSING` to `INVOICE`
     /// ```
     /// {
     ///		"action": 0
     /// }
     /// ```
     ///
-    /// Paying for a cart of state `INVOICE`
+    /// 2. Paying for a cart of state `INVOICE`
     /// ```
     /// {
     ///		"action": 2,
