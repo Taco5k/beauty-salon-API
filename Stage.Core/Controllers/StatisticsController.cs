@@ -7,7 +7,7 @@ using Stage.Core.Models.Statistics;
 
 namespace Stage.Core.Controllers;
 
-#if true
+#if false
 /// <summary>
 /// Statistics, graphs, counts of various tables
 /// </summary>
