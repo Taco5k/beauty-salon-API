@@ -126,6 +126,12 @@ public class CartsService : BaseService, ICartsService
 			cart.PricePaid += actionForm.AmountToPay;
 			cart.EnsurePaidPriceIsValid();
 			
+			_context.Update(cart);
+			await _context.SaveChangesAsync();
+
+			await CartPaymentLog.Capture(_context, cart.Id);
+			
+			return;
 			//ErrResponseThrower.InternalServerErr("Not implemented yet");
 		}
 		else
