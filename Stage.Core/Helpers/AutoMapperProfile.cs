@@ -29,6 +29,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<ReservationTag,ReservationTagDTO>();
+        CreateMap<ReservationTagFormDTO,ReservationTag>();
+        CreateMap<ReservationTagUpdateDTO,ReservationTag>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<CartPaymentLog,CartPaymentLogDTO>();
 
         CreateMap<CartItem, CartItemDTO>()

@@ -22,6 +22,7 @@ public class MasterDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     
     //{{INSERTION_POINT}}  
+    public DbSet<ReservationTag> ReservationTags { get; set; }
     public DbSet<CartPaymentLog> CartPaymentLogs { get; set; }
     public DbSet<CartItem> CartItems { get; set; }
     public DbSet<Cart> Carts { get; set; }

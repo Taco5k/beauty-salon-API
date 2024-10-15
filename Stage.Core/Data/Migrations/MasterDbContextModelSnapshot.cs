@@ -680,6 +680,33 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("ReservationLogs");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.ReservationTag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReservationTags");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>
                 {
                     b.Property<Guid>("Id")

@@ -39,6 +39,7 @@ public class CartPaymentLogsController : BaseController
     /// - COMPLETED = 10,
     /// - CANCELED = 12
     /// </remarks>
+	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CartPaymentLogDTO>>>> GetAll([FromQuery] CartPaymentLogFilter filter) =>
@@ -61,6 +62,7 @@ public class CartPaymentLogsController : BaseController
     /// - COMPLETED = 10,
     /// - CANCELED = 12
     /// </remarks>
+	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CartPaymentLogDTO>>> GetById(Guid id) =>
 		Ok(await _cartPaymentLogsService.GetById(id));
