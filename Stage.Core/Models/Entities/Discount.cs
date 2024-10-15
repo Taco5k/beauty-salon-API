@@ -6,8 +6,9 @@ public class Discount : BaseEntity
     #endregion
     
     #region Functional
-    public decimal? Percentage { get; set; }
-    public decimal? Amount { get; set; }
+
+    public decimal Percentage { get; set; } = 0;
+    public decimal Amount { get; set; } = 0;
     #endregion
     
     #region Non-Functional
@@ -19,7 +20,7 @@ public class Discount : BaseEntity
     #region Helper Methods
 
     public decimal Calculate(decimal originalPrice) =>
-        originalPrice * (1 - (Percentage ?? 0)) - (Amount ?? 0);
+        originalPrice * (1 - Percentage) - Amount;
 
     #endregion
 }
