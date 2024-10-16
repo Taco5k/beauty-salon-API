@@ -9,10 +9,6 @@ public class Cart : BaseEntity
     [DeleteBehavior(DeleteBehavior.Cascade)]
     public Reservation? Reservation { get; set; }
     public Guid? ReservationId { get; set; }
-
-    [DeleteBehavior(DeleteBehavior.SetNull)]
-    public Discount? Discount { get; set; } = new Discount();
-    public Guid? DiscountId { get; set; }
     #endregion
     
     #region Functional
