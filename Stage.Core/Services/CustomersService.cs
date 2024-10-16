@@ -1,5 +1,6 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Data;
 using Stage.Core.Extensions;
@@ -66,8 +67,16 @@ public class CustomersService : BaseService, ICustomersService
 
 	public async Task Update(CustomerUpdateDTO update)
 	{
-		await _context.EnsureEntitiesIdsExists<CustomerTag>(update.TagsIds);
-	    await _context.UpdateWithMapperOrException<Customer,CustomerUpdateDTO>(update, _mapper);
+		var customer = await _context.GetOrException<Customer>(e =>
+				e.Id == update.Id,
+			i => i
+				.Include(e => e.Tags)
+			);
+		
+		_mapper.Map(update, customer, opts: opts => opts.Items["DbContext"] = _context);
+
+		_context.Update(customer);
+		await _context.SaveChangesAsync();
 	}
 
 	public async Task Delete(Guid id) =>
