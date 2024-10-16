@@ -90,7 +90,6 @@ public class ItemsService : BaseService, IItemsService
 				.Include(e => e.Tags)
 				.Include(e => e.Discount));
 		var tmp = item.Price; //TODO-FIX this is a temporary solution
-		
 
 		_mapper.Map(update, item, opts: opts => opts.Items["DbContext"] = _context);
 		item.Price = update.Price ?? tmp;

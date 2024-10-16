@@ -73,7 +73,7 @@ public class EmployeesService : BaseService, IEmployeesService
 		var employee = await _context.GetOrException<Employee>(e => e.Id == update.Id,
 			includes: e => e.Include(e => e.JobSpecifications),
 			"Employee not found");
-		_mapper.Map(update, employee);
+		_mapper.Map(update, employee, opts => opts.Items["DbContext"] = _context);
 
 		_context.Update(employee);
 		await _context.SaveChangesAsync();
