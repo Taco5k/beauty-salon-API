@@ -147,6 +147,12 @@ public class AutoMapperProfile : Profile
                         ? dbContext.EmployeeJobSpecifications.Where(e => src.JobSpecificationsIds.Contains(e.Id)).ToList()
                         : new List<EmployeeJobSpecification>()));
         CreateMap<EmployeeUpdateDTO,Employee>()
+            .ForMember(
+                dest => dest.JobSpecifications,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    src.JobSpecificationsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeeJobSpecifications.Where(e => src.JobSpecificationsIds.Contains(e.Id)).ToList()
+                        : dest.JobSpecifications))
             .IgnoreNullAndEmptyGuids();
 
         CreateMap<Customer, CustomerDTO>()
