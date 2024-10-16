@@ -73,7 +73,7 @@ public class ReservationsController : BaseController
 	/// Required Roles: `Any`
 	///
 	/// Notes:
-	/// - `newCustomer` is required when `customerId` is null.
+	/// - `newCustomer` will be used when not null
 	/// - `dateEnd` must be greater or equal to `dateStart`.
     ///
     /// Enums
