@@ -22,8 +22,10 @@ public interface IReservationsService
 
 public class ReservationsService : BaseService, IReservationsService
 {
-	public ReservationsService(MasterDbContext context, IMapper mapper) : base(context, mapper)
+	private readonly ICustomersService customersService;
+	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService) : base(context, mapper)
 	{
+		this.customersService = customersService;
 	}
 
 	#region CRUDs
@@ -68,11 +70,8 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.EnsureEntitiesIdsExists<ReservationTag>(form.TagsIds, "Reservation tag not found");
 		if (form.NewCustomer != null)
 		{
-			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
-			var newCustomer = _mapper.Map<Customer>(form.NewCustomer, opt => opt.Items["DbContext"] = _context);
-			await _context.AddAsync(newCustomer);
-			await _context.SaveChangesAsync();
-			form.CustomerId = newCustomer.Id;
+			var newCustomer = await customersService.Create(form.NewCustomer);
+			form.CustomerId = newCustomer.Data.Id;
 		}
 		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
 		
