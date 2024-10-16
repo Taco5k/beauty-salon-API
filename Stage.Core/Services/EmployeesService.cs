@@ -68,7 +68,7 @@ public class EmployeesService : BaseService, IEmployeesService
 	public async Task Update(EmployeeUpdateDTO update)
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(update.JobTitleId, "Job title not found");
-		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(update.JobSpecificationsIds);
+		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(update.JobSpecificationsIds, "Employee job specification not found");
 
 		var employee = await _context.GetOrException<Employee>(e => e.Id == update.Id,
 			includes: e => e.Include(e => e.JobSpecifications),

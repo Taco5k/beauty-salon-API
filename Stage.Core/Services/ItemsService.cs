@@ -84,6 +84,8 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task Update(ItemUpdateDTO update)
 	{
+		await _context.EnsureEntitiesIdsExists<ItemTag>(update.TagsIds, "Item tag not found");
+		
 		var item = await _context.GetOrException<Item>(e =>
 				e.Id == update.Id,
 			i => i

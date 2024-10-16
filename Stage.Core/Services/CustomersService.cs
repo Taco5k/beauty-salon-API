@@ -67,6 +67,8 @@ public class CustomersService : BaseService, ICustomersService
 
 	public async Task Update(CustomerUpdateDTO update)
 	{
+		await _context.EnsureEntitiesIdsExists<CustomerTag>(update.TagsIds, "Customer tag not found");
+		
 		var customer = await _context.GetOrException<Customer>(e =>
 				e.Id == update.Id,
 			i => i
