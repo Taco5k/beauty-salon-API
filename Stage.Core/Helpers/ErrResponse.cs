@@ -33,23 +33,23 @@ public class ErrResponseException : Exception
 
 public static class ErrResponseThrower
 {
-    public static void BadRequest(string msgKey = "BAD_REQUEST", params object[] args)
+    public static void BadRequest(string msgKey = "Bad request", params object[] args)
     {
         throw new ErrResponseException(msgKey, 400, args);
     }
-    public static void Unauthorized(string msgKey = "UNAUTHORIZED", params object[] args)
+    public static void Unauthorized(string msgKey = "Unauthorized", params object[] args)
     {
         throw new ErrResponseException(msgKey, 401, args);
     }
-    public static void Forbidden(string msgKey = "FORBIDDEN", params object[] args)
+    public static void Forbidden(string msgKey = "Forbidden", params object[] args)
     {
         throw new ErrResponseException(msgKey, 403, args);
     }
-    public static void NotFound(string msgKey = "NOT_FOUND", params object[] args)
+    public static void NotFound(string msgKey = "Not found", params object[] args)
     {
         throw new ErrResponseException(msgKey, 404, args);
     }
-    public static void Conflict(string msgKey = "CONFLICT", params object[] args)
+    public static void Conflict(string msgKey = "Conflict", params object[] args)
     {
         throw new ErrResponseException(msgKey, 409, args);
     }

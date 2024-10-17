@@ -21,4 +21,19 @@
     <data name="Failed to upload file" xml:space="preserve">
         <value>Failed to upload file</value>
     </data>
+    <data name="Not found" xml:space="preserve">
+        <value />
+    </data>
+    <data name="Bad request" xml:space="preserve">
+        <value />
+    </data>
+    <data name="Unauthorized" xml:space="preserve">
+        <value />
+    </data>
+    <data name="Forbidden" xml:space="preserve">
+        <value />
+    </data>
+    <data name="Conflict" xml:space="preserve">
+        <value />
+    </data>
 </root>

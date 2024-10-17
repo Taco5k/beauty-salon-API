@@ -21,4 +21,19 @@
     <data name="Failed to upload file" xml:space="preserve">
         <value>فشل رفع الملف</value>
     </data>
+    <data name="Not found" xml:space="preserve">
+        <value>غير موجود</value>
+    </data>
+    <data name="Bad request" xml:space="preserve">
+        <value>طلب خاطئ</value>
+    </data>
+    <data name="Unauthorized" xml:space="preserve">
+        <value>غير مخول</value>
+    </data>
+    <data name="Forbidden" xml:space="preserve">
+        <value>غير مصرح</value>
+    </data>
+    <data name="Conflict" xml:space="preserve">
+        <value>تداخل مع البيانات الموجودة</value>
+    </data>
 </root>

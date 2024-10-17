@@ -15,9 +15,6 @@ namespace Stage.Core.Services;
 public interface IAuthService
 {
     Task<Response<string>> Login(LoginFormDTO form);
-
-    Task<string> RegisterWithGoogle(string code, HttpRequest httpRequest);
-
     
     Task ResetPassword(Guid userId, ResetPasswordFormDTO form);
 }
@@ -59,13 +56,6 @@ public class AuthService : BaseService, IAuthService
         user.PasswordSalt = hmacNew.Key;
         _context.Users.Update(user);
         await _context.SaveChangesAsync();
-    }
-    #endregion
-
-    #region OAuth
-    public async Task<string> RegisterWithGoogle(string code, HttpRequest httpRequest)
-    {
-        throw new NotImplementedException();
     }
     #endregion
 }

@@ -50,5 +50,35 @@ namespace Stage.Core.Translations {
                 return ResourceManager.GetString("Failed to upload file", resourceCulture);
             }
         }
+        
+        internal static string Not_found {
+            get {
+                return ResourceManager.GetString("Not found", resourceCulture);
+            }
+        }
+        
+        internal static string Bad_request {
+            get {
+                return ResourceManager.GetString("Bad request", resourceCulture);
+            }
+        }
+        
+        internal static string Unauthorized {
+            get {
+                return ResourceManager.GetString("Unauthorized", resourceCulture);
+            }
+        }
+        
+        internal static string Forbidden {
+            get {
+                return ResourceManager.GetString("Forbidden", resourceCulture);
+            }
+        }
+        
+        internal static string Conflict {
+            get {
+                return ResourceManager.GetString("Conflict", resourceCulture);
+            }
+        }
     }
 }
