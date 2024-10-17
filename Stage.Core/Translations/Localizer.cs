@@ -22,6 +22,9 @@ namespace Stage.Core.Translations
 
                 string localizedString = ResourceManager.GetString(key, cultureInfo) ?? key;
 
+                if (String.IsNullOrEmpty(localizedString))
+                    localizedString = key;
+
                 localizedString = String.Format(localizedString, args);
 
                 return localizedString;

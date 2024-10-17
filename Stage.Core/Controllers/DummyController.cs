@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Data;
 using Stage.Core.Null;
 
 namespace Stage.Core.Controllers;
@@ -9,6 +12,13 @@ namespace Stage.Core.Controllers;
 /// </summary>
 public class DummyController : BaseController
 {
+    private readonly MasterDbContext _context;
+
+    public DummyController(MasterDbContext context)
+    {
+        _context = context;
+    }
+
     [HttpKhalid]
     [ApiExplorerSettings(IgnoreApi = true)]
     public IActionResult Khalid()
@@ -27,6 +37,15 @@ public class DummyController : BaseController
         {
             Haaa = "Huh"
         });
+    }
+
+    [Authorize]
+    [HttpGet("notsent")]
+    public async Task<IActionResult> GetNotSent()
+    {
+        var sent = await _context.Users.Where(e => e.Id == CurId).Select(e => e.NotificationsSent).ToListAsync();
+        var rec = await _context.Users.Where(e => e.Id == CurId).Select(e => e.NotificationsReceived).ToListAsync();
+        return Ok((sent, rec));
     }
     
     [HttpGet("xml")]

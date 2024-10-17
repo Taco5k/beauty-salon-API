@@ -44,5 +44,11 @@ namespace Stage.Core.Translations {
                 resourceCulture = value;
             }
         }
+        
+        internal static string Failed_to_upload_file {
+            get {
+                return ResourceManager.GetString("Failed to upload file", resourceCulture);
+            }
+        }
     }
 }

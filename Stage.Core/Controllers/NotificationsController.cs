@@ -98,7 +98,10 @@ public class NotificationsController : BaseController
     /// <summary>
     /// Sends a dummy notification to all users for testing
     /// </summary>
-    [Authorize]
+    /// <remarks>
+    /// Required Roles: 'Super Admin'
+    /// </remarks>
+    [Authorize(Roles = "super-admin")]
     [HttpPost("dummy")]
     public async Task<IActionResult> Dummy()
     {

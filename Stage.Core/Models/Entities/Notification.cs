@@ -24,6 +24,7 @@ public class Notification : BaseEntity
     
     [MaxLength(256)]
     public string Title { get; set; }
+    
     [MaxLength(512)]
     public string? Content { get; set; }
     
