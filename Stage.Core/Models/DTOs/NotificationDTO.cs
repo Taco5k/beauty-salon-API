@@ -31,6 +31,8 @@ public class NotificationForm : BaseFormDTO
      public Guid? ActorId { get; set; }
 
      
+     [JsonIgnore]
+     [BindNever]
      public NotificationType Type { get; set; }
 
      public List<NotificationTag> Tags { get; set; } = new();

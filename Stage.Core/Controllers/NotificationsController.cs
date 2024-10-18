@@ -68,6 +68,7 @@ public class NotificationsController : BaseController
     [HttpPost]
     public async Task<IActionResult> Create([Required] [FromBody]NotificationForm form)
     {
+        form.ActorId = CurId;
         return Ok();
     }
     
