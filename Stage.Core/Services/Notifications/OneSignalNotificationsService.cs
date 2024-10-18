@@ -34,6 +34,7 @@ public class OneSignalNotificationsService : INotificationsService
     #region Sending a notification
     public async Task Send(NotificationForm form)
     {
+        form.NotifiersIdsToExclude.Add(form.ActorId.GetValueOrDefault());
         form.NotifiersIds = form.NotifiersIds.Except(form.NotifiersIdsToExclude).ToList();
         
         if (!form.ActorId.IsNullOrZeros())
