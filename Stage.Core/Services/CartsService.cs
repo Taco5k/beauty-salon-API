@@ -27,6 +27,7 @@ public class CartsService : BaseService, ICartsService
 	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
 	{
 		var carts = await _context.Carts
+			.Include(e => e.Discount)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
 	        .ThenInclude(e => e.Discount)
@@ -59,6 +60,7 @@ public class CartsService : BaseService, ICartsService
 	public async Task<Response<CartDTO>> GetById(Guid id)
 	{
         var dto = await _context.Carts.Where(e => e.Id == id)
+	        .Include(e => e.Discount)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
 	        .ThenInclude(e => e.Discount)
@@ -74,7 +76,9 @@ public class CartsService : BaseService, ICartsService
 	public async Task Update(CartUpdateDTO update)
 	{
 		var cart = await _context.GetByIdOrException<Cart>(update.Id,
-			includes: e => e.Include(e => e.Items),
+			includes: e => e
+				.Include(e => e.Discount)
+				.Include(e => e.Items),
 			"Cart not found");
 		
 		if (cart.State != CartState.PROCESSING)
@@ -89,11 +93,12 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("Item with Id {0} not found", cartItemForm.ItemId);
 		}
 
-		cart.Items = update.Items.Select(e => new CartItem()
-		{
-			ItemId = e.ItemId,
-			Quantity = e.Quantity
-		}).ToList();
+		//cart.Items = update.Items.Select(e => new CartItem()
+		//{
+		//	ItemId = e.ItemId,
+		//	Quantity = e.Quantity
+		//}).ToList();
+		_mapper.Map(update, cart);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
 	}
