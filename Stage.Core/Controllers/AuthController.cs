@@ -42,7 +42,7 @@ public class AuthController : BaseController
     /// Notes: We aren't sure what's the login method for now so expect to change it to usersnames or whatever later.
     /// </remarks>
     [HttpPost("login")]
-    public async Task<ActionResult<Response<string>>> Login([Required][FromBody] LoginFormDTO form)
+    public async Task<ActionResult<Response<string>>> Login([Required] [FromBody] LoginFormDTO form)
     {
         form.Email = form.Email.RemoveSpaces();
         return Ok(await _authService.Login(form));
@@ -60,7 +60,7 @@ public class AuthController : BaseController
     [HttpPost("reset-password")]
     [ProducesResponseType(200)]
     [ProducesResponseType(401)]
-    public async Task<IActionResult> ResetPassword([Required][FromBody] ResetPasswordFormDTO form)
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordFormDTO form)
     {
         await _authService.ResetPassword(CurId, form);
         return Ok(new Response<object>(null, null, 200));
