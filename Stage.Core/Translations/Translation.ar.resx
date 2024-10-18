@@ -36,4 +36,22 @@
     <data name="Conflict" xml:space="preserve">
         <value>تداخل مع البيانات الموجودة</value>
     </data>
+    <data name="Cart not found" xml:space="preserve">
+        <value>السلة غير موجودة</value>
+    </data>
+    <data name="You can only modify the items of a cart of state Processing" xml:space="preserve">
+        <value>يمكنك تعديل فقط السلات ذو الحالة "قيد المعالجة"</value>
+    </data>
+    <data name="Item with Id {0} not found" xml:space="preserve">
+        <value>لم يتم العثور على العنصر ذو المعرف {0}</value>
+    </data>
+    <data name="This cart is not of state processing" xml:space="preserve">
+        <value>حالة هذه السلة ليست "قيد المعالجة"</value>
+    </data>
+    <data name="Cart is empty, please add at least one item" xml:space="preserve">
+        <value>الرجاء اضافة عنصر واحد على الاقل الى السلة</value>
+    </data>
+    <data name="This cart is not an invoice yet" xml:space="preserve">
+        <value>هذه السلة ليست "فاتورة" بعد</value>
+    </data>
 </root>

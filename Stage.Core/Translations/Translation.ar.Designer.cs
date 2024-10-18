@@ -80,5 +80,41 @@ namespace Stage.Core.Translations {
                 return ResourceManager.GetString("Conflict", resourceCulture);
             }
         }
+        
+        internal static string Cart_not_found {
+            get {
+                return ResourceManager.GetString("Cart not found", resourceCulture);
+            }
+        }
+        
+        internal static string You_can_only_modify_the_items_of_a_cart_of_state_Processing {
+            get {
+                return ResourceManager.GetString("You can only modify the items of a cart of state Processing", resourceCulture);
+            }
+        }
+        
+        internal static string Item_with_Id__0__not_found {
+            get {
+                return ResourceManager.GetString("Item with Id {0} not found", resourceCulture);
+            }
+        }
+        
+        internal static string This_cart_is_not_of_state_processing {
+            get {
+                return ResourceManager.GetString("This cart is not of state processing", resourceCulture);
+            }
+        }
+        
+        internal static string Cart_is_empty__please_add_at_least_one_item {
+            get {
+                return ResourceManager.GetString("Cart is empty, please add at least one item", resourceCulture);
+            }
+        }
+        
+        internal static string This_cart_is_not_an_invoice_yet {
+            get {
+                return ResourceManager.GetString("This cart is not an invoice yet", resourceCulture);
+            }
+        }
     }
 }

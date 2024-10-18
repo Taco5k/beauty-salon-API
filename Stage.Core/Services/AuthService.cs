@@ -3,7 +3,6 @@
 using System.Security.Cryptography;
 using System.Text;
 using AutoMapper;
-using Microsoft.EntityFrameworkCore;
 using Stage.Core.Extensions;
 using Stage.Core.Data;
 using Stage.Core.Helpers;

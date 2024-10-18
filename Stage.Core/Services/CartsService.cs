@@ -132,7 +132,6 @@ public class CartsService : BaseService, ICartsService
 			await CartPaymentLog.Capture(_context, cart.Id);
 			
 			return;
-			//ErrResponseThrower.InternalServerErr("Not implemented yet");
 		}
 		else
 		{
