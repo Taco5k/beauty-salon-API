@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -75,7 +76,7 @@ public class EmployeeJobTitlesController : BaseController
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
-	public async Task<ActionResult<Response<EmployeeJobTitleDTO>>> Create([FromBody] EmployeeJobTitleFormDTO form)
+	public async Task<ActionResult<Response<EmployeeJobTitleDTO>>> Create([Required][FromBody] EmployeeJobTitleFormDTO form)
 	{
 		form.CreatorId = CurId;
 		form.CreationType = CreationType.NORMAL_CRUD;
@@ -99,7 +100,7 @@ public class EmployeeJobTitlesController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([FromBody] EmployeeJobTitleUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] EmployeeJobTitleUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _employeeJobTitlesService.Update(update);

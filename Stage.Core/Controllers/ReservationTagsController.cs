@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +53,7 @@ public class ReservationTagsController : BaseController
     /// Required Roles: `Any`
     /// </remarks>
 	[HttpPost]
-	public async Task<ActionResult<Response<ReservationTagDTO>>> Create([FromBody] ReservationTagFormDTO form) =>
+	public async Task<ActionResult<Response<ReservationTagDTO>>> Create([Required][FromBody] ReservationTagFormDTO form) =>
 		Ok(await _reservationTagsService.Create(form));
 
     /// <summary>
@@ -65,7 +66,7 @@ public class ReservationTagsController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([FromBody] ReservationTagUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] ReservationTagUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _reservationTagsService.Update(update);

@@ -91,7 +91,7 @@ public class ReservationsController : BaseController
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
-	public async Task<ActionResult<Response<ReservationDTO>>> Create([FromBody] ReservationFormDTO form)
+	public async Task<ActionResult<Response<ReservationDTO>>> Create([Required][FromBody] ReservationFormDTO form)
 	{
 		form.CreatorId = CurId;
 		if (form.NewCustomer != null)
@@ -122,7 +122,7 @@ public class ReservationsController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([FromBody] ReservationUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] ReservationUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _reservationsService.Update(update);

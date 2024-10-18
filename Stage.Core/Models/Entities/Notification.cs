@@ -42,5 +42,7 @@ public enum NotificationType
 public enum NotificationTag
 {
     ADMINS = 0,
-    ADS = 10
+    RECEPTIONISTS = 2,
+    
+    RESERVATION = 10
 }

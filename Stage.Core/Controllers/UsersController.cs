@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -86,7 +87,7 @@ public class UsersController : BaseController
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPost]
-    public async Task<ActionResult<Response<UserDTO>>> Create([FromBody] UserFormDTO form)
+    public async Task<ActionResult<Response<UserDTO>>> Create([Required][FromBody] UserFormDTO form)
     {
         form.CreationType = UserCreationType.NORMAL_CRUD;
         return Ok(await _usersService.Create(form));
@@ -111,7 +112,7 @@ public class UsersController : BaseController
     /// </remarks>
     [Authorize(Roles = "super-admin,admin")]
     [HttpPut("{id}")]
-    public async Task<ActionResult<Response<UserDTO>>> Update(Guid id, [FromBody] UserUpdateDTO update)
+    public async Task<ActionResult<Response<UserDTO>>> Update(Guid id, [Required] [FromBody] UserUpdateDTO update)
     {
         await _usersService.Update(update);
         return Ok();

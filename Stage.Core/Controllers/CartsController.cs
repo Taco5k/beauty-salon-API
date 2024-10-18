@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -85,7 +86,7 @@ public class CartsController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([FromBody] CartUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] CartUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 
@@ -132,7 +133,7 @@ public class CartsController : BaseController
     /// </remarks>
     [Authorize]
     [HttpPut("{id}/act")]
-	public async Task<IActionResult> Act([FromBody] CartActionForm actionForm, Guid id)
+	public async Task<IActionResult> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{
 		actionForm.Id = id;
 

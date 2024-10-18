@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -53,7 +54,7 @@ public class CustomerTagsController : BaseController
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
-	public async Task<ActionResult<Response<CustomerTagDTO>>> Create([FromBody] CustomerTagFormDTO form) =>
+	public async Task<ActionResult<Response<CustomerTagDTO>>> Create([Required][FromBody] CustomerTagFormDTO form) =>
 		Ok(await _customerTagsService.Create(form));
 
     /// <summary>
@@ -66,7 +67,7 @@ public class CustomerTagsController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([FromBody] CustomerTagUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] CustomerTagUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _customerTagsService.Update(update);

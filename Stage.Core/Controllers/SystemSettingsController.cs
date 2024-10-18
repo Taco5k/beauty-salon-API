@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Stage.Core.ActionFilters;
@@ -40,7 +41,7 @@ public class SystemSettingsController : BaseController
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut]
 	[ProducesResponseType(204)]
-	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([FromBody] SystemSettingsUpdateDTO update)
+	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([Required] [FromBody] SystemSettingsUpdateDTO update)
 	{
 		await _systemSettingsesService.Update(update);
 		return Ok();

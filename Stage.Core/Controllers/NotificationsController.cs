@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Stage.Core.Services;
@@ -57,6 +58,19 @@ public class NotificationsController : BaseController
     #endregion
 
     #region Write
+    /// <summary>
+    /// Sends a notification to specified users and roles
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Super Admin` `Admin`
+    /// </remarks>
+    [Authorize(Roles = "super-admin,admin")]
+    [HttpPost]
+    public async Task<IActionResult> Create([Required] [FromBody]NotificationForm form)
+    {
+        return Ok();
+    }
+    
     /// <summary>
     /// Switch the seen boolean of your notification
     /// </summary>

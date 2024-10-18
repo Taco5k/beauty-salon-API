@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -83,7 +84,7 @@ public class CustomersController : BaseController
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
-	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
+	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CustomerFormDTO form)
 	{
 		form.CreatorId = CurId;
 		form.CreationType = CreationType.NORMAL_CRUD;
@@ -110,7 +111,7 @@ public class CustomersController : BaseController
 	[Authorize]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
-	public async Task<IActionResult> Update([FromBody] CustomerUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] CustomerUpdateDTO update, Guid id)
 	{
 		update.Id = id;
 		await _customersService.Update(update);
