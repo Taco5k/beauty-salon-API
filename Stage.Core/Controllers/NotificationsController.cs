@@ -37,6 +37,7 @@ public class NotificationsController : BaseController
     /// DUMMY = 69:
     /// - Sent to: all users.
     /// - helperId: none.
+    /// - Invoked when: calling the /api/notifications/dummy endpoint
     /// </remarks>
     [Authorize]
     [HttpGet]
