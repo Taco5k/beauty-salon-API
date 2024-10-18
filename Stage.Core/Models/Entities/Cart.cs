@@ -9,6 +9,10 @@ public class Cart : BaseEntity
     [DeleteBehavior(DeleteBehavior.Cascade)]
     public Reservation? Reservation { get; set; }
     public Guid? ReservationId { get; set; }
+    
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Discount? Discount { get; set; }
+    public Guid? DiscountId { get; set; }
     #endregion
     
     #region Functional
@@ -32,7 +36,7 @@ public class Cart : BaseEntity
         Items.Sum(e => e.GetOriginalPrice());
     
     public decimal GetFinalPrice() =>
-        Items.Sum(e => e.GetFinalPrice());
+        Discount.Calculate(Items.Sum(e => e.GetFinalPrice()));
 
     public void EnsurePaidPriceIsValid()
     {

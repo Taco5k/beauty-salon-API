@@ -95,6 +95,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<Guid?>("DiscountId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -114,6 +117,8 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DiscountId");
 
                     b.HasIndex("ReservationId")
                         .IsUnique();
@@ -281,7 +286,7 @@ namespace Stage.Core.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<decimal?>("Amount")
+                    b.Property<decimal>("Amount")
                         .HasColumnType("numeric");
 
                     b.Property<DateTime?>("CreatedAt")
@@ -293,7 +298,7 @@ namespace Stage.Core.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<decimal?>("Percentage")
+                    b.Property<decimal>("Percentage")
                         .HasColumnType("numeric");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -927,10 +932,17 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
+                    b.HasOne("Stage.Core.Models.Entities.Discount", "Discount")
+                        .WithMany()
+                        .HasForeignKey("DiscountId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Stage.Core.Models.Entities.Reservation", "Reservation")
                         .WithOne("Cart")
                         .HasForeignKey("Stage.Core.Models.Entities.Cart", "ReservationId")
                         .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Discount");
 
                     b.Navigation("Reservation");
                 });

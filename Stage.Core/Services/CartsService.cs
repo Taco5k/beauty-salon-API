@@ -42,6 +42,12 @@ public class CartsService : BaseService, ICartsService
 	        
 			.Where(e => filter.MinPriceTotal == null || e.PriceTotal >= filter.MinPriceTotal)
 			.Where(e => filter.MaxPriceTotal == null || e.PriceTotal <= filter.MaxPriceTotal)
+	        
+			.Where(e => filter.MinDiscountPercentage == null || e.Discount.Percentage >= filter.MinDiscountPercentage)
+			.Where(e => filter.MaxDiscountPercentage == null || e.Discount.Percentage <= filter.MaxDiscountPercentage)
+			
+			.Where(e => filter.MinDiscountAmount == null || e.Discount.Amount >= filter.MinDiscountAmount)
+			.Where(e => filter.MaxDiscountAmount == null || e.Discount.Amount <= filter.MaxDiscountAmount)
 			
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)

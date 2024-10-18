@@ -11,6 +11,8 @@ public class CartDTO : BaseDTO
     #region Auto
     public ReservationDTOSimplified Reservation { get; set; }
 
+    public DiscountDTO Discount { get; set; }
+
     public CartState? State { get; set; }
 
     public decimal? PricePaid { get; set; }
@@ -42,9 +44,9 @@ public class CartDTOSimplified
 
     #endregion
 } 
-
-public class CartUpdateDTO : BaseUpdateDTO
+ public class CartUpdateDTO : BaseUpdateDTO
 {
+    public DiscountUpdateDTO? Discount { get; set; }
     public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
 }
 
@@ -58,6 +60,11 @@ public class CartFilter : BaseFilter
     public decimal? MaxPricePaid { get; set; }
     public decimal? MinPriceTotal { get; set; }
     public decimal? MaxPriceTotal { get; set; }
+    
+    public decimal? MinDiscountPercentage { get; set; }
+    public decimal? MaxDiscountPercentage { get; set; }
+    public decimal? MinDiscountAmount { get; set; }
+    public decimal? MaxDiscountAmount { get; set; }
 }
 
 public class CartActionForm

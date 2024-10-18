@@ -77,6 +77,11 @@ public class ReservationFormDTO : BaseFormDTO
     public ReservationBelongsTo BelongsTo { get; set; }
 
     public List<Guid>? TagsIds { get; set; }
+
+    public ReservationFormDTO()
+    {
+        Cart.Discount = new Discount();
+    }
 }
 
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
