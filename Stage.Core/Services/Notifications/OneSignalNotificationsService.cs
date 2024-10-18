@@ -34,10 +34,7 @@ public class OneSignalNotificationsService : INotificationsService
     #region Sending a notification
     public async Task Send(NotificationForm form)
     {
-        form.NotifiersIds.AddRange(await _context.Users
-            .Where(e => form.RolesToIncludeAllTheirUsers.Contains(e.Role))
-            .Select(e => e.Id)
-            .ToListAsync());
+        form.NotifiersIds = form.NotifiersIds.Except(form.NotifiersIdsToExclude).ToList();
         
         if (!form.ActorId.IsNullOrZeros())
             await _context.EnsureEntityExists<User>(form.ActorId.Value, "NOTIFICATION_ACTOR_NOT_FOUND");
@@ -65,6 +62,7 @@ public class OneSignalNotificationsService : INotificationsService
                     ErrResponseThrower.NotFound("NOTIFIER_NOT_FOUND");
             }
         }
+
 
         var notifications = form.NotifiersIds.Select(e => new Notification()
         {

@@ -47,8 +47,7 @@ public class NotificationForm : BaseFormDTO
 
 
      public List<Guid> NotifiersIds { get; set; } = new();
-
-     public List<StaticRole> RolesToIncludeAllTheirUsers { get; set; }
+     public List<Guid> NotifiersIdsToExclude { get; set; } = new();
 }
 
 public class NotificationsFilter : BaseFilter
