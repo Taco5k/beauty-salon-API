@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.EntityFrameworkCore.ValueGeneration;
+using Stage.Core.Extensions;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
@@ -35,6 +37,8 @@ public class NotificationForm : BaseFormDTO
      [BindNever]
      public NotificationType Type { get; set; }
 
+     [JsonIgnore]
+     [BindNever]
      public List<NotificationTag> Tags { get; set; } = new();
 
 
@@ -45,6 +49,8 @@ public class NotificationForm : BaseFormDTO
      [MaxLength(512)]
      public string? Content { get; set; }
 
+     [JsonIgnore]
+     [BindNever]
      public Guid? HelperId { get; set; }
 
 
