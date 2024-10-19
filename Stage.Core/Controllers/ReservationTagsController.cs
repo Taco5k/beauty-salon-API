@@ -50,8 +50,9 @@ public class ReservationTagsController : BaseController
     /// Creates a new instance
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ReservationTagDTO>>> Create([Required][FromBody] ReservationTagFormDTO form) =>
 		Ok(await _reservationTagsService.Create(form));
@@ -60,9 +61,9 @@ public class ReservationTagsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -78,9 +79,9 @@ public class ReservationTagsController : BaseController
     /// Deletes an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

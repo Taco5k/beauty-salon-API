@@ -27,9 +27,9 @@ public class CustomerTagsController : BaseController
     /// Retrieves a paged list
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin`
+    /// Required Roles: `Any`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerTagDTO>>>> GetAll([FromQuery] CustomerTagFilter filter) =>
@@ -39,9 +39,9 @@ public class CustomerTagsController : BaseController
     /// Retrieves a single instance by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin`
+    /// Required Roles: `Any`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CustomerTagDTO>>> GetById(Guid id) =>
 		Ok(await _customerTagsService.GetById(id));

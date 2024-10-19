@@ -32,7 +32,7 @@ public class CustomersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Customer Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -51,7 +51,7 @@ public class CustomersController : BaseController
     /// 
     /// Enums
     /// ---
-    /// Customer Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -73,7 +73,7 @@ public class CustomersController : BaseController
     /// 
     /// Enums
     /// ---
-    /// Customer Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -99,7 +99,7 @@ public class CustomersController : BaseController
     /// 
     /// Enums
     /// ---
-    /// Customer Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -127,7 +127,7 @@ public class CustomersController : BaseController
     /// 
     /// Enums
     /// ---
-    /// Customer Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4

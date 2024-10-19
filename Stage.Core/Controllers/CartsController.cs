@@ -68,7 +68,7 @@ public class CartsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin` `Cashier`
+    /// Required Roles: `Super Admin` `Admin` `Dep` `Cashier`
     ///
     /// Notes:
     /// - You can only update a cart of state `PROCESSING`, such as adding or removing items.
@@ -82,7 +82,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin,dep,cashier")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -99,7 +99,7 @@ public class CartsController : BaseController
     /// Acts upon a cart, such as converting it to an invoice
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin` `Cashier`
     ///
     /// Actions
     /// ---
@@ -131,7 +131,7 @@ public class CartsController : BaseController
     /// - SET_TO_INVOICE = 0 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// - PAY = 2 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// </remarks>
-    [Authorize]
+    [Authorize(Roles = "super-admin,admin,cashier")]
     [HttpPut("{id}/act")]
 	public async Task<IActionResult> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{

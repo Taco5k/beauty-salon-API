@@ -31,7 +31,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -57,7 +57,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -82,7 +82,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -110,7 +110,7 @@ public class UsersController : BaseController
     /// 
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -138,7 +138,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -169,7 +169,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12
@@ -198,7 +198,7 @@ public class UsersController : BaseController
     ///
     /// Enums
     /// ---
-    /// Static Role:
+    /// Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
     /// - REC = 12

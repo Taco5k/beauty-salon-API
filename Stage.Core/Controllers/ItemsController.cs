@@ -27,7 +27,7 @@ public class ItemsController : BaseController
     /// Retrieves a paged list
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin`
+    /// Required Roles: `Any`
     ///
     /// Enums
     /// ---
@@ -48,7 +48,7 @@ public class ItemsController : BaseController
     /// - CLINIC = 0
     /// - SALON = 2
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<ItemDTO>>>> GetAll([FromQuery] ItemFilter filter) =>

@@ -31,7 +31,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -50,7 +50,7 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
@@ -68,12 +68,12 @@ public class EmployeesController : BaseController
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<EmployeeDTO>>> Create([Required][FromBody] EmployeeFormDTO form) =>
 		Ok(await _employeesService.Create(form));
@@ -82,16 +82,16 @@ public class EmployeesController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -107,16 +107,16 @@ public class EmployeesController : BaseController
     /// Deletes an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     ///
     /// Enums
     /// ---
-    /// Employee Creation Type:
+    /// Creation Type:
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize]
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
