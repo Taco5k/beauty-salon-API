@@ -33,9 +33,7 @@ public class CartPaymentLogsController : BaseController
     /// Cart State
     /// - PENDING = 0,
     /// - PROCESSING = 2,
-    /// - 
     /// - INVOICE = 4,
-    /// - 
     /// - COMPLETED = 10,
     /// - CANCELED = 12
     /// </remarks>
@@ -56,9 +54,7 @@ public class CartPaymentLogsController : BaseController
     /// Cart State
     /// - PENDING = 0,
     /// - PROCESSING = 2,
-    /// - 
     /// - INVOICE = 4,
-    /// - 
     /// - COMPLETED = 10,
     /// - CANCELED = 12
     /// </remarks>
