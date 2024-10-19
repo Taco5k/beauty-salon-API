@@ -35,8 +35,13 @@ public class User : BaseEntity
 public enum StaticRole
 {
     SUPER_ADMIN = 0,
+    
     ADMIN = 10,
-    DUMMY = 69
+    REC = 12,
+    DEP = 14,
+    CASHIER = 16,
+    
+    DUMMY = 69,
 }
 public enum UserCreationType
 {

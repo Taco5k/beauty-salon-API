@@ -179,13 +179,5 @@ public class AutoMapperProfile : Profile
         CreateMap<SystemSettings,SystemSettingsDTO>();
         CreateMap<SystemSettingsUpdateDTO,SystemSettings>()
             .IgnoreNullAndEmptyGuids();
-        
-        
-        CreateMap<Permission,PermissionDTO>();
-        
-        CreateMap<Role,RoleDTO>();
-        CreateMap<RoleFormDTO,Role>();
-        CreateMap<RoleUpdateDTO,Role>()
-            .IgnoreNullAndEmptyGuids();
     }
 }

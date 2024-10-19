@@ -68,7 +68,7 @@ public class CartsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin` `Cashier`
     ///
     /// Notes:
     /// - You can only update a cart of state `PROCESSING`, such as adding or removing items.

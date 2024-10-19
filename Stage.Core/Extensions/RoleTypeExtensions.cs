@@ -13,6 +13,10 @@ public static class RoleTypeExtensions
                 return "super-admin";
             case StaticRole.ADMIN:
                 return "admin";
+            case StaticRole.REC:
+                return "rec";
+            case StaticRole.CASHIER:
+                return "cashier";
             case StaticRole.DUMMY:
                 return "dummy";
             default:

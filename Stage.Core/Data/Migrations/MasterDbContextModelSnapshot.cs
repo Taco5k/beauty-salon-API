@@ -581,43 +581,6 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("Notifications");
                 });
 
-            modelBuilder.Entity("Stage.Core.Models.Entities.Permission", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Action")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<string>("FullName")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<Guid?>("RoleId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Subject")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("RoleId");
-
-                    b.ToTable("Permissions");
-                });
-
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
                 {
                     b.Property<Guid>("Id")
@@ -731,33 +694,6 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ReservationTags");
-                });
-
-            modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.SystemSettings", b =>
@@ -1048,13 +984,6 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Notifier");
                 });
 
-            modelBuilder.Entity("Stage.Core.Models.Entities.Permission", b =>
-                {
-                    b.HasOne("Stage.Core.Models.Entities.Role", null)
-                        .WithMany("Permissions")
-                        .HasForeignKey("RoleId");
-                });
-
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
@@ -1113,11 +1042,6 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Cart");
 
                     b.Navigation("Logs");
-                });
-
-            modelBuilder.Entity("Stage.Core.Models.Entities.Role", b =>
-                {
-                    b.Navigation("Permissions");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.User", b =>

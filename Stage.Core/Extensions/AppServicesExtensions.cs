@@ -78,7 +78,6 @@ public static class AppServicesExtensions
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUsersService, UsersService>();
         services.AddScoped<ISystemSettingsesService, SystemSettingsesService>();
-        services.AddScoped<IRolesService, RolesService>();
         
         //{{INSERTION_POINT}}
         services.AddScoped<IReservationTagsService, ReservationTagsService>();

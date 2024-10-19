@@ -34,7 +34,10 @@ public class UsersController : BaseController
     /// Static Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
-    /// - DUMMY = 6.
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
     /// - SEEDED = 0
@@ -57,6 +60,9 @@ public class UsersController : BaseController
     /// Static Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -77,9 +83,12 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// - SUPER_ADMIN = 0.
-    /// - ADMIN = 10.
-    /// - DUMMY = 69.
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
     /// - SEEDED = 0.
@@ -102,9 +111,12 @@ public class UsersController : BaseController
     /// Enums
     /// ---
     /// Static Role:
-    /// - SUPER_ADMIN = 0.
-    /// - ADMIN = 10.
-    /// - DUMMY = 69.
+    /// - SUPER_ADMIN = 0
+    /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
+    /// - DUMMY = 69
     /// 
     /// User Creation Type:
     /// - SEEDED = 0.
@@ -129,6 +141,9 @@ public class UsersController : BaseController
     /// Static Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -157,6 +172,9 @@ public class UsersController : BaseController
     /// Static Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -183,6 +201,9 @@ public class UsersController : BaseController
     /// Static Role:
     /// - SUPER_ADMIN = 0
     /// - ADMIN = 10
+    /// - REC = 12
+    /// - DEP = 14
+    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
