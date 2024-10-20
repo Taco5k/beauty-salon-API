@@ -51,6 +51,7 @@ public class ReservationDTOSimplified
 
 public class ReservationFormDTO : BaseFormDTO
 {
+    #region Internal
     [JsonIgnore]
     [BindNever]
     public Cart Cart { get; set; } = new Cart();
@@ -62,9 +63,13 @@ public class ReservationFormDTO : BaseFormDTO
     [JsonIgnore]
     [BindNever]
     public Guid CreatorId { get; set; }
-    
+    #endregion
+
+    #region External
     public Guid? CustomerId { get; set; }
     public CustomerFormDTO? NewCustomer { get; set; }
+
+    public Guid? EmployeeId { get; set; }
     
     [Required]
     public DateTime DateStart { get; set; }
@@ -77,6 +82,7 @@ public class ReservationFormDTO : BaseFormDTO
     public ReservationBelongsTo BelongsTo { get; set; }
 
     public List<Guid>? TagsIds { get; set; }
+    #endregion
 
     public ReservationFormDTO()
     {
@@ -99,6 +105,8 @@ public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
 
 public class ReservationUpdateDTO : BaseUpdateDTO
 {
+    public Guid? EmployeeId { get; set; }
+    
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     
@@ -111,6 +119,8 @@ public class ReservationUpdateDTO : BaseUpdateDTO
 public class ReservationFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
+    
+    public Guid? EmployeeId { get; set; }
     
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }

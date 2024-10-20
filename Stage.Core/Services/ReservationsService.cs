@@ -37,6 +37,7 @@ public class ReservationsService : BaseService, IReservationsService
 			
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
+			.Where(e => filter.EmployeeId == null || e.EmployeeId == filter.EmployeeId)
 			
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			
@@ -73,7 +74,8 @@ public class ReservationsService : BaseService, IReservationsService
 			var newCustomer = await customersService.Create(form.NewCustomer);
 			form.CustomerId = newCustomer.Data.Id;
 		}
-		await _context.EnsureEntityExists<Customer>(form.CustomerId.Value, "CUSTOMER_NOT_FOUND");
+		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
+		await _context.EnsureEntityExists<Employee>(form.EmployeeId, "Employee not found");
 		
 		form.Serial = await _context.GetNextReservationSerial();
 
@@ -89,6 +91,7 @@ public class ReservationsService : BaseService, IReservationsService
 	public async Task Update(ReservationUpdateDTO update)
 	{
 		await _context.EnsureEntitiesIdsExists<ReservationTag>(update.TagsIds, "Reservation tag not found");
+		await _context.EnsureEntityExists<Employee>(update.EmployeeId, "Employee not found");
 		
 		#region Stupid validation
 		var reservation = await _context.GetByIdOrException<Reservation>(

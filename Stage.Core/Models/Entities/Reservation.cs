@@ -14,6 +14,10 @@ public class Reservation : BaseEntity
     public Customer? Customer { get; set; }
     public Guid? CustomerId { get; set; }
 
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Employee? Employee { get; set; }
+    public Guid? EmployeeId { get; set; }
+
     public Cart? Cart { get; set; }
     #endregion
     
