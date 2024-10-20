@@ -91,13 +91,14 @@ public class CartsService : BaseService, ICartsService
 				.FirstOrDefaultAsync();
 			if (item == null)
 				ErrResponseThrower.BadRequest("Item with Id {0} not found", cartItemForm.ItemId);
+			
+			var employee = await _context.Employees
+				.Where(e => e.Id == cartItemForm.EmployeeId && !e.IsDeleted)
+				.FirstOrDefaultAsync();
+			if (employee == null)
+				ErrResponseThrower.BadRequest("Employee with Id {0} not found", cartItemForm.EmployeeId);
 		}
 
-		//cart.Items = update.Items.Select(e => new CartItem()
-		//{
-		//	ItemId = e.ItemId,
-		//	Quantity = e.Quantity
-		//}).ToList();
 		_mapper.Map(update, cart);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
@@ -108,7 +109,7 @@ public class CartsService : BaseService, ICartsService
 		await _context.EnsureEntityExists<Cart>(actionForm.Id, "Cart not found");
 
 		var cart = await _context.GetById<Cart>(
-			actionForm.Id.Value,
+			actionForm.Id,
 			e => e
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)

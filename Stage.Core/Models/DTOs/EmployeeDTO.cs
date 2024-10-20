@@ -28,6 +28,28 @@ public class EmployeeDTO : BaseDTO
     public string? Serial { get; set; }
     #endregion
 }
+public class EmployeeDTOSimplified
+{
+    #region Auto
+    public Guid? Id { get; set; }
+    
+    public string? JobTitleName { get; set; }
+
+    public string? Name { get; set; }
+    
+    public string? Phone { get; set; }
+    
+    public string? Email { get; set; }
+    
+    public string? Notes { get; set; }
+
+    public decimal? Salary { get; set; }
+    #endregion
+
+    #region Manual
+    public string? Serial { get; set; }
+    #endregion
+}
 
 public class EmployeeFormDTO : BaseFormDTO
 {

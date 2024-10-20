@@ -56,6 +56,9 @@ public class CartFilter : BaseFilter
 
     public CartState? State { get; set; }
 
+    public Guid? ItemId { get; set; }
+    public Guid? EmployeeId { get; set; }
+
     public decimal? MinPricePaid { get; set; }
     public decimal? MaxPricePaid { get; set; }
     public decimal? MinPriceTotal { get; set; }
@@ -71,7 +74,7 @@ public class CartActionForm
 {
     [JsonIgnore]
     [BindNever]
-    public Guid? Id { get; set; }
+    public Guid Id { get; set; }
     
     [Required]
     public CartAction Action { get; set; }

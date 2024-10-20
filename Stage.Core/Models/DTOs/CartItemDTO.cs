@@ -7,6 +7,8 @@ public class CartItemDTO : BaseDTO
     #region Auto
     public ItemDTOSimplified? Item { get; set; }
 
+    public EmployeeDTOSimplified? Employee { get; set; }
+
     public int? Quantity { get; set; }
     #endregion
     
@@ -20,6 +22,9 @@ public class CartItemFormDTO : BaseFormDTO
 {
     [Required]
     public Guid ItemId { get; set; }
+    
+    [Required] 
+    public Guid EmployeeId { get; set; }
     
     [Required]
     [Range(1, 30)]

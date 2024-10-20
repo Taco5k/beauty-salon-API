@@ -12,6 +12,10 @@ public class CartItem : BaseEntity
     [DeleteBehavior(DeleteBehavior.Cascade)]
     public Item? Item { get; set; }
     public Guid? ItemId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Employee? Employee { get; set; }
+    public Guid? EmployeeId { get; set; }
     #endregion
     
     #region Functional

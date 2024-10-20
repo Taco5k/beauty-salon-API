@@ -139,6 +139,9 @@ public class AutoMapperProfile : Profile
         CreateMap<Employee,EmployeeDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
+        CreateMap<Employee,EmployeeDTOSimplified>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')));
         CreateMap<EmployeeFormDTO,Employee>()
             .ForMember(
                 dest => dest.JobSpecifications,
