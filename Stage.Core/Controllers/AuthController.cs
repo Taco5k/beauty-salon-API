@@ -33,6 +33,9 @@ public class AuthController : BaseController
     /// Default accounts (All have "string" as password):
     /// - sa@example.com (Super Admin)
     /// - a@example.com (Admin)
+    /// - rec@example.com (Rec)
+    /// - cashier@example.com (Cashier)
+    /// - dep@example.com (Department)
     ///
     /// Static Roles:
     /// - SUPER_ADMIN = 0 (Can do almost anything)

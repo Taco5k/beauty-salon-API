@@ -94,6 +94,69 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
+    public async Task SeedRec(string email)
+    {
+        if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
+        {
+            var user = new User
+            {
+                Role = StaticRole.REC,
+                CreationType = UserCreationType.SEEDED,
+                Email = email,
+                Phone = "+96461021",
+                Name = "Khalid Waleed",
+            };
+
+            using var hmac = new HMACSHA512();
+            user.PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes("string"));
+            user.PasswordSalt = hmac.Key;
+
+            await _masterDbContext.Users.AddAsync(user);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+    public async Task SeedCashier(string email)
+    {
+        if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
+        {
+            var user = new User
+            {
+                Role = StaticRole.CASHIER,
+                CreationType = UserCreationType.SEEDED,
+                Email = email,
+                Phone = "+96461021",
+                Name = "Khalid Waleed",
+            };
+
+            using var hmac = new HMACSHA512();
+            user.PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes("string"));
+            user.PasswordSalt = hmac.Key;
+
+            await _masterDbContext.Users.AddAsync(user);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
+    public async Task SeedDep(string email)
+    {
+        if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
+        {
+            var user = new User
+            {
+                Role = StaticRole.DEP,
+                CreationType = UserCreationType.SEEDED,
+                Email = email,
+                Phone = "+96461021",
+                Name = "Khalid Waleed",
+            };
+
+            using var hmac = new HMACSHA512();
+            user.PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes("string"));
+            user.PasswordSalt = hmac.Key;
+
+            await _masterDbContext.Users.AddAsync(user);
+            await _masterDbContext.SaveChangesAsync();
+        }
+    }
     
     #endregion
 
