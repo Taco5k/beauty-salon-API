@@ -111,6 +111,7 @@ public class CartsService : BaseService, ICartsService
 		var cart = await _context.GetById<Cart>(
 			actionForm.Id,
 			e => e
+				.Include(e => e.Discount)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
 				.ThenInclude(e => e.Discount)
@@ -125,9 +126,10 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("Cart is empty, please add at least one item");
 			
 			cart.State = CartState.INVOICE;
+			if (actionForm.Discount != null)
+				_mapper.Map(actionForm.Discount, cart.Discount);
 			cart.PricePaid = 0;
 			cart.PriceTotal = cart.GetFinalPrice();
-			_mapper.Map(actionForm.Discount, cart.Discount);
 			cart.EnsurePaidPriceIsValid();
 		}
 		else if (actionForm.Action == CartAction.PAY)
