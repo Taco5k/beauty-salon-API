@@ -106,12 +106,12 @@ public class CartsController : BaseController
     /// 1. Converting a cart of state `PROCESSING` to `INVOICE`
     /// ```
     /// {
-    ///		"action": 0,
-    ///	    "discount": {
-	///      "percentage": 1,
-	///      "amount": 0
-	///	  	}	
-    /// }
+	///     "action": 0,
+	///     "discount": {
+	/// 	    "percentage": 0.3,
+	/// 	    "amount": 100
+	///     }
+    /// }    
     /// ```
     /// 
     /// 2. Paying for a cart of state `INVOICE`

@@ -24,6 +24,8 @@ public class ReservationDTO : BaseDTO
     
     public ReservationBelongsTo? BelongsTo { get; set; }
 
+    public ReservationState? State { get; set; }
+
     public List<ReservationTagDTOSimplified>? Tags { get; set; }
     #endregion
     
