@@ -127,7 +127,7 @@ public class CartsService : BaseService, ICartsService
 			cart.State = CartState.INVOICE;
 			cart.PricePaid = 0;
 			cart.PriceTotal = cart.GetFinalPrice();
-			
+			_mapper.Map(actionForm.Discount, cart.Discount);
 			cart.EnsurePaidPriceIsValid();
 		}
 		else if (actionForm.Action == CartAction.PAY)

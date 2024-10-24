@@ -43,10 +43,11 @@ public class CartDTOSimplified
     #region Manual
 
     #endregion
-} 
- public class CartUpdateDTO : BaseUpdateDTO
+}
+
+public class CartUpdateDTO : BaseUpdateDTO
 {
-    public DiscountUpdateDTO? Discount { get; set; }
+    [BindNever] [JsonIgnore] public DiscountUpdateDTO? Discount { get; set; } = new DiscountUpdateDTO();
     public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
 }
 
@@ -81,6 +82,8 @@ public class CartActionForm
 
     [Range(1, (double)decimal.MaxValue)]
     public decimal AmountToPay { get; set; }
+
+    public DiscountUpdateDTO Discount { get; set; } = new DiscountUpdateDTO();
 }
 
 public class CartActionFormValidator : AbstractValidator<CartActionForm>
@@ -90,6 +93,10 @@ public class CartActionFormValidator : AbstractValidator<CartActionForm>
         RuleFor(e => e.AmountToPay)
             .NotNull()
             .When(e => e.Action == CartAction.PAY);
+
+        RuleFor(e => e.Discount)
+            .NotNull()
+            .When(e => e.Action == CartAction.SET_TO_INVOICE);
     }
 }
 
