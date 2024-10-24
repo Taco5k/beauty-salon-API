@@ -9,13 +9,13 @@ namespace Stage.Core.Models.DTOs;
 public class ReservationDTO : BaseDTO
 {
     #region Auto
-    public UserDTOSimplified Creator { get; set; }
+    public UserDTOSimplified? Creator { get; set; }
 
-    public CustomerDTOSimplified Customer { get; set; }
+    public CustomerDTOSimplified? Customer { get; set; }
 
-    public CartDTOSimplified Cart { get; set; }
+    public CartDTOSimplified? Cart { get; set; }
 
-    public EmployeeDTOSimplified Employee { get; set; }
+    public EmployeeDTOSimplified? Employee { get; set; }
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
