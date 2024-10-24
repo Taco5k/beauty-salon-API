@@ -113,7 +113,6 @@ public class CartsController : BaseController
 	///	  	}	
     /// }
     /// ```
-    ///
     /// 
     /// 2. Paying for a cart of state `INVOICE`
     /// ```
