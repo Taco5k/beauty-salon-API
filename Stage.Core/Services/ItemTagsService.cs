@@ -28,6 +28,9 @@ public class ItemTagsService : BaseService, IItemTagsService
 	{
 		var itemTags = await _context.ItemTags
 			.WhereBaseFilter(filter)
+			
+			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
+			
 			.OrderByCreationDate()
 			.ProjectTo<ItemTagDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
