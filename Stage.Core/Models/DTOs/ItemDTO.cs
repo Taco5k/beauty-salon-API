@@ -160,4 +160,6 @@ public class ItemFilter : BaseFilter
     public decimal? MaxDiscountAmount { get; set; }
 
     public string? Name { get; set; }
+
+    public List<Guid>? TagsIds { get; set; }
 }
