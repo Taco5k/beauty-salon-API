@@ -12,7 +12,6 @@ public class AttachmentsService : IAttachmentsService
 {
     public async Task<IEnumerable<string>> Upload(IFormFileCollection files)
     {
-        ErrResponseThrower.InternalServerErr("Failed to upload file");
         var fileNames = new List<string>();
 
         foreach (var file in files)
