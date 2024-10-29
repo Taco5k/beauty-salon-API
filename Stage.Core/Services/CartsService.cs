@@ -36,6 +36,12 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => e.State != CartState.PENDING)
 			
 			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
+			.Where(e => filter.ItemId == null || e.Items.Any(e => e.Id == filter.ItemId))
+			.Where(e => filter.EmployeeId == null || e.Reservation.EmployeeId == filter.EmployeeId)
+			
+			.Where(e => filter.CustomerId == null || e.Reservation.CustomerId == filter.CustomerId)
+			.Where(e => filter.CustomerName == null || e.Reservation.Customer.Name.ToLower().Contains(filter.CustomerName))
+			.Where(e => filter.CustomerPhone == null || e.Reservation.Customer.Phone.ToLower().Contains(filter.CustomerPhone))
 	        
 			.Where(e => filter.State == null || e.State == filter.State)
 	        

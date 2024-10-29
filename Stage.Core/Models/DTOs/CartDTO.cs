@@ -54,11 +54,18 @@ public class CartUpdateDTO : BaseUpdateDTO
 public class CartFilter : BaseFilter
 {
     public Guid? ReservationId { get; set; }
+    
+    public Guid? ItemId { get; set; }
+    
+    public Guid? EmployeeId { get; set; }
+    
+    public Guid? CustomerId { get; set; }
+    public string? CustomerName { get; set; }
+    public string? CustomerPhone { get; set; }
 
     public CartState? State { get; set; }
+    
 
-    public Guid? ItemId { get; set; }
-    public Guid? EmployeeId { get; set; }
 
     public decimal? MinPricePaid { get; set; }
     public decimal? MaxPricePaid { get; set; }
@@ -69,6 +76,8 @@ public class CartFilter : BaseFilter
     public decimal? MaxDiscountPercentage { get; set; }
     public decimal? MinDiscountAmount { get; set; }
     public decimal? MaxDiscountAmount { get; set; }
+
+    public string? ReservationSerial { get; set; }
 }
 
 public class CartActionForm
