@@ -61,6 +61,8 @@ public class MasterDbContext : DbContext
 //  Link    => MaxLength(256)
 //  PhoneNumber    => MaxLength(16)
 
+// Hex  =>  MaxLength(8)
+
 //  Title    => MaxLength(128)
 //  About    => MaxLength(128)
 //  Content    => MaxLength(512) (Short content)

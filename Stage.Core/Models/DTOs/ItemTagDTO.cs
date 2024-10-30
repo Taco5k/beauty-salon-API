@@ -10,6 +10,8 @@ public class ItemTagDTO : BaseDTO
     public UserDTOSimplified Creator { get; set; }
     
     public string? Name { get; set; }
+    
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Manual
@@ -32,12 +34,18 @@ public class ItemTagFormDTO : BaseFormDTO
     [Required]
     [StringLength(128,MinimumLength = 2)]
     public string Name { get; set; }
+    
+    [StringLength(8, MinimumLength = 8)]
+    public string? ColorHex { get; set; }
 }
 
 public class ItemTagUpdateDTO : BaseUpdateDTO
 {
     [StringLength(128,MinimumLength = 2)]
     public string? Name { get; set; }
+    
+    [StringLength(8, MinimumLength = 8)]
+    public string? ColorHex { get; set; }
 }
 
 public class ItemTagFilter : BaseFilter

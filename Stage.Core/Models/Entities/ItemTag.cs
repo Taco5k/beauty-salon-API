@@ -17,6 +17,9 @@ public class ItemTag : BaseEntity
     #region Non-Functional
     [MaxLength(128)]
     public string Name { get; set; }
+    
+    [MaxLength(8)]
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Many-To-N
