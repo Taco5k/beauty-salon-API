@@ -43,7 +43,7 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => filter.CustomerName == null || e.Reservation.Customer.Name.ToLower().Contains(filter.CustomerName))
 			.Where(e => filter.CustomerPhone == null || e.Reservation.Customer.Phone.ToLower().Contains(filter.CustomerPhone))
 	        
-			.Where(e => filter.State == null || e.State == filter.State)
+			.Where(e => filter.States == null || filter.States.Contains(e.State))
 	        
 			.Where(e => filter.MinPricePaid == null || e.PricePaid >= filter.MinPricePaid)
 			.Where(e => filter.MaxPricePaid == null || e.PricePaid <= filter.MaxPricePaid)

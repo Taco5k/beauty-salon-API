@@ -63,7 +63,7 @@ public class CartFilter : BaseFilter
     public string? CustomerName { get; set; }
     public string? CustomerPhone { get; set; }
 
-    public CartState? State { get; set; }
+    public List<CartState>? States { get; set; }
     
 
 
