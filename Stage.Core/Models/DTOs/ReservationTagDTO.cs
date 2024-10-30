@@ -6,6 +6,8 @@ public class ReservationTagDTO : BaseDTO
 {
     #region Auto
     public string? Name { get; set; }
+    
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Manual
@@ -16,6 +18,7 @@ public class ReservationTagDTOSimplified
 {
     public Guid? Id { get; set; }
     public string? Name { get; set; }
+    public string? ColorHex { get; set; }
 } 
 
 public class ReservationTagFormDTO : BaseFormDTO
@@ -23,12 +26,18 @@ public class ReservationTagFormDTO : BaseFormDTO
     [Required]
     [StringLength(128, MinimumLength = 2)]
     public string Name { get; set; }
+    
+    [StringLength(8, MinimumLength = 8)]
+    public string? ColorHex { get; set; }
 }
 
 public class ReservationTagUpdateDTO : BaseUpdateDTO
 {
     [StringLength(128, MinimumLength = 2)]
     public string? Name { get; set; }
+    
+    [StringLength(8, MinimumLength = 8)]
+    public string? ColorHex { get; set; }
 }
 
 public class ReservationTagFilter : BaseFilter
