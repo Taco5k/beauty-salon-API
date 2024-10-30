@@ -38,7 +38,7 @@ public class CustomersController : BaseController
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-	//[Authorize]
+	[Authorize]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerDTO>>>> GetAll([FromQuery] CustomerFilter filter) =>
 		Ok(await _customersService.GetAll(filter));
@@ -123,7 +123,7 @@ public class CustomersController : BaseController
     /// Deletes an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// 
     /// Enums
     /// ---
@@ -136,6 +136,7 @@ public class CustomersController : BaseController
     /// - MALE = 0
     /// - FEMALE = 1
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
