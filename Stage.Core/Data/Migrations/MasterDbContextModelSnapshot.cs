@@ -505,8 +505,8 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("ColorHex")
-                        .HasMaxLength(8)
-                        .HasColumnType("character varying(8)");
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)");
 
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
@@ -690,8 +690,8 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("ColorHex")
-                        .HasMaxLength(8)
-                        .HasColumnType("character varying(8)");
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)");
 
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");

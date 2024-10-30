@@ -13,7 +13,7 @@ public class ReservationTag : BaseEntity
     #endregion
     
     #region Non-Functional
-    [MaxLength(8)]
+    [MaxLength(7)]
     public string? ColorHex { get; set; }
     #endregion
     

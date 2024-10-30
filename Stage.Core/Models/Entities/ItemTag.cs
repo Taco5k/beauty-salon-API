@@ -18,7 +18,7 @@ public class ItemTag : BaseEntity
     [MaxLength(128)]
     public string Name { get; set; }
     
-    [MaxLength(8)]
+    [MaxLength(7)]
     public string? ColorHex { get; set; }
     #endregion
     

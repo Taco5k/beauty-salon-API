@@ -36,7 +36,7 @@ public class ItemTagFormDTO : BaseFormDTO
     [StringLength(128,MinimumLength = 2)]
     public string Name { get; set; }
     
-    [StringLength(8, MinimumLength = 8)]
+    [StringLength(7, MinimumLength = 7)]
     public string? ColorHex { get; set; }
 }
 
@@ -45,7 +45,7 @@ public class ItemTagUpdateDTO : BaseUpdateDTO
     [StringLength(128,MinimumLength = 2)]
     public string? Name { get; set; }
     
-    [StringLength(8, MinimumLength = 8)]
+    [StringLength(7, MinimumLength = 7)]
     public string? ColorHex { get; set; }
 }
 
