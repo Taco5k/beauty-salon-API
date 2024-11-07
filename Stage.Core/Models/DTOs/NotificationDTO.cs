@@ -69,8 +69,5 @@ public class NotificationsFilter : BaseFilter
      public bool? IsSeen { get; set; }
      public bool? IsOpened { get; set; }
 
-     public string? Title { get; set; }
-     public string? Content { get; set; }
-
      public Guid? HelperId { get; set; }
 }

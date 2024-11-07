@@ -29,9 +29,9 @@ public class CartDTO : BaseDTO
 
 public class CartDTOSimplified
 {
+    #region Auto
     public Guid? Id { get; set; }
     
-    #region Auto
     public CartState? State { get; set; }
     
     public decimal? PricePaid { get; set; }
@@ -62,9 +62,10 @@ public class CartFilter : BaseFilter
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerPhone { get; set; }
-
-    public List<CartState>? States { get; set; }
     
+    public List<CartState>? States { get; set; }
+
+    public List<Guid>? ItemsIds { get; set; }
 
 
     public decimal? MinPricePaid { get; set; }

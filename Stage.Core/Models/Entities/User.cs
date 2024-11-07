@@ -16,6 +16,8 @@ public class User : BaseEntity
 
     #region Functional
     public UserCreationType CreationType { get; set; }
+
+    public Lang Lang { get; set; } = Lang.EN;
     #endregion
 
     #region Non-Functional
@@ -47,4 +49,11 @@ public enum UserCreationType
 {
     SEEDED = 0,
     NORMAL_CRUD = 2
+}
+
+public enum Lang
+{
+    EN,
+    AR,
+    KU
 }
