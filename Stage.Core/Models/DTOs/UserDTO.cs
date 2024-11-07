@@ -12,6 +12,8 @@ public class UserDTO : BaseDTO
     public StaticRole? Role { get; set; }
 
     public UserCreationType? CreationType { get; set; }
+
+    public Lang? Lang { get; set; }
     
     
     public string? Email { get; set; }
@@ -76,6 +78,8 @@ public class UserFormValidator : AbstractValidator<UserFormDTO>
 
 public class UserUpdateDTO : BaseUpdateDTO
 {
+    public Lang? Lang { get; set; }
+    
     [EmailAddress] 
     [MaxLength(320)] 
     public string? Email { get; set; }
