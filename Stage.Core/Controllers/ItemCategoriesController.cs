@@ -13,13 +13,13 @@ namespace Stage.Core.Controllers;
 /// <summary>
 /// Basic cruds
 /// </summary>
-public class ItemTagsController : BaseController
+public class ItemCategoriesController : BaseController
 {
-	private readonly IItemTagsService _itemTagsService;
+	private readonly IItemCategoriesService _itemCategoriesService;
 
-	public ItemTagsController(IItemTagsService itemTagsService)
+	public ItemCategoriesController(IItemCategoriesService itemCategoriesService)
 	{
-		_itemTagsService = itemTagsService;
+		_itemCategoriesService = itemCategoriesService;
 	}
 	
 	#region CRUDs
@@ -32,8 +32,8 @@ public class ItemTagsController : BaseController
 	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
-	public async Task<ActionResult<Response<PagedList<ItemTagDTO>>>> GetAll([FromQuery] ItemTagFilter filter) =>
-		Ok(await _itemTagsService.GetAll(filter));
+	public async Task<ActionResult<Response<PagedList<ItemCategoryDTO>>>> GetAll([FromQuery] ItemCategoryFilter filter) =>
+		Ok(await _itemCategoriesService.GetAll(filter));
 
     /// <summary>
     /// Retrieves a single instance by its ID
@@ -43,8 +43,8 @@ public class ItemTagsController : BaseController
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
-	public async Task<ActionResult<Response<ItemTagDTO>>> GetById(Guid id) =>
-		Ok(await _itemTagsService.GetById(id));
+	public async Task<ActionResult<Response<ItemCategoryDTO>>> GetById(Guid id) =>
+		Ok(await _itemCategoriesService.GetById(id));
 
 	/// <summary>
 	/// Creates a new instance
@@ -54,10 +54,10 @@ public class ItemTagsController : BaseController
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
-	public async Task<ActionResult<Response<ItemTagDTO>>> Create([Required][FromBody] ItemTagFormDTO form)
+	public async Task<ActionResult<Response<ItemCategoryDTO>>> Create([Required][FromBody] ItemCategoryFormDTO form)
 	{
 		form.CreatorId = CurId;
-		return Ok(await _itemTagsService.Create(form));
+		return Ok(await _itemCategoriesService.Create(form));
 	}
 
     /// <summary>
@@ -70,10 +70,10 @@ public class ItemTagsController : BaseController
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([Required][FromBody] ItemTagUpdateDTO update, Guid id)
+	public async Task<IActionResult> Update([Required][FromBody] ItemCategoryUpdateDTO update, Guid id)
 	{
 		update.Id = id;
-		await _itemTagsService.Update(update);
+		await _itemCategoriesService.Update(update);
 		
 		return Ok();
 	}
@@ -90,7 +90,7 @@ public class ItemTagsController : BaseController
 	[ProducesResponseType(404)]
 	public async Task<IActionResult> Delete(Guid id)
 	{
-	    await _itemTagsService.Delete(id);
+	    await _itemCategoriesService.Delete(id);
 	    return Ok();
 	}
 	#endregion

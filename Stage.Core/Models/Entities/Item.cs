@@ -14,6 +14,10 @@ public class Item : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Discount Discount { get; set; }
     public Guid? DiscountId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public ItemCategory Category { get; set; }
+    public Guid CategoryId { get; set; }
     #endregion
     
     #region Functional
@@ -43,7 +47,6 @@ public class Item : BaseEntity
     #endregion
 
     #region Many-To-N
-    public ICollection<ItemTag> Tags { get; set; }
     #endregion
 
     #region Helper Methods

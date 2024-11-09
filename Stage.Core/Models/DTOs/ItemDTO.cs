@@ -11,6 +11,8 @@ public class ItemDTO : BaseDTO
     public UserDTOSimplified? Creator { get; set; }
 
     public DiscountDTO Discount { get; set; }
+    
+    public ItemCategoryDTOSimplified Category { get; set; }
 
     public CreationType? CreationType { get; set; }
      
@@ -26,8 +28,6 @@ public class ItemDTO : BaseDTO
     
     public string? Img { get; set; }
     public List<string>? Imgs { get; set; }
-
-    public List<ItemTagDTOSimplified> Tags { get; set; }
     #endregion
     
     #region Manual
@@ -58,8 +58,6 @@ public class ItemDTOSimplified
     
     public string? Img { get; set; }
     public List<string>? Imgs { get; set; }
-
-    public List<ItemTagDTOSimplified> Tags { get; set; }
     #endregion
     
     #region Manual
@@ -83,6 +81,9 @@ public class ItemFormDTO : BaseFormDTO
     [JsonIgnore]
     [BindNever]
     public CreationType? CreationType { get; set; }
+
+    [Required] 
+    public Guid CategoryId { get; set; }
     
     [Required]
     public ItemType Type { get; set; }
@@ -111,33 +112,26 @@ public class ItemFormDTO : BaseFormDTO
     public string? Img { get; set; }
     [MaxLength(32)]
     public List<string>? Imgs { get; set; }
-
-
-    public List<Guid>? TagsIds { get; set; } = new List<Guid>();
 }
 
 public class ItemUpdateDTO : BaseUpdateDTO
-{ 
-     [Range(1, (double)decimal.MaxValue)]
-     public decimal? Price { get; set; }
-     
-     public DiscountUpdateDTO? Discount { get; set; }
+{
+    [Range(1, (double)decimal.MaxValue)] public decimal? Price { get; set; }
 
-     public ItemState? State { get; set; }
+    public Guid? CategoryId { get; set; }
+    
+    public DiscountUpdateDTO? Discount { get; set; }
 
-     public ItemBelongsTo? ItemBelongsTo { get; set; }
-     
-     [StringLength(128, MinimumLength = 2)]
-     public string? Name { get; set; }
-     
-     [MaxLength(1024)]
-     public string? Description { get; set; }
- 
-     public string? Img { get; set; }
-     [MaxLength(32)]
-     public List<string>? Imgs { get; set; }
+    public ItemState? State { get; set; }
 
-     public List<Guid>? TagsIds { get; set; }
+    public ItemBelongsTo? ItemBelongsTo { get; set; }
+
+    [StringLength(128, MinimumLength = 2)] public string? Name { get; set; }
+
+    [MaxLength(1024)] public string? Description { get; set; }
+
+    public string? Img { get; set; }
+    [MaxLength(32)] public List<string>? Imgs { get; set; }
 }
 
 public class ItemFilter : BaseFilter
@@ -161,5 +155,5 @@ public class ItemFilter : BaseFilter
 
     public string? Name { get; set; }
 
-    public List<Guid>? TagsIds { get; set; }
+    public List<Guid>? CategoriesIds { get; set; }
 }

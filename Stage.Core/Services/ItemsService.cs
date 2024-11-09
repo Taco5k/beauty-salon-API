@@ -48,8 +48,6 @@ public class ItemsService : BaseService, IItemsService
 			.Where(e => filter.MaxDiscountAmount == null || e.Discount.Amount <= filter.MaxDiscountAmount)
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
-			
-			.Where(e => filter.TagsIds == null || !filter.TagsIds.Any() || e.Tags.Any(ee => filter.TagsIds.Any(eee => eee == ee.Id && !ee.IsDeleted)))
 				
 			.OrderByCreationDate()
 			.ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)
@@ -71,7 +69,8 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task<Response<ItemDTO>> Create(ItemFormDTO form)
 	{
-		await _context.EnsureEntitiesIdsExists<ItemTag>(form.TagsIds, "Item tag id not found");
+		await _context.EnsureEntityExists<ItemCategory>(form.CategoryId, "Category not found");
+		
 		form.Serial = await _context.GetNextItemSerial();
 		
 	    var item = _mapper.Map<Item>(form, opts => opts.Items["DbContext"] = _context);
@@ -86,12 +85,11 @@ public class ItemsService : BaseService, IItemsService
 
 	public async Task Update(ItemUpdateDTO update)
 	{
-		await _context.EnsureEntitiesIdsExists<ItemTag>(update.TagsIds, "Item tag not found");
+		await _context.EnsureEntityExists<ItemCategory>(update.CategoryId, "Category not found");
 		
 		var item = await _context.GetOrException<Item>(e =>
 				e.Id == update.Id,
 			i => i
-				.Include(e => e.Tags)
 				.Include(e => e.Discount));
 		var tmp = item.Price; //TODO-FIX this is a temporary solution
 

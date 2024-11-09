@@ -54,4 +54,7 @@
     <data name="This cart is not an invoice yet" xml:space="preserve">
         <value>هذه السلة ليست "فاتورة" بعد</value>
     </data>
+    <data name="Category not found" xml:space="preserve">
+        <value>القسم غير موجود</value>
+    </data>
 </root>

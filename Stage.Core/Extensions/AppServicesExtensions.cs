@@ -86,7 +86,7 @@ public static class AppServicesExtensions
         services.AddScoped<IEmployeeJobSpecificationsService, EmployeeJobSpecificationsService>();
         services.AddScoped<IEmployeeJobTitlesService, EmployeeJobTitlesService>();
         services.AddScoped<ICustomerTagsService, CustomerTagsService>();
-        services.AddScoped<IItemTagsService, ItemTagsService>();
+        services.AddScoped<IItemCategoriesService, ItemCategoriesService>();
         services.AddScoped<IItemsService, ItemsService>();
         services.AddScoped<IReservationLogsService, ReservationLogsService>();
         services.AddScoped<IReservationsService, ReservationsService>();

@@ -78,10 +78,10 @@ public class AutoMapperProfile : Profile
         CreateMap<DiscountUpdateDTO,Discount>()
             .IgnoreNullAndEmptyGuids();
         
-        CreateMap<ItemTag,ItemTagDTO>();
-        CreateMap<ItemTag,ItemTagDTOSimplified>();
-        CreateMap<ItemTagFormDTO,ItemTag>();
-        CreateMap<ItemTagUpdateDTO,ItemTag>()
+        CreateMap<ItemCategory,ItemCategoryDTO>();
+        CreateMap<ItemCategory,ItemCategoryDTOSimplified>();
+        CreateMap<ItemCategoryFormDTO,ItemCategory>();
+        CreateMap<ItemCategoryUpdateDTO,ItemCategory>()
             .IgnoreNullAndEmptyGuids();
 
         CreateMap<Item, ItemDTO>()
@@ -94,21 +94,8 @@ public class AutoMapperProfile : Profile
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
-        CreateMap<ItemFormDTO, Item>()
-            .ForMember(
-                dest => dest.Tags,
-                opt => opt.MapFrom((src, dest, destMember, context) =>
-                    context.Items["DbContext"] is MasterDbContext dbContext
-                        ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
-                        : new List<ItemTag>()));
+        CreateMap<ItemFormDTO, Item>();
         CreateMap<ItemUpdateDTO, Item>()
-            .ForMember(
-                dest => dest.Tags,
-                opt => opt.MapFrom((src, dest, destMember, context) =>
-                    src.TagsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
-                        ? dbContext.ItemTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
-                        : dest.Tags) // Keep existing tags if TagsIds is null
-            )
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<ReservationLog,ReservationLogDTO>();

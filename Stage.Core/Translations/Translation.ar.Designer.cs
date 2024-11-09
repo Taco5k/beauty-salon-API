@@ -116,5 +116,11 @@ namespace Stage.Core.Translations {
                 return ResourceManager.GetString("This cart is not an invoice yet", resourceCulture);
             }
         }
+        
+        internal static string Category_not_found {
+            get {
+                return ResourceManager.GetString("Category not found", resourceCulture);
+            }
+        }
     }
 }

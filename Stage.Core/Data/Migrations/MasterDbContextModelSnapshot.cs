@@ -53,21 +53,6 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("EmployeeEmployeeJobSpecification");
                 });
 
-            modelBuilder.Entity("ItemItemTag", b =>
-                {
-                    b.Property<Guid>("ItemsId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TagsId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("ItemsId", "TagsId");
-
-                    b.HasIndex("TagsId");
-
-                    b.ToTable("ItemItemTag");
-                });
-
             modelBuilder.Entity("ReservationReservationTag", b =>
                 {
                     b.Property<Guid>("ReservationsId")
@@ -441,6 +426,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<int>("BelongsTo")
                         .HasColumnType("integer");
 
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -491,6 +479,8 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.HasIndex("CreatorId");
 
                     b.HasIndex("DiscountId");
@@ -498,7 +488,7 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("Items");
                 });
 
-            modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategory", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -524,6 +514,9 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
 
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -531,7 +524,9 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CreatorId");
 
-                    b.ToTable("ItemTags");
+                    b.HasIndex("ParentId");
+
+                    b.ToTable("ItemCategories");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
@@ -857,21 +852,6 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ItemItemTag", b =>
-                {
-                    b.HasOne("Stage.Core.Models.Entities.Item", null)
-                        .WithMany()
-                        .HasForeignKey("ItemsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Stage.Core.Models.Entities.ItemTag", null)
-                        .WithMany()
-                        .HasForeignKey("TagsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("ReservationReservationTag", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.Reservation", null)
@@ -970,6 +950,12 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
                 {
+                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
                         .WithMany()
                         .HasForeignKey("CreatorId")
@@ -980,19 +966,28 @@ namespace Stage.Core.Data.Migrations
                         .HasForeignKey("DiscountId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.Navigation("Category");
+
                     b.Navigation("Creator");
 
                     b.Navigation("Discount");
                 });
 
-            modelBuilder.Entity("Stage.Core.Models.Entities.ItemTag", b =>
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategory", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
                         .WithMany()
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.Navigation("Creator");
+
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>

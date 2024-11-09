@@ -43,6 +43,7 @@ public class Seeder
         "طلاء اضافر",
         "صبغ شعر",
     };
+
     #endregion
 
     public Seeder(MasterDbContext masterDbContext)
@@ -51,6 +52,7 @@ public class Seeder
     }
 
     #region Users
+
     public async Task SeedSuperAdmin(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -72,7 +74,7 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
-    
+
     public async Task SeedAdmin(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -94,6 +96,7 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
+
     public async Task SeedRec(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -115,6 +118,7 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
+
     public async Task SeedCashier(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -136,6 +140,7 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
+
     public async Task SeedDep(string email)
     {
         if (!await _masterDbContext.Users.AnyAsync(e => e.Email == email))
@@ -157,10 +162,10 @@ public class Seeder
             await _masterDbContext.SaveChangesAsync();
         }
     }
-    
+
     #endregion
 
-    #region Other
+    #region Customers
     public async Task SeedDummyCustomers()
     {
         if (!await _masterDbContext.Customers.AnyAsync())
@@ -178,6 +183,9 @@ public class Seeder
             }
         }
     }
+    #endregion
+
+    #region Employees
     public async Task SeedDummyEmployees()
     {
         if (!await _masterDbContext.Employees.AnyAsync())
@@ -195,20 +203,78 @@ public class Seeder
             }
         }
     }
+    #endregion
 
+    #region Items
+    private async Task SeedDummyItemsCategories()
+    {
+        List<string> parentCategoriesNames = new List<string> { "رجالي", "نسائي" };
+        Dictionary<string, List<string>> childCategoriesMap = new Dictionary<string, List<string>>
+        {
+            { "رجالي", new List<string> { "ملابس", "أحذية", "إكسسوارات" } },
+            { "نسائي", new List<string> { "ملابس", "أحذية", "حقائب" } }
+        };
+
+        foreach (var parentCategoryName in parentCategoriesNames)
+        {
+            var parentCategory =
+                await _masterDbContext.ItemCategories.FirstOrDefaultAsync(c => c.Name == parentCategoryName);
+            if (parentCategory == null)
+            {
+                parentCategory = new ItemCategory
+                {
+                    Name = parentCategoryName,
+                    ColorHex = "#000000"
+                };
+
+                await _masterDbContext.ItemCategories.AddAsync(parentCategory);
+                await _masterDbContext.SaveChangesAsync();
+            }
+
+            if (childCategoriesMap.TryGetValue(parentCategoryName, out var childCategories))
+            {
+                foreach (var childCategoryName in childCategories)
+                {
+                    if (!await _masterDbContext.ItemCategories.AnyAsync(c =>
+                            c.Name == childCategoryName && c.ParentId == parentCategory.Id))
+                    {
+                        var childCategory = new ItemCategory
+                        {
+                            Name = childCategoryName,
+                            ColorHex = "#CCCCCC",
+                            ParentId = parentCategory.Id
+                        };
+
+                        await _masterDbContext.ItemCategories.AddAsync(childCategory);
+                    }
+                }
+            }
+        }
+
+        await _masterDbContext.SaveChangesAsync();
+    }
     public async Task SeedDummyItems()
     {
+        await SeedDummyItemsCategories();
+
         if (!await _masterDbContext.Items.AnyAsync())
         {
-            var newItems = itemsNames.Select(e => new Item()
+            var childCategories = await _masterDbContext.ItemCategories
+                .Where(c => c.ParentId != null)
+                .ToListAsync();
+
+            if (!childCategories.Any())
+                throw new InvalidOperationException("No child categories available for seeding items.");
+
+            var newItems = itemsNames.Select(e => new Item
             {
                 CreationType = CreationType.SEEDED,
                 Img = "string.jpg",
-                
                 Name = e,
                 Price = random.Next(250, 250_000),
+                CategoryId = childCategories[random.Next(childCategories.Count)].Id
             }).ToList();
-            
+
             foreach (var item in newItems)
             {
                 item.Serial = await _masterDbContext.GetNextItemSerial();

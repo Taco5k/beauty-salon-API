@@ -3,12 +3,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Stage.Core.Models.Entities;
 
-public class ItemTag : BaseEntity
+public class ItemCategory : BaseEntity
 {
     #region One-To-N
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public User? Creator { get; set; }
     public Guid? CreatorId { get; set; }
+    
+    [DeleteBehavior(DeleteBehavior.Cascade)]
+    public ItemCategory? Parent { get; set; }
+    public Guid? ParentId { get; set; }
     #endregion
     
     #region Functional
@@ -23,8 +27,5 @@ public class ItemTag : BaseEntity
     #endregion
     
     #region Many-To-N
-
-    public ICollection<Item> Items { get; set; } = new List<Item>();
-
     #endregion
 }

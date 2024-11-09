@@ -28,7 +28,7 @@ public class MasterDbContext : DbContext
     public DbSet<EmployeeJobTitle> EmployeeJobTitles { get; set; }
     public DbSet<CustomerTag> CustomerTags { get; set; }
     public DbSet<Discount> Discounts { get; set; }
-    public DbSet<ItemTag> ItemTags { get; set; }
+    public DbSet<ItemCategory> ItemCategories { get; set; }
     public DbSet<Item> Items { get; set; }
     public DbSet<ReservationLog> ReservationLogs { get; set; }
     public DbSet<Reservation> Reservations { get; set; }

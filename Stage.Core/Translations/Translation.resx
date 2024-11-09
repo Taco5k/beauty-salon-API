@@ -57,4 +57,7 @@
     <data name="Item not found" xml:space="preserve">
         <value />
     </data>
+    <data name="Category not found" xml:space="preserve">
+        <value />
+    </data>
 </root>
