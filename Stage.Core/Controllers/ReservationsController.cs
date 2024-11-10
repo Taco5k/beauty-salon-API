@@ -144,6 +144,49 @@ public class ReservationsController : BaseController
 	#endregion
 
 	/// <summary>
+	/// Creates new instances
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Super Admin` `Rec`
+	///
+	/// Notes:
+	/// - `newCustomer` will be used when not null
+	/// - `dateEnd` must be greater or equal to `dateStart`.
+    ///
+    /// Enums
+    /// ---
+    /// State:
+    /// - PENDING = 0
+    /// - WAITING = 2
+    /// - PROCESSING = 4
+    /// - DONE = 100
+    /// - CANCELED = 102
+    ///
+    /// Belongs To
+    /// - CLINIC = 0
+    /// - SALON = 2
+	/// </remarks>
+	[Authorize(Roles = "super-admin,rec")]
+	[HttpPost("bulk")]
+	public async Task<IActionResult> CreateBulk([Required][FromBody] List<ReservationFormDTO> forms)
+	{
+		foreach (var form in forms)
+		{
+			form.CreatorId = CurId;
+			if (form.NewCustomer != null)
+			{
+				form.NewCustomer.CreatorId = CurId;
+				form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
+			}
+
+			if (form.Duration != null)
+				form.DateEnd = form.DateStart.AddSeconds(form.Duration.Value);
+		}
+
+		return Ok();
+	}
+	
+	/// <summary>
 	/// Act upon a reservation, e.g. canceling it
 	/// </summary>
 	/// <remarks>
