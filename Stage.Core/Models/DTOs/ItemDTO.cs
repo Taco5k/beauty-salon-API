@@ -28,6 +28,8 @@ public class ItemDTO : BaseDTO
     
     public string? Img { get; set; }
     public List<string>? Imgs { get; set; }
+
+    public float? Duration { get; set; }
     #endregion
     
     #region Manual
@@ -58,6 +60,8 @@ public class ItemDTOSimplified
     
     public string? Img { get; set; }
     public List<string>? Imgs { get; set; }
+    
+    public float? Duration { get; set; }
     #endregion
     
     #region Manual
@@ -112,6 +116,9 @@ public class ItemFormDTO : BaseFormDTO
     public string? Img { get; set; }
     [MaxLength(32)]
     public List<string>? Imgs { get; set; }
+
+    [Range(0, float.MaxValue)]
+    public float? Duration { get; set; }
 }
 
 public class ItemUpdateDTO : BaseUpdateDTO
@@ -132,6 +139,9 @@ public class ItemUpdateDTO : BaseUpdateDTO
 
     public string? Img { get; set; }
     [MaxLength(32)] public List<string>? Imgs { get; set; }
+    
+    [Range(0, float.MaxValue)]
+    public float? Duration { get; set; }
 }
 
 public class ItemFilter : BaseFilter
@@ -152,6 +162,9 @@ public class ItemFilter : BaseFilter
     public decimal? MaxDiscountPercentage { get; set; }
     public decimal? MinDiscountAmount { get; set; }
     public decimal? MaxDiscountAmount { get; set; }
+
+    public float? MinDuration { get; set; }
+    public float? MaxDuration { get; set; }
 
     public string? Name { get; set; }
 

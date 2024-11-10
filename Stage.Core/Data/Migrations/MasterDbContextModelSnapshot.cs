@@ -485,6 +485,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<Guid?>("DiscountId")
                         .HasColumnType("uuid");
 
+                    b.Property<float?>("Duration")
+                        .HasColumnType("real");
+
                     b.Property<string>("Img")
                         .HasColumnType("text");
 

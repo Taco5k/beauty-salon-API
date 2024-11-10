@@ -47,6 +47,9 @@ public class ItemsService : BaseService, IItemsService
 			.Where(e => filter.MinDiscountAmount == null || e.Discount.Amount >= filter.MinDiscountAmount)
 			.Where(e => filter.MaxDiscountAmount == null || e.Discount.Amount <= filter.MaxDiscountAmount)
 			
+            .Where(e => filter.MinDuration == null || e.Duration >= filter.MinDuration)
+			.Where(e => filter.MaxDuration == null || e.Duration <= filter.MaxDuration)
+			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 				
 			.OrderByCreationDate()
