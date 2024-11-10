@@ -652,6 +652,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<long?>("Duration")
+                        .HasColumnType("bigint");
+
                     b.Property<Guid?>("EmployeeId")
                         .HasColumnType("uuid");
 

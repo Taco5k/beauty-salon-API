@@ -103,8 +103,11 @@ public class ReservationsController : BaseController
 		{
 			form.NewCustomer.CreatorId = CurId;
 			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
-			//TODO-LEFT_HERE
 		}
+
+		if (form.Duration != null)
+			form.DateEnd = form.DateStart.AddSeconds(form.Duration.Value);
+		
 		return Ok(await _reservationsService.Create(form));
 	}
 

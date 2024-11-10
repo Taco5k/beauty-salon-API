@@ -21,6 +21,7 @@ public class ReservationDTO : BaseDTO
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
+    public long? Duration { get; set; }
     
     public List<string>? Notes { get; set; }
     
@@ -44,6 +45,7 @@ public class ReservationDTOSimplified
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
+    public long? Duration { get; set; }
     
     public List<string>? Notes { get; set; }
 
@@ -69,6 +71,10 @@ public class ReservationFormDTO : BaseFormDTO
     [JsonIgnore]
     [BindNever]
     public Guid CreatorId { get; set; }
+    
+    [JsonIgnore]
+    [BindNever]
+    public DateTime? DateEnd { get; set; }
     #endregion
 
     #region External
@@ -81,7 +87,8 @@ public class ReservationFormDTO : BaseFormDTO
     
     [Required]
     public DateTime DateStart { get; set; }
-    public DateTime? DateEnd { get; set; }
+    [Range(0, long.MaxValue)]
+    public long? Duration { get; set; }
 
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
@@ -117,7 +124,8 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     public Guid? EmployeeId { get; set; }
     
     public DateTime? DateStart { get; set; }
-    public DateTime? DateEnd { get; set; }
+    [Range(0, long.MaxValue)]
+    public long? Duration { get; set; }
     
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
