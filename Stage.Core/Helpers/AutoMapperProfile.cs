@@ -30,6 +30,8 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<CustomerWallet,CustomerWalletDTO>();
+        
         CreateMap<ReservationTag,ReservationTagDTO>();
         CreateMap<ReservationTag,ReservationTagDTOSimplified>();
         CreateMap<ReservationTagFormDTO,ReservationTag>();

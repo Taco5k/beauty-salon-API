@@ -13,6 +13,8 @@ public class CustomerDTO : BaseDTO
     
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
+
+    public CustomerWalletDTO Wallet { get; set; }
     
     public string? Name { get; set; }
     

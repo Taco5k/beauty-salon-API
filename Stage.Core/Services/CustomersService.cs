@@ -11,11 +11,19 @@ namespace Stage.Core.Services;
 
 public interface ICustomersService
 {
+	#region Cruds
 	Task<Response<PagedList<CustomerDTO>>> GetAll(CustomerFilter filter);
 	Task<Response<CustomerDTO>> GetById(Guid id);
 	Task<Response<CustomerDTO>> Create(CustomerFormDTO form);
 	Task Update(CustomerUpdateDTO update);
 	Task Delete(Guid id);
+	#endregion
+
+	#region Wallet
+
+	Task AddToWallet(Guid customerId, decimal amount);
+
+	#endregion
 }
 
 public class CustomersService : BaseService, ICustomersService
@@ -23,6 +31,7 @@ public class CustomersService : BaseService, ICustomersService
 	public CustomersService(MasterDbContext context, IMapper mapper): base(context, mapper)
 	{}
 
+	#region CRUDs
 	public async Task<Response<PagedList<CustomerDTO>>> GetAll(CustomerFilter filter)
 	{
 		var customers = await _context.Customers
@@ -83,4 +92,18 @@ public class CustomersService : BaseService, ICustomersService
 
 	public async Task Delete(Guid id) =>
 	    await _context.SoftDeleteOrException<Customer>(id);
+	#endregion
+
+	#region Wallet
+	public async Task AddToWallet(Guid customerId, decimal amount)
+	{
+		var wallet = await _context.GetOrException<CustomerWallet>(
+			e => e.CustomerId == customerId,
+			"Customer not found");
+
+		wallet.Balance += amount;
+		_context.Update(wallet);
+		await _context.SaveChangesAsync();
+	}
+	#endregion
 }

@@ -270,6 +270,38 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("CustomerTags");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWallet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
+
+                    b.ToTable("CustomerWallets");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
                 {
                     b.Property<Guid>("Id")
@@ -928,6 +960,17 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Creator");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWallet", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Customer", "Customer")
+                        .WithOne("Wallet")
+                        .HasForeignKey("Stage.Core.Models.Entities.CustomerWallet", "CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.EmployeeJobTitle", "JobTitle")
@@ -1060,6 +1103,8 @@ namespace Stage.Core.Data.Migrations
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
                     b.Navigation("Reservations");
+
+                    b.Navigation("Wallet");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>

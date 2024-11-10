@@ -146,4 +146,14 @@ public class CustomersController : BaseController
 	    return Ok();
 	}
 	#endregion
+
+	#region Wallet
+
+	[HttpPost("{id}/wallet/{amount}")]
+	public async Task<IActionResult> AddToWallet(Guid id, decimal amount)
+	{
+		await _customersService.AddToWallet(id, amount);
+		return Ok();
+	}
+	#endregion
 }

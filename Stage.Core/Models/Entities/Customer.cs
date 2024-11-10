@@ -9,6 +9,8 @@ public class Customer : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public User? Creator { get; set; }
     public Guid? CreatorId { get; set; }
+
+    public CustomerWallet? Wallet { get; set; } = new CustomerWallet();
     #endregion
     
     #region Functional

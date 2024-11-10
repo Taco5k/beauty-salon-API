@@ -12,7 +12,7 @@ public class Item : BaseEntity
     public Guid? CreatorId { get; set; }
 
     [DeleteBehavior(DeleteBehavior.SetNull)]
-    public Discount Discount { get; set; }
+    public Discount Discount { get; set; } = new Discount();
     public Guid? DiscountId { get; set; }
 
     [DeleteBehavior(DeleteBehavior.SetNull)]
