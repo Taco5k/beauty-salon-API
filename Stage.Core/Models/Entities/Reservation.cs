@@ -13,6 +13,10 @@ public class Reservation : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Customer? Customer { get; set; }
     public Guid? CustomerId { get; set; }
+    
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Item? Item { get; set; }
+    public Guid? ItemId { get; set; }
 
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Employee? Employee { get; set; }

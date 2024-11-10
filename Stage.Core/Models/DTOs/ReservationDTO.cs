@@ -13,9 +13,11 @@ public class ReservationDTO : BaseDTO
 
     public CustomerDTOSimplified? Customer { get; set; }
 
-    public CartDTOSimplified? Cart { get; set; }
+    public ItemDTOSimplified? Item { get; set; }
 
     public EmployeeDTOSimplified? Employee { get; set; }
+    
+    public CartDTOSimplified? Cart { get; set; }
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
@@ -73,6 +75,8 @@ public class ReservationFormDTO : BaseFormDTO
     public Guid? CustomerId { get; set; }
     public CustomerFormDTO? NewCustomer { get; set; }
 
+    public Guid? ItemId { get; set; }
+
     public Guid? EmployeeId { get; set; }
     
     [Required]
@@ -109,6 +113,7 @@ public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
 
 public class ReservationUpdateDTO : BaseUpdateDTO
 {
+    public Guid? ItemId { get; set; }
     public Guid? EmployeeId { get; set; }
     
     public DateTime? DateStart { get; set; }

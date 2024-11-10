@@ -68,6 +68,7 @@ public class ReservationsService : BaseService, IReservationsService
 
 	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form)
 	{
+		await _context.EnsureEntityExists<Item>(form.ItemId, "Item not found");
 		await _context.EnsureEntitiesIdsExists<ReservationTag>(form.TagsIds, "Reservation tag not found");
 		if (form.NewCustomer != null)
 		{
@@ -90,8 +91,9 @@ public class ReservationsService : BaseService, IReservationsService
 
 	public async Task Update(ReservationUpdateDTO update)
 	{
-		await _context.EnsureEntitiesIdsExists<ReservationTag>(update.TagsIds, "Reservation tag not found");
 		await _context.EnsureEntityExists<Employee>(update.EmployeeId, "Employee not found");
+		await _context.EnsureEntityExists<Item>(update.ItemId, "Item not found");
+		await _context.EnsureEntitiesIdsExists<ReservationTag>(update.TagsIds, "Reservation tag not found");
 		
 		#region Stupid validation
 		var reservation = await _context.GetByIdOrException<Reservation>(
