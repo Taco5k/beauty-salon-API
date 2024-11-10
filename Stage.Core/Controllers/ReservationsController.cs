@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Stage.Core.Models.DTOs;
 using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
+using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
@@ -99,7 +100,11 @@ public class ReservationsController : BaseController
 	{
 		form.CreatorId = CurId;
 		if (form.NewCustomer != null)
+		{
 			form.NewCustomer.CreatorId = CurId;
+			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
+			//TODO-LEFT_HERE
+		}
 		return Ok(await _reservationsService.Create(form));
 	}
 

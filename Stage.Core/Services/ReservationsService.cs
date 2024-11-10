@@ -22,10 +22,10 @@ public interface IReservationsService
 
 public class ReservationsService : BaseService, IReservationsService
 {
-	private readonly ICustomersService customersService;
+	private readonly ICustomersService _customersService;
 	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService) : base(context, mapper)
 	{
-		this.customersService = customersService;
+		this._customersService = customersService;
 	}
 
 	#region CRUDs
@@ -71,7 +71,7 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.EnsureEntitiesIdsExists<ReservationTag>(form.TagsIds, "Reservation tag not found");
 		if (form.NewCustomer != null)
 		{
-			var newCustomer = await customersService.Create(form.NewCustomer);
+			var newCustomer = await _customersService.Create(form.NewCustomer);
 			form.CustomerId = newCustomer.Data.Id;
 		}
 		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
@@ -124,39 +124,25 @@ public class ReservationsService : BaseService, IReservationsService
 			,"RESERVATION_NOT_FOUND");
 		if (actionForm.Action == ReservationAction.CANCEL)
 		{
-			if (reservation.State != ReservationState.PENDING)
-				ErrResponseThrower.BadRequest("This reservation is not pending");
-
 			reservation.State = ReservationState.CANCELED;
-			reservation.Cart.State = CartState.CANCELED;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
 		else if (actionForm.Action == ReservationAction.SET_WAITING)
 		{
-			if (reservation.State != ReservationState.PENDING)
-				ErrResponseThrower.BadRequest("This reservation is not pending");
-
 			reservation.State = ReservationState.WAITING;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
 		else if (actionForm.Action == ReservationAction.SET_PROCESSING)
 		{
-			if (reservation.State != ReservationState.PENDING && reservation.State != ReservationState.WAITING)
-				ErrResponseThrower.BadRequest("This reservation is not pending nor waiting");
-
 			reservation.State = ReservationState.PROCESSING;
-			reservation.Cart.State = CartState.PROCESSING;
-				
+			
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
 		else if (actionForm.Action == ReservationAction.SET_DONE)
 		{
-			if (reservation.State == ReservationState.CANCELED)
-				ErrResponseThrower.BadRequest("This reservation is canceled");
-
 			reservation.State = ReservationState.DONE;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();

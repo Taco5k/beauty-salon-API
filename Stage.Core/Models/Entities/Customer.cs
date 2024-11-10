@@ -40,6 +40,8 @@ public class Customer : BaseEntity
     
     #region Many-To-N
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+    
+    public ICollection<Cart> Carts { get; set; }
 
     public ICollection<CustomerTag> Tags { get; set; }
     #endregion

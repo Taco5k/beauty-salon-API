@@ -45,6 +45,13 @@ public class CartDTOSimplified
     #endregion
 }
 
+public class CartFormDTO : BaseFormDTO
+{
+    [BindNever] [JsonIgnore] public DiscountFormDTO Discount { get; set; } = new DiscountFormDTO();
+    
+    public Guid? CustomerId { get; set; }
+    public CustomerFormDTO? NewCustomer { get; set; }
+}
 public class CartUpdateDTO : BaseUpdateDTO
 {
     [BindNever] [JsonIgnore] public DiscountUpdateDTO? Discount { get; set; } = new DiscountUpdateDTO();

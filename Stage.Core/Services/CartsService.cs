@@ -15,6 +15,7 @@ public interface ICartsService
 {
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
+	Task<Response<CartDTO>> Create(CartFormDTO form);
 	Task Update(CartUpdateDTO update);
 
 	Task Act(CartActionForm actionForm);
@@ -22,8 +23,11 @@ public interface ICartsService
 
 public class CartsService : BaseService, ICartsService
 {
-	public CartsService(MasterDbContext context, IMapper mapper): base(context, mapper)
-	{}
+	private readonly ICustomersService _customersService;
+	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService): base(context, mapper)
+	{
+		_customersService = customersService;
+	}
 
 	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
 	{
@@ -78,6 +82,19 @@ public class CartsService : BaseService, ICartsService
         if (dto == null)
 	        ErrResponseThrower.NotFound("Cart not found");
         
+		return new Response<CartDTO>(dto, null, 200);
+	}
+
+	public async Task<Response<CartDTO>> Create(CartFormDTO form)
+	{
+		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
+		if (form.NewCustomer != null)
+		{
+			var newCustomer = await _customersService.Create(form.NewCustomer);
+			form.CustomerId = newCustomer.Data.Id;
+		}
+
+		var dto = await _context.CreateWithMapper<Cart, CartDTO>(form, _mapper);
 		return new Response<CartDTO>(dto, null, 200);
 	}
 

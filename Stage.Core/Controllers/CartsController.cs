@@ -6,6 +6,7 @@ using Stage.Core.Models.DTOs;
 using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
+using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
@@ -23,6 +24,33 @@ public class CartsController : BaseController
 	}
 	
 	#region CRUDs
+	/// <summary>
+	/// Creates a new instance
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Super Admin` `Admin` `Cashier`
+    ///
+    /// Enums
+    /// ---
+    /// State
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
+    /// - CANCELED = 12
+	/// </remarks>
+	[Authorize(Roles = "super-admin,admin,cashier")]
+	[HttpPost]
+	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CartFormDTO form)
+	{
+		if (form.NewCustomer != null)
+		{
+			form.NewCustomer.CreatorId = CurId;
+			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
+		}
+		return Ok(await _cartsService.Create(form));
+	}
+	
     /// <summary>
     /// Retrieves a paged list
     /// </summary>
@@ -94,7 +122,9 @@ public class CartsController : BaseController
 		
 		return Ok();
 	}
+	#endregion
 
+	#region Acts
     /// <summary>
     /// Acts upon a cart, such as converting it to an invoice
     /// </summary>
