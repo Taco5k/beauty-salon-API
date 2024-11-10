@@ -1,5 +1,6 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Data;
@@ -115,9 +116,11 @@ public class CartsService : BaseService, ICartsService
 	{
 		await _context.EnsureEntityExists<Cart>(actionForm.Id, "Cart not found");
 
+		//TODO-CONSIDER connecting the pay with wallet with the reservation includable is a bad idea in the long-term
 		var cart = await _context.GetById<Cart>(
 			actionForm.Id,
 			e => e
+				.Include(e => e.Reservation)
 				.Include(e => e.Discount)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
@@ -141,16 +144,25 @@ public class CartsService : BaseService, ICartsService
 		}
 		else if (actionForm.Action == CartAction.PAY)
 		{
+			#region Pre-Pay
 			if (cart.State != CartState.INVOICE)
 				ErrResponseThrower.BadRequest("This cart is not an invoice yet");
 
-			cart.PricePaid += actionForm.AmountToPay;
+			await _context.EnsureAmountToPayByWalletIsValid(cart.Reservation.CustomerId.Value, actionForm.AmountToPayByWallet);
+			#endregion
+
+			#region Pay
+			cart.PricePaid += actionForm.AmountToPay + actionForm.AmountToPayByWallet;
 			cart.EnsurePaidPriceIsValid();
 			
 			_context.Update(cart);
 			await _context.SaveChangesAsync();
+			#endregion
 
+			#region Post-Pay
 			await CartPaymentLog.Capture(_context, cart.Id);
+			await CustomerWallet.CutPrice(_context, cart.Reservation.CustomerId.Value, actionForm.AmountToPayByWallet);
+			#endregion
 			
 			return;
 		}

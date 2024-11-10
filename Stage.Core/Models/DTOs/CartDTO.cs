@@ -90,8 +90,11 @@ public class CartActionForm
     [Required]
     public CartAction Action { get; set; }
 
-    [Range(1, (double)decimal.MaxValue)]
+    [Range(0, (double)decimal.MaxValue)]
     public decimal? AmountToPay { get; set; }
+    
+    [Range(0, (double)decimal.MaxValue)]
+    public decimal? AmountToPayByWallet { get; set; }
 
     public DiscountUpdateDTO? Discount { get; set; }
 }

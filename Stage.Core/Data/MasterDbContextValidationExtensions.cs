@@ -6,10 +6,12 @@ namespace Stage.Core.Data;
 
 public static class MasterDbContextValidationExtensions
 {
+    #region Common
+
     public static async Task EnsureEntityExists<T>(this MasterDbContext context,
         Guid? id,
         string errMsgKey = null)
-    where T : BaseEntity
+        where T : BaseEntity
     {
         if (!id.HasValue)
             return;
@@ -18,7 +20,6 @@ public static class MasterDbContextValidationExtensions
             ErrResponseThrower.NotFound(errMsgKey);
     }
 
-    #region Common
     public static async Task EnsureEntitiesIdsExists<T>(this MasterDbContext context,
         List<Guid>? ids = null,
         string errMsgKey = null)
@@ -31,9 +32,11 @@ public static class MasterDbContextValidationExtensions
                 ErrResponseThrower.NotFound(errMsgKey);
         }
     }
+
     #endregion
-    
+
     #region User
+
     public static async Task EnsureUserEmailIsUnique(this MasterDbContext context,
         string email,
         string errMsgKey = null)
@@ -41,6 +44,24 @@ public static class MasterDbContextValidationExtensions
         var emailIsTaken = await context.Set<User>().AnyAsync(e => e.Email == email);
         if (emailIsTaken)
             ErrResponseThrower.BadRequest();
+    }
+
+    #endregion
+
+    #region Customer Wall
+
+    public static async Task EnsureAmountToPayByWalletIsValid(this MasterDbContext context,
+        Guid customerId, decimal? amount)
+    {
+        if (amount == null || amount == 0)
+            return;
+
+        var customerWallet = await context.GetOrException<CustomerWallet>(
+            e => e.CustomerId == customerId,
+            "Customer not found");
+        
+        if (customerWallet.Balance < amount)
+            ErrResponseThrower.BadRequest("Wallet balance is not enough");
     }
     #endregion
 }

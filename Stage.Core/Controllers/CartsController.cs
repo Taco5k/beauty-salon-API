@@ -118,7 +118,8 @@ public class CartsController : BaseController
     /// ```
     /// {
     ///		"action": 2,
-    ///		"amountToPay": 1000
+    ///		"amountToPay": 1000,
+    ///		"amountToPayByWallet": 500
     /// }
     /// ```
     ///
