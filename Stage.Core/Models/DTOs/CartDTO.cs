@@ -11,6 +11,8 @@ public class CartDTO : BaseDTO
     #region Auto
     public ReservationDTOSimplified Reservation { get; set; }
 
+    public CustomerDTOSimplified? Customer { get; set; }
+
     public DiscountDTO Discount { get; set; }
 
     public CartState? State { get; set; }

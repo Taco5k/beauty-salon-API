@@ -3,5 +3,7 @@
 Hi
 
 ## To-Do
-* Notifications (Business layer) (p = 3)
-* ERP Integration (p = 0)
+* Re-Seed live db items. done
+* Notifications (Business layer) (p = 3). in-progress
+* ERP Integration (p = 0). controversial
+* Carts serial (Db and business layer) (p = 0).
