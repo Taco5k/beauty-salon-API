@@ -24,8 +24,16 @@ public class ItemCategory : BaseEntity
     
     [MaxLength(7)]
     public string? ColorHex { get; set; }
+
+    public ItemCategoryBelongsTo? BelongsTo { get; set; }
     #endregion
     
     #region Many-To-N
     #endregion
+}
+
+public enum ItemCategoryBelongsTo
+{
+    CLINIC = 0,
+    SALON = 2
 }

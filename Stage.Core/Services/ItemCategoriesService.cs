@@ -31,6 +31,8 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 			
 			.Where(e => filter.ParentId == null || e.ParentId == filter.ParentId)
 			
+			.Where(e => filter.BelongsTo == null || e.BelongsTo == filter.BelongsTo)
+			
 			.Where(e => filter.IsRoot == null || 
 			            (filter.IsRoot == true && e.Parent == null) ||
 			            (filter.IsRoot == false && e.Parent != null))

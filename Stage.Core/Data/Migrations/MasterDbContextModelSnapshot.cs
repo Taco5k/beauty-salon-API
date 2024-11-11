@@ -534,6 +534,9 @@ namespace Stage.Core.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int?>("BelongsTo")
+                        .HasColumnType("integer");
+
                     b.Property<string>("ColorHex")
                         .HasMaxLength(7)
                         .HasColumnType("character varying(7)");
