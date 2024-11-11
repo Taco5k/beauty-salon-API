@@ -15,7 +15,11 @@ public class NotificationDTO : BaseDTO
      
      public Guid? NotifierId { get; set; }
      public string? NotifierName { get; set; }
-     
+
+     public NotificationType? Type { get; set; }
+     public List<NotificationTag>? Tags { get; set; }
+     public NotificationHelperIdType? HelperIdType { get; set; }
+
      public string? Title { get; set; }
      public string? Content { get; set; }
      public Guid? HelperId { get; set; }
@@ -33,6 +37,7 @@ public class NotificationDTOSimplified
      public string? Title { get; set; }
      public string? Content { get; set; }
      public Guid? HelperId { get; set; }
+     public NotificationHelperIdType? HelperIdType { get; set; }
 }
 
 public class NotificationForm : BaseFormDTO
@@ -44,6 +49,8 @@ public class NotificationForm : BaseFormDTO
      public NotificationType Type { get; set; }
 
      public List<NotificationTag> Tags { get; set; } = new();
+
+     public NotificationHelperIdType HelperIdType { get; set; }
 
 
      [Required]
@@ -66,6 +73,7 @@ public class NotificationsFilter : BaseFilter
 
      public NotificationType? Type { get; set; }
      public NotificationTag? Tag { get; set; }
+     public NotificationHelperIdType? HelperIdType { get; set; }
 
      public Guid? HelperId { get; set; }
      

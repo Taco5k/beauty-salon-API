@@ -30,62 +30,66 @@ public class SignalRNotificationsService : INotificationsService
     }
 
     #region Send
+
     public async Task Send(NotificationForm form)
-{
-    _ = Task.Run(async () =>
     {
-        try
+        _ = Task.Run(async () =>
         {
-            // Create a new scope
-            using var scope = _serviceProvider.CreateScope();
-            var scopedContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
-
-            // Database Insertion
-            var notifications = form.NotifiersIds.Select(e => new Notification()
+            try
             {
-                Type = form.Type,
-                Tags = form.Tags,
-                ActorId = form.ActorId,
-                NotifierId = e,
-                Title = form.Title,
-                Content = form.Content,
-                HelperId = form.HelperId
-            }).ToList();
+                // Create a new scope
+                using var scope = _serviceProvider.CreateScope();
+                var scopedContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
 
-            await scopedContext.AddRangeAsync(notifications);
-            await scopedContext.SaveChangesAsync();
-
-            // SignalR Notification Sending
-            var groupedNotifiers = await scopedContext.Users
-                .Where(u => !u.IsDeleted && form.NotifiersIds.Contains(u.Id))
-                .GroupBy(u => u.Lang)
-                .ToListAsync();
-
-            var hub = scope.ServiceProvider.GetRequiredService<IHubContext<MasterHub>>();
-            foreach (var languageGroup in groupedNotifiers)
-            {
-                var language = languageGroup.Key;
-                var title = Localizer.GetLocalized(form.Title, language.ToString());
-                var content = Localizer.GetLocalized(form.Content, language.ToString());
-
-                var notification = new NotificationDTOSimplified()
+                // Database Insertion
+                var notifications = form.NotifiersIds.Select(e => new Notification()
                 {
-                    Title = title,
-                    Content = content,
+                    Type = form.Type,
+                    Tags = form.Tags,
+                    HelperIdType = form.HelperIdType,
+                    
+                    ActorId = form.ActorId,
+                    NotifierId = e,
+                    
+                    Title = form.Title,
+                    Content = form.Content,
                     HelperId = form.HelperId
-                };
+                }).ToList();
 
-                var userIds = languageGroup.Select(u => u.Id.ToString()).ToList();
-                await hub.Clients.Users(userIds).SendAsync("ReceiveNotification", notification);
+                await scopedContext.AddRangeAsync(notifications);
+                await scopedContext.SaveChangesAsync();
+
+                // SignalR Notification Sending
+                var groupedNotifiers = await scopedContext.Users
+                    .Where(u => !u.IsDeleted && form.NotifiersIds.Contains(u.Id))
+                    .GroupBy(u => u.Lang)
+                    .ToListAsync();
+
+                var hub = scope.ServiceProvider.GetRequiredService<IHubContext<MasterHub>>();
+                foreach (var languageGroup in groupedNotifiers)
+                {
+                    var language = languageGroup.Key;
+                    var title = Localizer.GetLocalized(form.Title, language.ToString());
+                    var content = Localizer.GetLocalized(form.Content, language.ToString());
+
+                    var notification = new NotificationDTOSimplified()
+                    {
+                        Title = title,
+                        Content = content,
+                        HelperId = form.HelperId
+                    };
+
+                    var userIds = languageGroup.Select(u => u.Id.ToString()).ToList();
+                    await hub.Clients.Users(userIds).SendAsync("ReceiveNotification", notification);
+                }
             }
-        }
-        catch (Exception ex)
-        {
-            // Log error
-            Console.WriteLine($"Error processing notification: {ex.Message}");
-        }
-    });
-}
+            catch (Exception ex)
+            {
+                // Log error
+                Console.WriteLine($"Error processing notification: {ex.Message}");
+            }
+        });
+    }
 
     #endregion
 
