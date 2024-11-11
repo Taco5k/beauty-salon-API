@@ -18,64 +18,75 @@ public class SignalRNotificationsService : INotificationsService
     private readonly IMapper _mapper;
     private readonly IHubContext<MasterHub> _hub;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IServiceProvider _serviceProvider;
 
-    public SignalRNotificationsService(MasterDbContext context, IMapper mapper, IHubContext<MasterHub> hub, IHttpContextAccessor httpContextAccessor)
+    public SignalRNotificationsService(MasterDbContext context, IMapper mapper, IHubContext<MasterHub> hub, IHttpContextAccessor httpContextAccessor, IServiceProvider serviceProvider)
     {
         _context = context;
         _mapper = mapper;
         _hub = hub;
         _httpContextAccessor = httpContextAccessor;
+        _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
     }
 
     #region Send
     public async Task Send(NotificationForm form)
+{
+    _ = Task.Run(async () =>
     {
-        #region Database insertion
-        var notifications = form.NotifiersIds.Select(e => new Notification()
+        try
         {
-            Type = NotificationType.DUMMY,
-            Tags = [NotificationTag.DUMMY],
-            
-            ActorId = form.ActorId,
-            NotifierId = e,
-            
-            Title = form.Title,
-            Content = form.Content,
-            
-            HelperId = form.HelperId
-        }).ToList();
-        await _context.AddRangeAsync(notifications);
-        await _context.SaveChangesAsync();
-        #endregion
-        
-        #region Signal R
-        var groupedNotifiers = await _context.Users
-            .Where(e => !e.IsDeleted)
-            .Where(u => form.NotifiersIds.Contains(u.Id))
-            .GroupBy(u => u.Lang)
-            .ToListAsync();
+            // Create a new scope
+            using var scope = _serviceProvider.CreateScope();
+            var scopedContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
 
-        foreach (var languageGroup in groupedNotifiers)
-        {
-            var language = languageGroup.Key;
-
-            var title = Localizer.GetLocalized(form.Title, language.ToString());
-            var content = Localizer.GetLocalized(form.Content, language.ToString());
-
-            var notification = new NotificationDTOSimplified()
+            // Database Insertion
+            var notifications = form.NotifiersIds.Select(e => new Notification()
             {
-                Title = title,
-                Content = content,
+                Type = form.Type,
+                Tags = form.Tags,
+                ActorId = form.ActorId,
+                NotifierId = e,
+                Title = form.Title,
+                Content = form.Content,
                 HelperId = form.HelperId
-            };
+            }).ToList();
 
-            var userIds = languageGroup.Select(u => u.Id.ToString()).ToList();
-        
-            await _hub.Clients.Users(userIds)
-                .SendAsync("ReceiveNotification", notification);
+            await scopedContext.AddRangeAsync(notifications);
+            await scopedContext.SaveChangesAsync();
+
+            // SignalR Notification Sending
+            var groupedNotifiers = await scopedContext.Users
+                .Where(u => !u.IsDeleted && form.NotifiersIds.Contains(u.Id))
+                .GroupBy(u => u.Lang)
+                .ToListAsync();
+
+            var hub = scope.ServiceProvider.GetRequiredService<IHubContext<MasterHub>>();
+            foreach (var languageGroup in groupedNotifiers)
+            {
+                var language = languageGroup.Key;
+                var title = Localizer.GetLocalized(form.Title, language.ToString());
+                var content = Localizer.GetLocalized(form.Content, language.ToString());
+
+                var notification = new NotificationDTOSimplified()
+                {
+                    Title = title,
+                    Content = content,
+                    HelperId = form.HelperId
+                };
+
+                var userIds = languageGroup.Select(u => u.Id.ToString()).ToList();
+                await hub.Clients.Users(userIds).SendAsync("ReceiveNotification", notification);
+            }
         }
-        #endregion
-    }
+        catch (Exception ex)
+        {
+            // Log error
+            Console.WriteLine($"Error processing notification: {ex.Message}");
+        }
+    });
+}
+
     #endregion
 
     #region Read
@@ -121,6 +132,7 @@ public class SignalRNotificationsService : INotificationsService
     }
     #endregion
 
+    #region Write
     public async Task SwitchSeen(Guid id)
     {
         var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
@@ -166,4 +178,5 @@ public class SignalRNotificationsService : INotificationsService
         if (!valid)
             ErrResponseThrower.BadRequest("This notification doesn't belong to you");
     }
+    #endregion
 }
