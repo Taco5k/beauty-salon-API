@@ -44,5 +44,7 @@ public enum NotificationTag
     ADMINS = 0,
     RECEPTIONISTS = 2,
     
-    RESERVATION = 10
+    RESERVATION = 10,
+    
+    DUMMY = 69
 }

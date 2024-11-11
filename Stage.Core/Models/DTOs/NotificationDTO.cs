@@ -17,28 +17,32 @@ public class NotificationDTO : BaseDTO
      public string? NotifierName { get; set; }
      
      public string? Title { get; set; }
-     public string? Msg { get; set; }
-     
-     public Guid? HelperId { get; set; }   
+     public string? Content { get; set; }
+     public Guid? HelperId { get; set; }
+
+     public bool? IsSeen { get; set; }
+     public bool? IsOpened { get; set; }
      #endregion
 
      #region Manual
      #endregion
 }
+
+public class NotificationDTOSimplified
+{
+     public string? Title { get; set; }
+     public string? Content { get; set; }
+     public Guid? HelperId { get; set; }
+}
+
 public class NotificationForm : BaseFormDTO
 {
-     //TODO-FINISH
      [JsonIgnore]
      [BindNever]
      public Guid? ActorId { get; set; }
 
-     
-     [JsonIgnore]
-     [BindNever]
      public NotificationType Type { get; set; }
 
-     [JsonIgnore]
-     [BindNever]
      public List<NotificationTag> Tags { get; set; } = new();
 
 
@@ -49,13 +53,10 @@ public class NotificationForm : BaseFormDTO
      [MaxLength(512)]
      public string? Content { get; set; }
 
-     [JsonIgnore]
-     [BindNever]
      public Guid? HelperId { get; set; }
 
 
      public List<Guid> NotifiersIds { get; set; } = new();
-     public List<Guid> NotifiersIdsToExclude { get; set; } = new();
 }
 
 public class NotificationsFilter : BaseFilter
@@ -66,8 +67,8 @@ public class NotificationsFilter : BaseFilter
      public NotificationType? Type { get; set; }
      public NotificationTag? Tag { get; set; }
 
+     public Guid? HelperId { get; set; }
+     
      public bool? IsSeen { get; set; }
      public bool? IsOpened { get; set; }
-
-     public Guid? HelperId { get; set; }
 }

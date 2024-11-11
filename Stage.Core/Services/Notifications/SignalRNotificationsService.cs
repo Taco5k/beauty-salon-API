@@ -1,9 +1,14 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Extensions;
 using Stage.Core.Helpers;
+using Stage.Core.Hubs;
 using Stage.Core.Models.DTOs;
+using Stage.Core.Models.Entities;
+using Stage.Core.Translations;
 
 namespace Stage.Core.Services.Notifications;
 
@@ -11,20 +16,72 @@ public class SignalRNotificationsService : INotificationsService
 {
     private readonly MasterDbContext _context;
     private readonly IMapper _mapper;
+    private readonly IHubContext<MasterHub> _hub;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public SignalRNotificationsService(MasterDbContext context, IMapper mapper)
+    public SignalRNotificationsService(MasterDbContext context, IMapper mapper, IHubContext<MasterHub> hub, IHttpContextAccessor httpContextAccessor)
     {
         _context = context;
         _mapper = mapper;
+        _hub = hub;
+        _httpContextAccessor = httpContextAccessor;
     }
 
-    public Task Send(NotificationForm form)
+    #region Send
+    public async Task Send(NotificationForm form)
     {
-        throw new NotImplementedException();
-    }
+        #region Database insertion
+        var notifications = form.NotifiersIds.Select(e => new Notification()
+        {
+            Type = NotificationType.DUMMY,
+            Tags = [NotificationTag.DUMMY],
+            
+            ActorId = form.ActorId,
+            NotifierId = e,
+            
+            Title = form.Title,
+            Content = form.Content,
+            
+            HelperId = form.HelperId
+        }).ToList();
+        await _context.AddRangeAsync(notifications);
+        await _context.SaveChangesAsync();
+        #endregion
+        
+        #region Signal R
+        var groupedNotifiers = await _context.Users
+            .Where(e => !e.IsDeleted)
+            .Where(u => form.NotifiersIds.Contains(u.Id))
+            .GroupBy(u => u.Lang)
+            .ToListAsync();
 
+        foreach (var languageGroup in groupedNotifiers)
+        {
+            var language = languageGroup.Key;
+
+            var title = Localizer.GetLocalized(form.Title, language.ToString());
+            var content = Localizer.GetLocalized(form.Content, language.ToString());
+
+            var notification = new NotificationDTOSimplified()
+            {
+                Title = title,
+                Content = content,
+                HelperId = form.HelperId
+            };
+
+            var userIds = languageGroup.Select(u => u.Id.ToString()).ToList();
+        
+            await _hub.Clients.Users(userIds)
+                .SendAsync("ReceiveNotification", notification);
+        }
+        #endregion
+    }
+    #endregion
+
+    #region Read
     public async Task<Response<PagedList<NotificationDTO>>> GetAll(NotificationsFilter filter)
     {
+        var lang = _httpContextAccessor.HttpContext.GetLang();
         var dtos = await _context.Notifications
             .WhereBaseFilter(filter)
             
@@ -42,37 +99,71 @@ public class SignalRNotificationsService : INotificationsService
             .OrderByCreationDate()
             .ProjectTo<NotificationDTO>(_mapper.ConfigurationProvider)
             .Paginate(filter);
+            
+        dtos.Items = dtos.Items
+            .Select(e =>
+            {
+                e.Title = Localizer.GetLocalized(e.Title, lang);
+                e.Content = Localizer.GetLocalized(e.Content, lang);
+                return e;
+            }).ToList();
 
         return new Response<PagedList<NotificationDTO>>(dtos, null, 200);
     }
 
-    public Task<Response<int>> NumOfUnseenNotifications(Guid notifierId)
+    public async Task<Response<int>> CountUnseenNotifications(Guid notifierId)
     {
-        throw new NotImplementedException();
+        var count = await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsSeen)
+            .CountAsync();
+        return new Response<int>(count, null, 200);
+    }
+    #endregion
+
+    public async Task SwitchSeen(Guid id)
+    {
+        var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
+        if (notification == null)
+            ErrResponseThrower.NotFound();
+
+        notification.IsSeen = !notification.IsSeen;
+        _context.Update(notification);
+        await _context.SaveChangesAsync();
     }
 
-    public Task SwitchSeen(Guid id)
+    public async Task SwitchOpened(Guid id)
     {
-        throw new NotImplementedException();
+        var notification = await _context.Notifications.Where(e => e.Id == id && !e.IsDeleted).FirstOrDefaultAsync();
+        if (notification == null)
+            ErrResponseThrower.NotFound();
+
+        notification.IsOpened = !notification.IsOpened;
+        _context.Update(notification);
+        await _context.SaveChangesAsync();
     }
 
-    public Task SwitchOpened(Guid id)
+    public async Task SetAllSeen(Guid notifierId)
     {
-        throw new NotImplementedException();
+        await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsSeen)
+            .ExecuteUpdateAsync(e => e.SetProperty(ee => ee.IsSeen, true));
     }
 
-    public Task SetAllSeen(Guid notifierId)
+    public async Task SetAllOpened(Guid notifierId)
     {
-        throw new NotImplementedException();
+        await _context.Notifications
+            .Where(e => e.NotifierId == notifierId)
+            .Where(e => !e.IsOpened)
+            .ExecuteUpdateAsync(e => e.SetProperty(ee => ee.IsOpened, true));
     }
 
-    public Task SetAllOpened(Guid notifierId)
+    public async Task EnsureNotifierOwnsNotification(Guid notifierId, Guid notificationId)
     {
-        throw new NotImplementedException();
-    }
-
-    public Task EnsureNotifierOwnsNotification(Guid notifierId, Guid notificationId)
-    {
-        throw new NotImplementedException();
+        var valid = await _context.Notifications
+            .AnyAsync(e => e.NotifierId == notifierId && e.Id == notificationId);
+        if (!valid)
+            ErrResponseThrower.BadRequest("This notification doesn't belong to you");
     }
 }

@@ -53,9 +53,9 @@ public class NotificationsController : BaseController
     /// <remarks>
     /// Required Roles: `None`
     /// </remarks>
-    [HttpGet("num-of-unseen")]
+    [HttpGet("count-unseen")]
     public async Task<ActionResult<Response<string>>> NumOfUnseen() =>
-        Ok(await _notificationsService.NumOfUnseenNotifications(CurId));
+        Ok(await _notificationsService.CountUnseenNotifications(CurId));
     #endregion
 
     #region Write

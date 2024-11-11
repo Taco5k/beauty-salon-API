@@ -25,6 +25,7 @@ public class AutoMapperProfile : Profile
             .IgnoreNullAndEmptyGuids();
 
         CreateMap<Notification, NotificationDTO>();
+        CreateMap<Notification, NotificationDTOSimplified>();
         CreateMap<NotificationForm, Notification>();
         
         
