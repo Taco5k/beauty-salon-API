@@ -37,6 +37,7 @@ public enum NotificationType
     BY_DASHBOARD = 0,
     
     NEW_INVOICE = 10,
+    NEW_INVOICE_SUSPICIOUS = 12,
         
     DUMMY = 69
 }

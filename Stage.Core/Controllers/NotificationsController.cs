@@ -32,19 +32,33 @@ public class NotificationsController : BaseController
     /// Notes:
     /// - `notifierId` is enforced is equal your user Id.
     ///
+    /// Connect to SignalR
+    /// ---
+    /// ```
+    ///     const connection = new signalR.HubConnectionBuilder()
+    ///         .withUrl("baseUrl/hubs/master", {
+    ///             accessTokenFactory: () => token
+    ///         })
+    ///         .configureLogging(signalR.LogLevel.Information)
+    ///         .build();
+    /// ```
+    ///
     /// Guide
     /// ---
     /// DUMMY = 69:
-    /// - Sent to: all users.
-    /// - helperId: none.
-    /// - helperIdType: none.
+    /// - Sent to: `All`.
+    /// - helperIdType: `NONE`.
     /// - Invoked when: calling the /api/notifications/dummy endpoint
     /// 
     /// NEW_INVOICE = 10:
-    /// - Sent to: all users.
-    /// - helperId: none.
-    /// - helperIdType: none.
-    /// - Invoked when: calling the /api/notifications/dummy endpoint
+    /// - Sent to: `Cashier`.
+    /// - helperIdType: `CART = 10`.
+    /// - Invoked when: converting a cart state to `INVOICE`.
+    /// 
+    /// NEW_INVOICE_SUSPICIOUS = 12:
+    /// - Sent to: `Super Admin` `Admin`.
+    /// - helperIdType: `CART = 10`.
+    /// - Invoked when: converting a cart state to `INVOICE` while the carts customer already has unpaid invoices
     /// </remarks>
     [Authorize]
     [HttpGet]

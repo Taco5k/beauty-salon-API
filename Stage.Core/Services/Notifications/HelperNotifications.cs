@@ -100,7 +100,7 @@ public class HelperNotifications : IHelperNotifications
                 .Where(e => e.Role == StaticRole.SUPER_ADMIN || e.Role == StaticRole.ADMIN)
                 .Select(e => e.Id).ToListAsync(),
 
-            Type = NotificationType.NEW_INVOICE,
+            Type = NotificationType.NEW_INVOICE_SUSPICIOUS,
             Tags = [NotificationTag.CART],
             HelperIdType = NotificationHelperIdType.CART,
 
