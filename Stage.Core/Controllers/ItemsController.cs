@@ -43,9 +43,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    ///
-    /// Belongs To
-    /// - CLINIC = 0
     /// - SALON = 2
     /// </remarks>
 	[Authorize]
@@ -74,9 +71,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    ///
-    /// Belongs To
-    /// - CLINIC = 0
     /// - SALON = 2
     /// </remarks>
 	[HttpGet("{id}")]
@@ -103,9 +97,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    ///
-    /// Belongs To
-    /// - CLINIC = 0
     /// - SALON = 2
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
@@ -137,9 +128,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    ///
-    /// Belongs To
-    /// - CLINIC = 0
     /// - SALON = 2
     /// </remarks>
 	[Authorize]
@@ -174,9 +162,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    ///
-    /// Belongs To
-    /// - CLINIC = 0
     /// - SALON = 2
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]

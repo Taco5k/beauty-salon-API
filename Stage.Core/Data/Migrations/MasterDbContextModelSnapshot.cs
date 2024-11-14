@@ -514,9 +514,6 @@ namespace Stage.Core.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<int>("BelongsTo")
-                        .HasColumnType("integer");
-
                     b.Property<Guid>("CategoryId")
                         .HasColumnType("uuid");
 
@@ -604,9 +601,6 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<int>("Depth")
-                        .HasColumnType("integer");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -614,17 +608,12 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
 
-                    b.Property<Guid?>("ParentId")
-                        .HasColumnType("uuid");
-
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CreatorId");
-
-                    b.HasIndex("ParentId");
 
                     b.ToTable("ItemCategories");
                 });
@@ -1136,14 +1125,7 @@ namespace Stage.Core.Data.Migrations
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Parent")
-                        .WithMany()
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.Navigation("Creator");
-
-                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>

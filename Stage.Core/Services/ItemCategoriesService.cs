@@ -27,17 +27,9 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 		var itemCategories = await _context.ItemCategories
 			.WhereBaseFilter(filter)
 			
-			.Where(e => filter.ParentId == null || e.ParentId == filter.ParentId)
-			
-			.Where(e => filter.Depth == null || e.Depth == filter.Depth)
-			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			
 			.Where(e => filter.BelongsTo == null || e.BelongsTo == filter.BelongsTo)
-			
-			.Where(e => filter.IsRoot == null || 
-			            (filter.IsRoot == true && e.Parent == null) ||
-			            (filter.IsRoot == false && e.Parent != null))
 			
 			.OrderByCreationDate()
 			.ProjectTo<ItemCategoryDTO>(_mapper.ConfigurationProvider)
@@ -54,16 +46,6 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 
 	public async Task<Response<ItemCategoryDTO>> Create(ItemCategoryFormDTO form)
 	{
-		await _context.EnsureEntityExists<ItemCategory>(form.ParentId, "Parent category not found");
-		if (form.ParentId != null)
-		{
-			var pCategory = await _context.GetOrException<ItemCategory>(
-				e => e.Id == form.ParentId,
-				"Parent category not found");
-			if (pCategory.Depth != form.Depth - 1)
-				ErrResponseThrower.BadRequest("Parent depth is incompatible with child depth");
-		}
-		
 	    var dto = await _context.CreateWithMapper<ItemCategory,ItemCategoryDTO>(form, _mapper);
 
 		return new Response<ItemCategoryDTO>(dto, null, 200);

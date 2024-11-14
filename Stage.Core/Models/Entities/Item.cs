@@ -33,8 +33,6 @@ public class Item : BaseEntity
     #endregion
     
     #region Non-Functional
-    public ItemBelongsTo BelongsTo { get; set; }
-    
     [MaxLength(128)]
     public string Name { get; set; }
 
@@ -77,10 +75,4 @@ public enum ItemState
 {
     ACTIVE = 0,
     FROZEN = 2
-}
-
-public enum ItemBelongsTo
-{
-    CLINIC = 0,
-    SALON = 2
 }

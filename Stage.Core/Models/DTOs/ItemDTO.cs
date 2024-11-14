@@ -19,8 +19,6 @@ public class ItemDTO : BaseDTO
     public ItemType? Type { get; set; }
     
     public ItemState? State { get; set; }
-    
-    public ItemBelongsTo? BelongsTo { get; set; }
 
 
     public string? Name { get; set; }
@@ -51,8 +49,6 @@ public class ItemDTOSimplified
     public ItemType? Type { get; set; }
     
     public ItemState? State { get; set; }
-    
-    public ItemBelongsTo? BelongsTo { get; set; }
 
 
     public string? Name { get; set; }
@@ -95,10 +91,6 @@ public class ItemFormDTO : BaseFormDTO
     [Required]
     public ItemState State { get; set; }
     
-    
-    [Required]
-    public ItemBelongsTo BelongsTo { get; set; }
-    
     [Required]
     [Range(1, (double)decimal.MaxValue)]
     public decimal Price { get; set; }
@@ -131,8 +123,6 @@ public class ItemUpdateDTO : BaseUpdateDTO
 
     public ItemState? State { get; set; }
 
-    public ItemBelongsTo? ItemBelongsTo { get; set; }
-
     [StringLength(128, MinimumLength = 2)] public string? Name { get; set; }
 
     [MaxLength(1024)] public string? Description { get; set; }
@@ -153,8 +143,6 @@ public class ItemFilter : BaseFilter
     public ItemType? Type { get; set; }
     
     public ItemState? State { get; set; }
-    
-    public ItemBelongsTo? BelongsTo { get; set; }
 
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }

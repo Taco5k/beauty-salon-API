@@ -208,63 +208,48 @@ public class Seeder
     #region Items
     private async Task SeedDummyItemsCategories()
     {
-        List<string> parentCategoriesNames = new List<string> { "رجالي", "نسائي" };
-        Dictionary<string, List<string>> childCategoriesMap = new Dictionary<string, List<string>>
+        // Categories list with names suited for a salon and clinic
+        List<string> categoriesNames = new List<string> 
         {
-            { "رجالي", new List<string> { "ملابس", "أحذية", "إكسسوارات" } },
-            { "نسائي", new List<string> { "ملابس", "أحذية", "حقائب" } }
+            "منتجات العناية بالشعر",
+            "أدوات التجميل",
+            "منتجات العناية بالبشرة",
+            "مستحضرات التجميل",
+            "أدوات مهنية",
+            "منتجات العناية بالأظافر",
+            "معدات طبية",
+            "أجهزة العلاج الطبيعي",
+            "مستحضرات طبية"
         };
 
-        foreach (var parentCategoryName in parentCategoriesNames)
+        foreach (var categoryName in categoriesNames)
         {
-            var parentCategory =
-                await _masterDbContext.ItemCategories.FirstOrDefaultAsync(c => c.Name == parentCategoryName);
-            if (parentCategory == null)
+            // Check if category already exists to prevent duplicates
+            if (!await _masterDbContext.ItemCategories.AnyAsync(c => c.Name == categoryName))
             {
-                parentCategory = new ItemCategory
+                var category = new ItemCategory
                 {
-                    Name = parentCategoryName,
-                    ColorHex = "#000000"
+                    Name = categoryName,
+                    ColorHex = "#CCCCCC"
                 };
 
-                await _masterDbContext.ItemCategories.AddAsync(parentCategory);
-                await _masterDbContext.SaveChangesAsync();
-            }
-
-            if (childCategoriesMap.TryGetValue(parentCategoryName, out var childCategories))
-            {
-                foreach (var childCategoryName in childCategories)
-                {
-                    if (!await _masterDbContext.ItemCategories.AnyAsync(c =>
-                            c.Name == childCategoryName && c.ParentId == parentCategory.Id))
-                    {
-                        var childCategory = new ItemCategory
-                        {
-                            Name = childCategoryName,
-                            ColorHex = "#CCCCCC",
-                            ParentId = parentCategory.Id
-                        };
-
-                        await _masterDbContext.ItemCategories.AddAsync(childCategory);
-                    }
-                }
+                await _masterDbContext.ItemCategories.AddAsync(category);
             }
         }
 
         await _masterDbContext.SaveChangesAsync();
     }
+
     public async Task SeedDummyItems()
     {
         await SeedDummyItemsCategories();
 
         if (!await _masterDbContext.Items.AnyAsync())
         {
-            var childCategories = await _masterDbContext.ItemCategories
-                .Where(c => c.ParentId != null)
-                .ToListAsync();
+            var categories = await _masterDbContext.ItemCategories.ToListAsync();
 
-            if (!childCategories.Any())
-                throw new InvalidOperationException("No child categories available for seeding items.");
+            if (!categories.Any())
+                throw new InvalidOperationException("No categories available for seeding items.");
 
             var newItems = itemsNames.Select(e => new Item
             {
@@ -272,7 +257,7 @@ public class Seeder
                 Img = "string.jpg",
                 Name = e,
                 Price = random.Next(250, 250_000),
-                CategoryId = childCategories[random.Next(childCategories.Count)].Id
+                CategoryId = categories[random.Next(categories.Count)].Id
             }).ToList();
 
             foreach (var item in newItems)

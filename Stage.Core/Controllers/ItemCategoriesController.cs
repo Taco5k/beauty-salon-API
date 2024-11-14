@@ -59,8 +59,6 @@ public class ItemCategoriesController : BaseController
 	[HttpPost]
 	public async Task<ActionResult<Response<ItemCategoryDTO>>> Create([Required][FromBody] ItemCategoryFormDTO form)
 	{
-		if (form.Depth == 0)
-			form.ParentId = null;
 		form.CreatorId = CurId;
 		return Ok(await _itemCategoriesService.Create(form));
 	}
