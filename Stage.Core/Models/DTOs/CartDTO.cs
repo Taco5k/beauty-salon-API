@@ -13,7 +13,7 @@ public class CartDTO : BaseDTO
 
     public DiscountDTO Discount { get; set; }
 
-    public long? Serial { get; set; }
+    public string? Serial { get; set; }
 
     public CartState? State { get; set; }
 
@@ -34,7 +34,7 @@ public class CartDTOSimplified
     #region Auto
     public Guid? Id { get; set; }
 
-    public long? Serial { get; set; }
+    public string? Serial { get; set; }
     
     public CartState? State { get; set; }
     

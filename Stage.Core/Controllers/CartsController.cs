@@ -28,7 +28,7 @@ public class CartsController : BaseController
 	/// Creates a new instance
 	/// </summary>
 	/// <remarks>
-	/// Required Roles: `Super Admin` `Admin` `Cashier`
+	/// Required Roles: `Super Admin` `Admin` `Cashier` `Rec`
     ///
     /// Enums
     /// ---
@@ -39,7 +39,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,cashier")]
+	[Authorize(Roles = "super-admin,admin,cashier,rec")]
 	[HttpPost]
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CartFormDTO form)
 	{

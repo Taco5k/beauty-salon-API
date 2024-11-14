@@ -8,6 +8,7 @@ using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
+using Stage.Core.Services.Notifications;
 
 namespace Stage.Core.Services;
 
@@ -24,9 +25,11 @@ public interface ICartsService
 public class CartsService : BaseService, ICartsService
 {
 	private readonly ICustomersService _customersService;
-	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService): base(context, mapper)
+	private readonly IHelperNotifications _helperNotifications;
+	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IHelperNotifications helperNotifications): base(context, mapper)
 	{
 		_customersService = customersService;
+		_helperNotifications = helperNotifications;
 	}
 
 	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
@@ -155,6 +158,9 @@ public class CartsService : BaseService, ICartsService
 			cart.PricePaid = 0;
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
+
+			await _helperNotifications.Send_NewInvoice(actionForm.Id);
+			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
 		}
 		else if (actionForm.Action == CartAction.PAY)
 		{
