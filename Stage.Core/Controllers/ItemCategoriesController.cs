@@ -51,11 +51,16 @@ public class ItemCategoriesController : BaseController
 	/// </summary>
 	/// <remarks>
 	/// Required Roles: `Super Admin` `Admin`
+	///
+	/// Notes:
+	/// - if `depth` equals 0, then `parentId` is enforced to be `null`.
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ItemCategoryDTO>>> Create([Required][FromBody] ItemCategoryFormDTO form)
 	{
+		if (form.Depth == 0)
+			form.ParentId = null;
 		form.CreatorId = CurId;
 		return Ok(await _itemCategoriesService.Create(form));
 	}
