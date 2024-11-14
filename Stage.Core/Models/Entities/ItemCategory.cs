@@ -16,6 +16,7 @@ public class ItemCategory : BaseEntity
     #endregion
     
     #region Functional
+    //public ItemCategoryDepth Depth { get; set; }
     #endregion
     
     #region Non-Functional
@@ -36,4 +37,10 @@ public enum ItemCategoryBelongsTo
 {
     CLINIC = 0,
     SALON = 2
+}
+
+public enum ItemCategoryDepth
+{
+    FIRST = 1,
+    SECOND = 2
 }
