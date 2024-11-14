@@ -43,7 +43,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    /// - SALON = 2
     /// </remarks>
 	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -71,7 +70,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    /// - SALON = 2
     /// </remarks>
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ItemDTO>>> GetById(Guid id) =>
@@ -97,7 +95,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    /// - SALON = 2
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
@@ -128,7 +125,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    /// - SALON = 2
     /// </remarks>
 	[Authorize]
 	[HttpPut("{id}")]
@@ -162,7 +158,6 @@ public class ItemsController : BaseController
     /// State
     /// - ACTIVE = 0
     /// - FROZEN = 2
-    /// - SALON = 2
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
