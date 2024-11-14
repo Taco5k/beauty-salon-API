@@ -24,6 +24,7 @@
                     .configureLogging(signalR.LogLevel.Information)
                     .build();
 
+                // Start the connection
                 connection.start()
                     .then(() => {
                         console.log("Connected to SignalR hub");
@@ -33,6 +34,12 @@
                         console.error("Error connecting to SignalR hub:", err);
                         alert("Connection failed: " + err.toString());
                     });
+
+                // Listen for notifications
+                connection.on("ReceiveNotification", (notification) => {
+                    console.log("Received notification:", notification);
+                    alert(`Notification Received:\nTitle: ${notification.Title}\nContent: ${notification.Content}`);
+                });
             });
         });
     </script>
