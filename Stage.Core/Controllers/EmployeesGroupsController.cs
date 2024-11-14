@@ -29,6 +29,7 @@ public class EmployeesGroupsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
+	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<EmployeesGroupDTO>>>> GetAll([FromQuery] EmployeesGroupFilter filter) =>
@@ -40,6 +41,7 @@ public class EmployeesGroupsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
+	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<EmployeesGroupDTO>>> GetById(Guid id) =>
 		Ok(await _employeesGroupsService.GetById(id));
@@ -48,8 +50,9 @@ public class EmployeesGroupsController : BaseController
     /// Creates a new instance
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<EmployeesGroupDTO>>> Create([FromBody] EmployeesGroupFormDTO form) =>
 		Ok(await _employeesGroupsService.Create(form));
@@ -58,8 +61,9 @@ public class EmployeesGroupsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -75,8 +79,9 @@ public class EmployeesGroupsController : BaseController
     /// Deletes an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Any`
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
+	[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
