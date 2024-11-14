@@ -80,6 +80,8 @@ public class AutoMapperProfile : Profile
 
         CreateMap<CartFormDTO, Cart>();
         CreateMap<Cart,CartDTO>()
+            .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
                 src => src.GetOriginalPrice()))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(

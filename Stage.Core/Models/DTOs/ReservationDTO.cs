@@ -16,8 +16,6 @@ public class ReservationDTO : BaseDTO
     public ItemDTOSimplified? Item { get; set; }
 
     public EmployeeDTOSimplified? Employee { get; set; }
-    
-    public CartDTOSimplified? Cart { get; set; }
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
@@ -62,10 +60,6 @@ public class ReservationFormDTO : BaseFormDTO
     #region Internal
     [JsonIgnore]
     [BindNever]
-    public Cart Cart { get; set; } = new Cart();
-    
-    [JsonIgnore]
-    [BindNever]
     public long Serial { get; set; }
     
     [JsonIgnore]
@@ -98,11 +92,6 @@ public class ReservationFormDTO : BaseFormDTO
 
     public List<Guid>? TagsIds { get; set; }
     #endregion
-
-    public ReservationFormDTO()
-    {
-        Cart.Discount = new Discount();
-    }
 }
 
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>

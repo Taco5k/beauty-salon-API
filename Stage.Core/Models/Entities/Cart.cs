@@ -7,12 +7,8 @@ public class Cart : BaseEntity
 {
     #region One-To-N
     [DeleteBehavior(DeleteBehavior.SetNull)]
-    public Reservation? Reservation { get; set; }
-    public Guid? ReservationId { get; set; }
-    
-    [DeleteBehavior(DeleteBehavior.SetNull)]
-    public Customer? Customer { get; set; }
-    public Guid? CustomerId { get; set; }
+    public Customer Customer { get; set; }
+    public Guid CustomerId { get; set; }
     
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Discount? Discount { get; set; }
@@ -20,6 +16,8 @@ public class Cart : BaseEntity
     #endregion
     
     #region Functional
+    public long Serial { get; set; }
+    
     public CartState State { get; set; } = CartState.PROCESSING;
 
     public decimal? PricePaid { get; set; }

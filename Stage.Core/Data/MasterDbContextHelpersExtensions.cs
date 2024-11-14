@@ -50,4 +50,16 @@ public static class MasterDbContextHelpersExtensions
 
         return serial;
     }
+    
+    public static async Task<long> GetNextCartSerial(this MasterDbContext ctx)
+    {
+        var sysSettings = await SystemSettings.Get(ctx);
+
+        var serial = sysSettings.SerialLastCart + 1;
+        sysSettings.SerialLastCart = serial;
+
+        ctx.Update(sysSettings);
+
+        return serial;
+    }
 }

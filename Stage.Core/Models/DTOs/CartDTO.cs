@@ -9,11 +9,11 @@ namespace Stage.Core.Models.DTOs;
 public class CartDTO : BaseDTO
 {
     #region Auto
-    public ReservationDTOSimplified Reservation { get; set; }
-
     public CustomerDTOSimplified? Customer { get; set; }
 
     public DiscountDTO Discount { get; set; }
+
+    public long? Serial { get; set; }
 
     public CartState? State { get; set; }
 
@@ -33,6 +33,8 @@ public class CartDTOSimplified
 {
     #region Auto
     public Guid? Id { get; set; }
+
+    public long? Serial { get; set; }
     
     public CartState? State { get; set; }
     
@@ -51,6 +53,10 @@ public class CartFormDTO : BaseFormDTO
 {
     [BindNever] [JsonIgnore] public DiscountFormDTO Discount { get; set; } = new DiscountFormDTO();
     
+    [BindNever]
+    [JsonIgnore]
+    public long? Serial { get; set; }
+    
     public Guid? CustomerId { get; set; }
     public CustomerFormDTO? NewCustomer { get; set; }
 }
@@ -62,8 +68,6 @@ public class CartUpdateDTO : BaseUpdateDTO
 
 public class CartFilter : BaseFilter
 {
-    public Guid? ReservationId { get; set; }
-    
     public Guid? ItemId { get; set; }
     
     public Guid? EmployeeId { get; set; }
@@ -71,6 +75,8 @@ public class CartFilter : BaseFilter
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerPhone { get; set; }
+    
+    public long? Serial { get; set; }
     
     public List<CartState>? States { get; set; }
 
@@ -86,8 +92,6 @@ public class CartFilter : BaseFilter
     public decimal? MaxDiscountPercentage { get; set; }
     public decimal? MinDiscountAmount { get; set; }
     public decimal? MaxDiscountAmount { get; set; }
-
-    public string? ReservationSerial { get; set; }
 }
 
 public class CartActionForm

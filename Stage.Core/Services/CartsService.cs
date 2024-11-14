@@ -40,14 +40,10 @@ public class CartsService : BaseService, ICartsService
 			.WhereBaseFilter(filter)
 			.Where(e => e.State != CartState.PENDING)
 			
-			.Where(e => filter.ReservationId == null || e.ReservationId == filter.ReservationId)
 			.Where(e => filter.ItemId == null || e.Items.Any(e => e.Id == filter.ItemId))
-			.Where(e => filter.EmployeeId == null || e.Reservation.EmployeeId == filter.EmployeeId)
 			
-			.Where(e => filter.CustomerId == null || e.Reservation.CustomerId == filter.CustomerId)
-			.Where(e => filter.CustomerName == null || e.Reservation.Customer.Name.ToLower().Contains(filter.CustomerName))
-			.Where(e => filter.CustomerPhone == null || e.Reservation.Customer.Phone.ToLower().Contains(filter.CustomerPhone))
-	        
+			.Where(e => filter.Serial == null || e.Serial == filter.Serial)
+			
 			.Where(e => filter.States == null || filter.States.Contains(e.State))
 	        
 			.Where(e => filter.MinPricePaid == null || e.PricePaid >= filter.MinPricePaid)
@@ -94,6 +90,8 @@ public class CartsService : BaseService, ICartsService
 			form.CustomerId = newCustomer.Data.Id;
 		}
 
+		form.Serial = await _context.GetNextItemSerial();
+
 		var dto = await _context.CreateWithMapper<Cart, CartDTO>(form, _mapper);
 		return new Response<CartDTO>(dto, null, 200);
 	}
@@ -137,7 +135,6 @@ public class CartsService : BaseService, ICartsService
 		var cart = await _context.GetById<Cart>(
 			actionForm.Id,
 			e => e
-				.Include(e => e.Reservation)
 				.Include(e => e.Discount)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
@@ -165,7 +162,7 @@ public class CartsService : BaseService, ICartsService
 			if (cart.State != CartState.INVOICE)
 				ErrResponseThrower.BadRequest("This cart is not an invoice yet");
 
-			await _context.EnsureAmountToPayByWalletIsValid(cart.Reservation.CustomerId.Value, actionForm.AmountToPayByWallet);
+			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
 			#endregion
 
 			#region Pay
@@ -178,7 +175,7 @@ public class CartsService : BaseService, ICartsService
 
 			#region Post-Pay
 			await CartPaymentLog.Capture(_context, cart.Id);
-			await CustomerWallet.CutPrice(_context, cart.Reservation.CustomerId.Value, actionForm.AmountToPayByWallet);
+			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet);
 			#endregion
 			
 			return;
