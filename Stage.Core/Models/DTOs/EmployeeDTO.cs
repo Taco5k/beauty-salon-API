@@ -102,6 +102,8 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
 
 public class EmployeeFilter : BaseFilter
 {
+    public Guid? ItemId { get; set; }
+    
     public string? Name { get; set; }
     public string? Phone { get; set; }
     public string? Email { get; set; }

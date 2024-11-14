@@ -35,6 +35,8 @@ public class Notification : BaseEntity
 public enum NotificationType 
 {
     BY_DASHBOARD = 0,
+    
+    NEW_INVOICE = 10,
         
     DUMMY = 69
 }
@@ -42,11 +44,15 @@ public enum NotificationType
 public enum NotificationTag
 {
     ADMINS = 0,
+    
     ADS = 10,
+    
+    CART = 100,
+    
     DUMMY = 69
 }
 
 public enum NotificationHelperIdType
 {
-    
+    CART = 0
 }

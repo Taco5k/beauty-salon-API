@@ -31,6 +31,35 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<EmployeesGroup,EmployeesGroupDTO>();
+        CreateMap<EmployeesGroupFormDTO, EmployeesGroup>()
+            .ForMember(
+                dest => dest.Employees,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.Employees.Where(e => src.EmployeesIds.Contains(e.Id)).ToList()
+                        : new List<Employee>()))
+            .ForMember(
+                dest => dest.Items,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.Items.Where(e => src.ItemsIds.Contains(e.Id)).ToList()
+                        : new List<Item>()));
+        CreateMap<EmployeesGroupUpdateDTO,EmployeesGroup>()
+            .ForMember(
+                dest => dest.Employees,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.Employees.Where(e => src.EmployeesIds.Contains(e.Id)).ToList()
+                        : new List<Employee>()))
+            .ForMember(
+                dest => dest.Items,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.Items.Where(e => src.ItemsIds.Contains(e.Id)).ToList()
+                        : new List<Item>()))
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<CustomerWallet,CustomerWalletDTO>();
         
         CreateMap<ReservationTag,ReservationTagDTO>();

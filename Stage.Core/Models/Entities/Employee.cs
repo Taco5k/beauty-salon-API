@@ -35,5 +35,7 @@ public class Employee : BaseEntity
     
     #region Many-To-N
     public ICollection<EmployeeJobSpecification> JobSpecifications { get; set; } = new List<EmployeeJobSpecification>();
+
+    public ICollection<EmployeesGroup> Groups { get; set; }
     #endregion
 }

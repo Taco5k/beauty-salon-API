@@ -29,6 +29,8 @@ public class EmployeesService : BaseService, IEmployeesService
 		var employees = await _context.Employees
 			.WhereBaseFilter(filter)
 			
+			.Where(e => filter.ItemId == null || e.Groups.Any(e => e.Items.Any(e => e.Id == filter.ItemId)))
+			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
 			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))

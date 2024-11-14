@@ -9,6 +9,8 @@ namespace Stage.Core.Services.Notifications;
 public interface IHelperNotifications
 {
     Task Send_Dummy();
+
+    Task Send_NewInvoice(Guid cartId);
 }
 public class HelperNotifications : IHelperNotifications
 {
@@ -39,5 +41,31 @@ public class HelperNotifications : IHelperNotifications
             .ToListAsync());
 
         await _notificationsService.Send(notificationForm);
+    }
+
+    public async Task Send_NewInvoice(Guid cartId)
+    {
+        var msgData = await _context.Carts
+            .Where(e => e.Id == cartId)
+            .Select(e => new
+            {
+                serial = "0000"
+            })
+            .FirstOrDefaultAsync();
+
+        var form = new NotificationForm()
+        {
+            ActorId = _httpContextAccessor.HttpContext.GetCurUserId(),
+            NotifiersIds = await _context.Users
+                .Where(e => !e.IsDeleted)
+                .Select(e => e.Id).ToListAsync(),
+
+            Type = NotificationType.NEW_INVOICE,
+            Tags = [NotificationTag.CART],
+            HelperIdType = NotificationHelperIdType.CART,
+
+            Title = "There's a new invoice",
+            Content = "There's a new invoice content"
+        };
     }
 }

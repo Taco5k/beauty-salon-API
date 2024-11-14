@@ -53,6 +53,36 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("EmployeeEmployeeJobSpecification");
                 });
 
+            modelBuilder.Entity("EmployeeEmployeesGroup", b =>
+                {
+                    b.Property<Guid>("EmployeesId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("GroupsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("EmployeesId", "GroupsId");
+
+                    b.HasIndex("GroupsId");
+
+                    b.ToTable("EmployeeEmployeesGroup");
+                });
+
+            modelBuilder.Entity("EmployeesGroupItem", b =>
+                {
+                    b.Property<Guid>("EmployeesGroupsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ItemsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("EmployeesGroupsId", "ItemsId");
+
+                    b.HasIndex("ItemsId");
+
+                    b.ToTable("EmployeesGroupItem");
+                });
+
             modelBuilder.Entity("ReservationReservationTag", b =>
                 {
                     b.Property<Guid>("ReservationsId")
@@ -452,6 +482,33 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("EmployeeJobTitles");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.EmployeesGroup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmployeesGroups");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
@@ -902,6 +959,36 @@ namespace Stage.Core.Data.Migrations
                     b.HasOne("Stage.Core.Models.Entities.EmployeeJobSpecification", null)
                         .WithMany()
                         .HasForeignKey("JobSpecificationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EmployeeEmployeesGroup", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Employee", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.EmployeesGroup", null)
+                        .WithMany()
+                        .HasForeignKey("GroupsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EmployeesGroupItem", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.EmployeesGroup", null)
+                        .WithMany()
+                        .HasForeignKey("EmployeesGroupsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.Item", null)
+                        .WithMany()
+                        .HasForeignKey("ItemsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

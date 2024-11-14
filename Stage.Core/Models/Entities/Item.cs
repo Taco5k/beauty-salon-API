@@ -49,6 +49,8 @@ public class Item : BaseEntity
     #endregion
 
     #region Many-To-N
+
+    public ICollection<EmployeesGroup> EmployeesGroups { get; set; }
     #endregion
 
     #region Helper Methods

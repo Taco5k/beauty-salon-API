@@ -37,6 +37,13 @@ public class NotificationsController : BaseController
     /// DUMMY = 69:
     /// - Sent to: all users.
     /// - helperId: none.
+    /// - helperIdType: none.
+    /// - Invoked when: calling the /api/notifications/dummy endpoint
+    /// 
+    /// NEW_INVOICE = 10:
+    /// - Sent to: all users.
+    /// - helperId: none.
+    /// - helperIdType: none.
     /// - Invoked when: calling the /api/notifications/dummy endpoint
     /// </remarks>
     [Authorize]
