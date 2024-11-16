@@ -112,15 +112,11 @@ public class CartsController : BaseController
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin,dep,cashier")]
 	[HttpPut("{id}")]
-	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
-	public async Task<IActionResult> Update([Required][FromBody] CartUpdateDTO update, Guid id)
+	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
 	{
 		update.Id = id;
-
-		await _cartsService.Update(update);
-		
-		return Ok();
+		return Ok(await _cartsService.Update(update));
 	}
 	#endregion
 

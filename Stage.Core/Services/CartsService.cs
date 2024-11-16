@@ -17,7 +17,7 @@ public interface ICartsService
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> Create(CartFormDTO form);
-	Task Update(CartUpdateDTO update);
+	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
 	Task Act(CartActionForm actionForm);
 }
@@ -99,7 +99,7 @@ public class CartsService : BaseService, ICartsService
 		return new Response<CartDTO>(dto, null, 200);
 	}
 
-	public async Task Update(CartUpdateDTO update)
+	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
 		var cart = await _context.GetByIdOrException<Cart>(update.Id,
 			includes: e => e
@@ -128,6 +128,8 @@ public class CartsService : BaseService, ICartsService
 		_mapper.Map(update, cart);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
+
+		return await GetById(update.Id);
 	}
 
 	public async Task Act(CartActionForm actionForm)
