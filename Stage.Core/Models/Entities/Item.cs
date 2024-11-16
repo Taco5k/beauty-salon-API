@@ -44,6 +44,9 @@ public class Item : BaseEntity
     public List<string> Imgs { get; set; } = new List<string>();
 
     public float? Duration { get; set; }
+
+    [MaxLength(7)]
+    public string? ColorHex { get; set; }
     #endregion
 
     #region Many-To-N

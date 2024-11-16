@@ -28,6 +28,9 @@ public class ItemDTO : BaseDTO
     public List<string>? Imgs { get; set; }
 
     public float? Duration { get; set; }
+    
+    [MaxLength(7)]
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Manual
@@ -58,6 +61,9 @@ public class ItemDTOSimplified
     public List<string>? Imgs { get; set; }
     
     public float? Duration { get; set; }
+    
+    [MaxLength(7)]
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Manual
@@ -111,6 +117,9 @@ public class ItemFormDTO : BaseFormDTO
 
     [Range(0, float.MaxValue)]
     public float? Duration { get; set; }
+    
+    [StringLength(7, MinimumLength = 7)]
+    public string? ColorHex { get; set; }
 }
 
 public class ItemUpdateDTO : BaseUpdateDTO
@@ -132,9 +141,11 @@ public class ItemUpdateDTO : BaseUpdateDTO
     
     [Range(0, float.MaxValue)]
     public float? Duration { get; set; }
+    
+    [StringLength(7, MinimumLength = 7)]
+    public string? ColorHex { get; set; }
 }
-
-public class ItemFilter : BaseFilter
+ public class ItemFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
 
@@ -157,4 +168,5 @@ public class ItemFilter : BaseFilter
     public string? Name { get; set; }
 
     public List<Guid>? CategoriesIds { get; set; }
+    
 }
