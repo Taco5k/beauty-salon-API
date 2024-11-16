@@ -83,21 +83,6 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("EmployeesGroupItem");
                 });
 
-            modelBuilder.Entity("ReservationReservationTag", b =>
-                {
-                    b.Property<Guid>("ReservationsId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TagsId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("ReservationsId", "TagsId");
-
-                    b.HasIndex("TagsId");
-
-                    b.ToTable("ReservationReservationTag");
-                });
-
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
                     b.Property<Guid>("Id")
@@ -717,6 +702,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<bool?>("IsWedding")
+                        .HasColumnType("boolean");
+
                     b.Property<Guid?>("ItemId")
                         .HasColumnType("uuid");
 
@@ -780,37 +768,6 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("ReservationId");
 
                     b.ToTable("ReservationLogs");
-                });
-
-            modelBuilder.Entity("Stage.Core.Models.Entities.ReservationTag", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ColorHex")
-                        .HasMaxLength(7)
-                        .HasColumnType("character varying(7)");
-
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("timestamp without time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ReservationTags");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.SystemSettings", b =>
@@ -985,21 +942,6 @@ namespace Stage.Core.Data.Migrations
                     b.HasOne("Stage.Core.Models.Entities.Item", null)
                         .WithMany()
                         .HasForeignKey("ItemsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("ReservationReservationTag", b =>
-                {
-                    b.HasOne("Stage.Core.Models.Entities.Reservation", null)
-                        .WithMany()
-                        .HasForeignKey("ReservationsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Stage.Core.Models.Entities.ReservationTag", null)
-                        .WithMany()
-                        .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

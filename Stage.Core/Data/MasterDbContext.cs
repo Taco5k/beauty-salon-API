@@ -23,7 +23,6 @@ public class MasterDbContext : DbContext
     //{{INSERTION_POINT}}  
     public DbSet<EmployeesGroup> EmployeesGroups { get; set; }
     public DbSet<CustomerWallet> CustomerWallets { get; set; }
-    public DbSet<ReservationTag> ReservationTags { get; set; }
     public DbSet<CartPaymentLog> CartPaymentLogs { get; set; }
     public DbSet<CartItem> CartItems { get; set; }
     public DbSet<Cart> Carts { get; set; }

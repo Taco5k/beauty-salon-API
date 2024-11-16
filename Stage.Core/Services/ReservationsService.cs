@@ -50,6 +50,8 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.MinDateEnd == null || e.DateEnd >= filter.MinDateEnd)
 			.Where(e => filter.MaxDateEnd == null || e.DateEnd <= filter.MaxDateEnd)
 			
+			.Where(e => filter.IsWedding == null || e.IsWedding == filter.IsWedding)
+			
 			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
 			.ThenBy(e => filter.SortByEnd ? e.DateEnd : DateTime.MinValue)
 
@@ -69,7 +71,6 @@ public class ReservationsService : BaseService, IReservationsService
 	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form)
 	{
 		await _context.EnsureEntityExists<Item>(form.ItemId, "Item not found");
-		await _context.EnsureEntitiesIdsExists<ReservationTag>(form.TagsIds, "Reservation tag not found");
 		if (form.NewCustomer != null)
 		{
 			var newCustomer = await _customersService.Create(form.NewCustomer);
@@ -93,13 +94,9 @@ public class ReservationsService : BaseService, IReservationsService
 	{
 		await _context.EnsureEntityExists<Employee>(update.EmployeeId, "Employee not found");
 		await _context.EnsureEntityExists<Item>(update.ItemId, "Item not found");
-		await _context.EnsureEntitiesIdsExists<ReservationTag>(update.TagsIds, "Reservation tag not found");
 		
 		#region Stupid validation
-		var reservation = await _context.GetByIdOrException<Reservation>(
-			update.Id,
-			includes: e => e.Include(e => e.Tags)
-			);
+		var reservation = await _context.GetByIdOrException<Reservation>(update.Id);
 		_mapper.Map(update, reservation, opts => opts.Items["DbContext"] = _context);
 		if (reservation.DateEnd != null && reservation.DateEnd < reservation.DateStart)
 			ErrResponseThrower.BadRequest("Reservation end date must be greater or equal to its start date");

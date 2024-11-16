@@ -37,13 +37,13 @@ public class Reservation : BaseEntity
     public ReservationBelongsTo? BelongsTo { get; set; }
     
     [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
+
+    public bool? IsWedding { get; set; }
     #endregion
 
     #region Many-To-N
 
     public ICollection<ReservationLog> Logs { get; set; } = new List<ReservationLog>();
-
-    public ICollection<ReservationTag> Tags { get; set; }
 
     #endregion
 }

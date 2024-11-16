@@ -62,12 +62,6 @@ public class AutoMapperProfile : Profile
         
         CreateMap<CustomerWallet,CustomerWalletDTO>();
         
-        CreateMap<ReservationTag,ReservationTagDTO>();
-        CreateMap<ReservationTag,ReservationTagDTOSimplified>();
-        CreateMap<ReservationTagFormDTO,ReservationTag>();
-        CreateMap<ReservationTagUpdateDTO,ReservationTag>()
-            .IgnoreNullAndEmptyGuids();
-        
         CreateMap<CartPaymentLog,CartPaymentLogDTO>();
 
         CreateMap<CartItem, CartItemDTO>()
@@ -143,21 +137,8 @@ public class AutoMapperProfile : Profile
         CreateMap<Reservation, ReservationDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
-        CreateMap<ReservationFormDTO,Reservation>()
-            .ForMember(
-                dest => dest.Tags,
-                opt => opt.MapFrom((src, dest, destMember, context) =>
-                    context.Items["DbContext"] is MasterDbContext dbContext
-                        ? dbContext.ReservationTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
-                        : new List<ReservationTag>()));
+        CreateMap<ReservationFormDTO, Reservation>();
         CreateMap<ReservationUpdateDTO,Reservation>()
-            .ForMember(
-                dest => dest.Tags,
-                opt => opt.MapFrom((src, dest, destMember, context) =>
-                    src.TagsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
-                        ? dbContext.ReservationTags.Where(e => src.TagsIds.Contains(e.Id)).ToList()
-                        : dest.Tags)
-            )
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<Employee,EmployeeDTO>()
