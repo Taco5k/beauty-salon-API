@@ -167,7 +167,7 @@ public class ReservationsController : BaseController
     /// - SALON = 2
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
-	[HttpPost("bulk")]
+	[HttpPost("many")]
 	public async Task<IActionResult> CreateBulk([Required][FromBody] List<ReservationFormDTO> forms)
 	{
 		foreach (var form in forms)
