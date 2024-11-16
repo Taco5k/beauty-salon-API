@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Stage.Core.Data.Interceptors;
 using Stage.Core.Models.Entities;
+using Stage.Core.Services;
 
 namespace Stage.Core.Data;
 

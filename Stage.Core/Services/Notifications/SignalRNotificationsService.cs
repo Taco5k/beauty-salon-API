@@ -85,8 +85,7 @@ public class SignalRNotificationsService : INotificationsService
             }
             catch (Exception ex)
             {
-                // Log error
-                Console.WriteLine($"Error processing notification: {ex.Message}");
+                // ignored
             }
         });
     }

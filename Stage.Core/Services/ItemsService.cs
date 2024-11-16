@@ -51,6 +51,8 @@ public class ItemsService : BaseService, IItemsService
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 				
+			.Where(e => filter.CategoriesIds == null || filter.CategoriesIds.Contains(e.CategoryId))
+			
 			.OrderByCreationDate()
 			.ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
