@@ -247,4 +247,85 @@ public class Seeder
         }
     }
     #endregion
+
+    #region Governorates and Cities
+
+    public async Task SeedGovernoratesAndCities()
+    {
+        if (!await _masterDbContext.Governorates.AnyAsync())
+        {
+            var governoratesWithCities = new List<(string Governorate, List<string> Cities)>
+            {
+                ("بغداد",
+                    new List<string>
+                    {
+                        "الرصافة", "الكرخ", "مدينة الصدر", "الشعلة", "المنصور", "زيونة", "الغزالية", "الشعب",
+                        "العامرية", "الكاظمية", "أبو غريب", "التاجي"
+                    }),
+                ("البصرة",
+                    new List<string>
+                    {
+                        "المعقل", "الزبير", "القرنة", "الفاو", "أبو الخصيب", "شط العرب", "الهارثة", "السبيليات",
+                        "المدينة"
+                    }),
+                ("نينوى",
+                    new List<string>
+                    {
+                        "الموصل", "بعشيقة", "تلعفر", "ربيعة", "الحضر", "زمار", "الكوير", "سنجار", "الشورة", "القيارة"
+                    }),
+                ("الأنبار",
+                    new List<string>
+                    {
+                        "الرمادي", "الفلوجة", "القائم", "حديثة", "الرطبة", "هيت", "عانة", "راوة", "كبيسة", "الكرمة"
+                    }),
+                ("كربلاء", new List<string> { "كربلاء", "الهندية", "عين التمر", "الحر", "الجدول الغربي" }),
+                ("النجف", new List<string> { "النجف", "الكوفة", "العباسية", "المشخاب", "الحيدرية", "المناذرة" }),
+                ("بابل", new List<string> { "الحلة", "المسيب", "المحاويل", "الطليعة", "الإسكندرية", "جبلة" }),
+                ("ذي قار",
+                    new List<string> { "الناصرية", "الشطرة", "الرفاعي", "سوق الشيوخ", "الإصلاح", "الجبايش", "الغراف" }),
+                ("ميسان",
+                    new List<string>
+                        { "العمارة", "الكحلاء", "الميمونة", "علي الغربي", "المجر الكبير", "السلام", "قلعة صالح" }),
+                ("واسط",
+                    new List<string>
+                        { "الكوت", "الصويرة", "العزيزية", "الزبيدية", "بدرة", "الحي", "النعمانية", "الشحيمية" }),
+                ("ديالى",
+                    new List<string>
+                        { "بعقوبة", "خانقين", "المقدادية", "بلدروز", "المنصورية", "جلولاء", "السعدية", "القرى" }),
+                ("صلاح الدين",
+                    new List<string>
+                        { "تكريت", "سامراء", "بيجي", "الشرقاط", "الضلوعية", "العلم", "طوزخورماتو", "الدجيل", "بلد" }),
+                ("كركوك", new List<string> { "كركوك", "داقوق", "الحويجة", "التون كوبري", "ليلان", "الرشاد", "الزاب" }),
+                ("دهوك", new List<string> { "دهوك", "زاخو", "سيميل", "عقرة", "فايدة", "العمادية", "شيخان" }),
+                ("أربيل", new List<string> { "أربيل", "شقلاوة", "كويسنجق", "سوران", "الكوير", "ميركة سور", "حرير" }),
+                ("السليمانية",
+                    new List<string> { "السليمانية", "رانية", "جمجمال", "كلار", "طاسلوجة", "دربنديخان", "شهرزور" }),
+                ("المثنى", new List<string> { "السماوة", "الرميثة", "الخضر", "الوركاء" }),
+                ("القادسية", new List<string> { "الديوانية", "عفك", "الشامية", "البدير", "السنية", "الغماس" })
+            };
+
+            foreach (var (governorateName, cities) in governoratesWithCities)
+            {
+                var governorate = new Governorate { Name = governorateName };
+
+                await _masterDbContext.Governorates.AddAsync(governorate);
+                await _masterDbContext.SaveChangesAsync();
+
+                foreach (var cityName in cities)
+                {
+                    var city = new City
+                    {
+                        Name = cityName,
+                        GovernorateId = governorate.Id
+                    };
+
+                    await _masterDbContext.Cities.AddAsync(city);
+                }
+
+                await _masterDbContext.SaveChangesAsync();
+            }
+        }
+    }
+
+    #endregion
 }

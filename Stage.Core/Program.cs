@@ -153,6 +153,7 @@ using (var scope = app.Services.CreateScope())
     await seeder.SeedDummyCustomers();
     await seeder.SeedDummyEmployees();
     await seeder.SeedDummyItems();
+    await seeder.SeedGovernoratesAndCities();
     if (app.Environment.IsDevelopment())
     {
         bool ignoreExistingRecords = false;

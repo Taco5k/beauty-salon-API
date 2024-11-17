@@ -1,0 +1,17 @@
+namespace Stage.Core.Models.DTOs;
+
+public class CityDTO : BaseDTO
+{
+    #region Auto
+    public GovernorateDTOSimplified? Governorate { get; set; }
+    public string? Name { get; set; }
+    #endregion
+    
+    #region Manual
+    #endregion
+} 
+
+public class CityFilter : BaseFilter
+{
+    public string? Name { get; set; }
+}

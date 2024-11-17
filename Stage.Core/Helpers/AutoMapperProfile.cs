@@ -31,6 +31,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<City,CityDTO>();
+        
+        CreateMap<Governorate,GovernorateDTO>();
+        CreateMap<Governorate,GovernorateDTOSimplified>();
+        
         CreateMap<EmployeesGroup,EmployeesGroupDTO>();
         CreateMap<EmployeesGroupFormDTO, EmployeesGroup>()
             .ForMember(

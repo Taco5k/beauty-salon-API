@@ -80,6 +80,8 @@ public static class AppServicesExtensions
         services.AddScoped<ISystemSettingsesService, SystemSettingsesService>();
         
         //{{INSERTION_POINT}}
+        services.AddScoped<ICitiesService, CitiesService>();
+        services.AddScoped<IGovernoratesService, GovernoratesService>();
         services.AddScoped<IEmployeesGroupsService, EmployeesGroupsService>();
         services.AddScoped<ICartPaymentLogsService, CartPaymentLogsService>();
         services.AddScoped<ICartsService, CartsService>();
