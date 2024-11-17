@@ -124,6 +124,7 @@ public class CartActionFormValidator : AbstractValidator<CartActionForm>
 
 public enum CartAction
 {
-    SET_TO_INVOICE = 0,
+    CLOSE = 0,
+    SET_TO_INVOICE = 1,
     PAY = 2
 }

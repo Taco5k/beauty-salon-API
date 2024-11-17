@@ -35,6 +35,7 @@ public class CartsController : BaseController
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
+    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12
@@ -62,6 +63,7 @@ public class CartsController : BaseController
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
+    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12
@@ -83,6 +85,7 @@ public class CartsController : BaseController
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
+    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12
@@ -106,6 +109,7 @@ public class CartsController : BaseController
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
+    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12
@@ -129,10 +133,17 @@ public class CartsController : BaseController
     ///
     /// Actions
     /// ---
-    /// 1. Converting a cart of state `PROCESSING` to `INVOICE`
+    /// 1. Converting a cart of state `PROCESSING` to `CLOSED`
     /// ```
     /// {
-	///     "action": 0,
+	///     "action": 0
+    /// }    
+    /// ```
+    /// 
+    /// 2. Converting a cart of state `CLOSED` to `INVOICE`
+    /// ```
+    /// {
+	///     "action": 1,
 	///     "discount": {
 	/// 	    "percentage": 0.3,
 	/// 	    "amount": 100
@@ -140,7 +151,7 @@ public class CartsController : BaseController
     /// }    
     /// ```
     /// 
-    /// 2. Paying for a cart of state `INVOICE`
+    /// 3. Paying for a cart of state `INVOICE`
     /// ```
     /// {
     ///		"action": 2,
@@ -154,6 +165,7 @@ public class CartsController : BaseController
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
+    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12

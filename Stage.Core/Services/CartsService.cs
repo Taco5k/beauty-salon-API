@@ -146,13 +146,20 @@ public class CartsService : BaseService, ICartsService
 				.ThenInclude(e => e.Discount)
 			);
 
-		if (actionForm.Action == CartAction.SET_TO_INVOICE)
+		if (actionForm.Action == CartAction.CLOSE)
 		{
 			if (cart.State != CartState.PROCESSING)
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			
 			if (!cart.Items.Any())
 				ErrResponseThrower.BadRequest("Cart is empty, please add at least one item");
+
+			cart.State = CartState.CLOSED;
+		}
+		else if (actionForm.Action == CartAction.SET_TO_INVOICE)
+		{
+			if (cart.State != CartState.CLOSED)
+				ErrResponseThrower.BadRequest("This cart is not of state closed");
 			
 			cart.State = CartState.INVOICE;
 			if (actionForm.Discount != null)
