@@ -43,6 +43,8 @@ public class Customer : BaseEntity
     [MaxLength(128)]
     public string? Img { get; set; }
 
+    public DateTime? Birthdate { get; set; }
+
     public Gender? Gender { get; set; }
     #endregion
     

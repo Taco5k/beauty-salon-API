@@ -241,6 +241,9 @@ namespace Stage.Core.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("Birthdate")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<Guid?>("CityId")
                         .HasColumnType("uuid");
 

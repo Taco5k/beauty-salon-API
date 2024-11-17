@@ -28,12 +28,18 @@ public class CustomerDTO : BaseDTO
     public string? Notes { get; set; }
 
     public Gender? Gender { get; set; }
+    
+    public DateTime? Birthdate { get; set; }
 
     public List<CustomerTagDTOSimplified> Tags { get; set; }
     #endregion
     
     #region Manual
     public string Serial { get; set; }
+
+    public DateTime? LastReservationDate { get; set; }
+    public int? CountInvoices { get; set; }
+    public decimal? Debit { get; set; }
     #endregion
 } 
 
@@ -50,6 +56,8 @@ public class CustomerDTOSimplified
     public string? Notes { get; set; }
     
     public Gender? Gender { get; set; }
+    
+    public DateTime? Birthdate { get; set; }
 
     public List<CustomerTagDTOSimplified> Tags { get; set; }
 } 
@@ -88,6 +96,8 @@ public class CustomerFormDTO : BaseFormDTO
     public string? Img { get; set; }
 
     public Gender? Gender { get; set; }
+    
+    public DateTime? Birthdate { get; set; }
 
     public List<Guid>? TagsIds { get; set; }
 }
@@ -114,6 +124,8 @@ public class CustomerUpdateDTO : BaseUpdateDTO
 
     public Gender? Gender { get; set; }
     
+    public DateTime? Birthdate { get; set; }
+    
     public List<Guid>? TagsIds { get; set; }
 }
 
@@ -133,4 +145,7 @@ public class CustomerFilter : BaseFilter
     public string? Email { get; set; }
 
     public Gender? Gender { get; set; }
+    
+    public DateTime? MinBirthdate { get; set; }
+    public DateTime? MaxBirthdate { get; set; }
 }

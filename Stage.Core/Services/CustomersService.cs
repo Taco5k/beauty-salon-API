@@ -52,6 +52,9 @@ public class CustomersService : BaseService, ICustomersService
 			
 			.Where(e => filter.Gender == null || e.Gender == filter.Gender)
 			
+			.Where(e => filter.MinBirthdate == null || e.Birthdate >= filter.MinBirthdate)
+			.Where(e => filter.MaxBirthdate == null || e.Birthdate <= filter.MaxBirthdate)
+			
 			.OrderByCreationDate()
 			.ProjectTo<CustomerDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);

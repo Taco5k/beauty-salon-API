@@ -171,7 +171,15 @@ public class AutoMapperProfile : Profile
 
         CreateMap<Customer, CustomerDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5, '0')));
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.LastReservationDate, opt => opt.MapFrom(src =>
+                src.Reservations.OrderByDescending(r => r.DateStart).FirstOrDefault().DateStart))
+            .ForMember(dest => dest.CountInvoices, opt => opt.MapFrom(src =>
+                src.Carts.Count(c => c.State == CartState.INVOICE)))
+            .ForMember(dest => dest.Debit, opt => opt.MapFrom(src =>
+                src.Carts.Where(c => c.State != CartState.COMPLETED && c.State != CartState.CANCELED)
+                    .Sum(c => (c.PriceTotal ?? 0) - (c.PricePaid ?? 0))));
+        ;
         CreateMap<Customer,CustomerDTOSimplified>();
         CreateMap<CustomerFormDTO,Customer>()
             .ForMember(
