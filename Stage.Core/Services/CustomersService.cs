@@ -40,6 +40,12 @@ public class CustomersService : BaseService, ICustomersService
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
 			.Where(e => filter.CreatorName == null || e.Creator.Name.ToLower().Contains(filter.CreatorName))
 			
+			.Where(e => filter.GovernorateId == null || e.GovernorateId == filter.GovernorateId)
+			.Where(e => filter.GovernorateName == null || e.Governorate.Name.ToLower().Contains(filter.GovernorateName))
+			
+			.Where(e => filter.CityId == null || e.CityId == filter.CityId)
+			.Where(e => filter.CityName == null || e.City.Name.ToLower().Contains(filter.CityName))
+			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			.Where(e => filter.Phone == null || e.Phone.Contains(filter.Phone.ToLower()))
 			.Where(e => filter.Email == null || e.Email.ToLower().Contains(filter.Email.ToLower()))
@@ -62,6 +68,8 @@ public class CustomersService : BaseService, ICustomersService
 	public async Task<Response<CustomerDTO>> Create(CustomerFormDTO form)
 	{
 		await _context.EnsureEntitiesIdsExists<CustomerTag>(form.TagsIds, "Customer tag ID not found");
+		await _context.EnsureEntityExists<Governorate>(form.GovernorateId, "Governorate not found");
+		await _context.EnsureEntityExists<City>(form.CityId, "Governorate not found");
 		
 		form.Serial = await _context.GetNextCustomerSerial();
 
@@ -77,6 +85,8 @@ public class CustomersService : BaseService, ICustomersService
 	public async Task Update(CustomerUpdateDTO update)
 	{
 		await _context.EnsureEntitiesIdsExists<CustomerTag>(update.TagsIds, "Customer tag not found");
+		await _context.EnsureEntityExists<Governorate>(update.GovernorateId, "Governorate not found");
+		await _context.EnsureEntityExists<City>(update.CityId, "Governorate not found");
 		
 		var customer = await _context.GetOrException<Customer>(e =>
 				e.Id == update.Id,

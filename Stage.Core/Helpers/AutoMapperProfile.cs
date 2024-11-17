@@ -32,6 +32,7 @@ public class AutoMapperProfile : Profile
         //{{INSERTION_POINT}}
         
         CreateMap<City,CityDTO>();
+        CreateMap<City,CityDTOSimplified>();
         
         CreateMap<Governorate,GovernorateDTO>();
         CreateMap<Governorate,GovernorateDTOSimplified>();

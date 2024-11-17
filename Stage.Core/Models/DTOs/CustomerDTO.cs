@@ -14,7 +14,10 @@ public class CustomerDTO : BaseDTO
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
 
-    public CustomerWalletDTO Wallet { get; set; }
+    public CustomerWalletDTO? Wallet { get; set; }
+
+    public GovernorateDTOSimplified? Governorate { get; set; }
+    public CityDTOSimplified? City { get; set; }
     
     public string? Name { get; set; }
     
@@ -65,6 +68,9 @@ public class CustomerFormDTO : BaseFormDTO
     [BindNever]
     public Guid CreatorId { get; set; }
     
+    public Guid? GovernorateId { get; set; }
+    public Guid? CityId { get; set; }
+    
     [Required]
     [StringLength(128, MinimumLength = 2)]
     public string Name { get; set; }
@@ -88,6 +94,9 @@ public class CustomerFormDTO : BaseFormDTO
 
 public class CustomerUpdateDTO : BaseUpdateDTO
 {
+    public Guid? GovernorateId { get; set; }
+    public Guid? CityId { get; set; }
+    
     [StringLength(128, MinimumLength = 2)]
     public string? Name { get; set; }
     
@@ -112,6 +121,12 @@ public class CustomerFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
+
+    public Guid? GovernorateId { get; set; }
+    public string? GovernorateName { get; set; }
+    
+    public Guid? CityId { get; set; }
+    public string? CityName { get; set; }
     
     public string? Name { get; set; }
     public string? Phone { get; set; }

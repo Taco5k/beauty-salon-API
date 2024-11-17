@@ -241,6 +241,9 @@ namespace Stage.Core.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("CityId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -259,6 +262,9 @@ namespace Stage.Core.Data.Migrations
 
                     b.Property<int?>("Gender")
                         .HasColumnType("integer");
+
+                    b.Property<Guid?>("GovernorateId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Img")
                         .HasMaxLength(128)
@@ -287,7 +293,11 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CityId");
+
                     b.HasIndex("CreatorId");
+
+                    b.HasIndex("GovernorateId");
 
                     b.ToTable("Customers");
                 });
@@ -1070,12 +1080,26 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
+                    b.HasOne("Stage.Core.Models.Entities.City", "City")
+                        .WithMany()
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Stage.Core.Models.Entities.User", "Creator")
                         .WithMany()
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Stage.Core.Models.Entities.Governorate", "Governorate")
+                        .WithMany()
+                        .HasForeignKey("GovernorateId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("City");
+
                     b.Navigation("Creator");
+
+                    b.Navigation("Governorate");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWallet", b =>

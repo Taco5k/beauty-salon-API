@@ -10,6 +10,14 @@ public class Customer : BaseEntity
     public User? Creator { get; set; }
     public Guid? CreatorId { get; set; }
 
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Governorate? Governorate { get; set; }
+    public Guid? GovernorateId { get; set; }
+    
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public City? City { get; set; }
+    public Guid? CityId { get; set; }
+
     public CustomerWallet? Wallet { get; set; } = new CustomerWallet();
     #endregion
     
