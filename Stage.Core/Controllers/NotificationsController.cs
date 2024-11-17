@@ -51,7 +51,7 @@ public class NotificationsController : BaseController
     /// - Invoked when: calling the /api/notifications/dummy endpoint
     /// 
     /// NEW_INVOICE = 10:
-    /// - Sent to: `Cashier`.
+    /// - Sent to: `Rec`.
     /// - helperIdType: `CART = 10`.
     /// - Invoked when: converting a cart state to `INVOICE`.
     /// 

@@ -41,7 +41,6 @@ public enum StaticRole
     ADMIN = 10,
     REC = 12,
     DEP = 14,
-    CASHIER = 16,
     
     DUMMY = 69,
 }

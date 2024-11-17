@@ -147,7 +147,6 @@ using (var scope = app.Services.CreateScope())
     await seeder.SeedSuperAdmin("sa@example.com");
     await seeder.SeedAdmin("a@example.com");
     await seeder.SeedRec("rec@example.com");
-    await seeder.SeedCashier("cashier@example.com");
     await seeder.SeedDep("dep@example.com");
     #endregion
 

@@ -60,7 +60,7 @@ public class HelperNotifications : IHelperNotifications
             ActorId = _httpContextAccessor.HttpContext.GetCurUserId(),
             NotifiersIds = await _context.Users
                 .Where(e => !e.IsDeleted)
-                .Where(e => e.Role == StaticRole.CASHIER)
+                .Where(e => e.Role == StaticRole.REC)
                 .Select(e => e.Id).ToListAsync(),
 
             Type = NotificationType.NEW_INVOICE,

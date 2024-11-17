@@ -36,7 +36,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -62,7 +61,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -87,7 +85,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -115,7 +112,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -143,7 +139,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -174,7 +169,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:
@@ -203,7 +197,6 @@ public class UsersController : BaseController
     /// - ADMIN = 10
     /// - REC = 12
     /// - DEP = 14
-    /// - CASHIER = 16
     /// - DUMMY = 69
     /// 
     /// User Creation Type:

@@ -15,8 +15,6 @@ public static class RoleTypeExtensions
                 return "admin";
             case StaticRole.REC:
                 return "rec";
-            case StaticRole.CASHIER:
-                return "cashier";
             case StaticRole.DEP:
                 return "dep";
             case StaticRole.DUMMY:

@@ -34,7 +34,6 @@ public class AuthController : BaseController
     /// - sa@example.com (Super Admin)
     /// - a@example.com (Admin)
     /// - rec@example.com (Rec)
-    /// - cashier@example.com (Cashier)
     /// - dep@example.com (Department)
     ///
     /// Static Roles:

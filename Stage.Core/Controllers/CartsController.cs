@@ -28,7 +28,7 @@ public class CartsController : BaseController
 	/// Creates a new instance
 	/// </summary>
 	/// <remarks>
-	/// Required Roles: `Super Admin` `Admin` `Cashier` `Rec`
+	/// Required Roles: `Super Admin` `Admin` `Rec`
     ///
     /// Enums
     /// ---
@@ -39,7 +39,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,cashier,rec")]
+	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost]
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CartFormDTO form)
 	{
@@ -96,7 +96,7 @@ public class CartsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin` `Dep` `Cashier`
+    /// Required Roles: `Super Admin` `Admin` `Dep` `Rec`
     ///
     /// Notes:
     /// - You can only update a cart of state `PROCESSING`, such as adding or removing items.
@@ -110,7 +110,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin,dep,cashier")]
+	[Authorize(Roles = "super-admin,admin,dep,rec")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(404)]
 	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
@@ -125,7 +125,7 @@ public class CartsController : BaseController
     /// Acts upon a cart, such as converting it to an invoice
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin` `Cashier`
+    /// Required Roles: `Super Admin` `Admin` `Rec`
     ///
     /// Actions
     /// ---
@@ -162,7 +162,7 @@ public class CartsController : BaseController
     /// - SET_TO_INVOICE = 0 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// - PAY = 2 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin,cashier")]
+    [Authorize(Roles = "super-admin,admin,rec")]
     [HttpPut("{id}/act")]
 	public async Task<IActionResult> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{
