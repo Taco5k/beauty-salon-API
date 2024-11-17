@@ -168,7 +168,7 @@ public class CustomersController : BaseController
 	/// - This feature is just a placeholder for now
 	/// </remarks>
 	[Authorize]
-	[HttpPost("send-qr")]
+	[HttpPost("{id}/send-qr")]
 	public async Task<IActionResult> SendQr() => Ok();
 	#endregion
 }
