@@ -24,6 +24,28 @@ public class CartsController : BaseController
 	}
 	
 	#region CRUDs
+    /// <summary>
+    /// Retrieves a paged list
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Any`
+    ///
+    /// Enums
+    /// ---
+    /// State
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - CLOSED = 3
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
+    /// - CANCELED = 12
+    /// </remarks>
+	[Authorize]
+	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
+	[HttpGet]
+	public async Task<ActionResult<Response<PagedList<CartDTO>>>> GetAll([FromQuery] CartFilter filter) =>
+		Ok(await _cartsService.GetAll(filter));
+    
 	/// <summary>
 	/// Creates a new instance
 	/// </summary>
@@ -51,28 +73,6 @@ public class CartsController : BaseController
 		}
 		return Ok(await _cartsService.Create(form));
 	}
-	
-    /// <summary>
-    /// Retrieves a paged list
-    /// </summary>
-    /// <remarks>
-    /// Required Roles: `Any`
-    ///
-    /// Enums
-    /// ---
-    /// State
-    /// - PENDING = 0
-    /// - PROCESSING = 2
-    /// - CLOSED = 3
-    /// - INVOICE = 4
-    /// - COMPLETED = 10
-    /// - CANCELED = 12
-    /// </remarks>
-	[Authorize]
-	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-	[HttpGet]
-	public async Task<ActionResult<Response<PagedList<CartDTO>>>> GetAll([FromQuery] CartFilter filter) =>
-		Ok(await _cartsService.GetAll(filter));
 
     /// <summary>
     /// Retrieves a single instance by its ID

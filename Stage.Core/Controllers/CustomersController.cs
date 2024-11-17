@@ -156,4 +156,19 @@ public class CustomersController : BaseController
 		return Ok();
 	}
 	#endregion
+
+	#region Whatsapp
+	/// <summary>
+	/// Sends a qr to the customers phone number
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	///
+	/// Notes:
+	/// - This feature is just a placeholder for now
+	/// </remarks>
+	[Authorize]
+	[HttpPost("send-qr")]
+	public async Task<IActionResult> SendQr() => Ok();
+	#endregion
 }
