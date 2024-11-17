@@ -19,7 +19,7 @@ public interface ICartsService
 	Task<Response<CartDTO>> Create(CartFormDTO form);
 	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
-	Task Act(CartActionForm actionForm);
+	Task<Response<CartDTO>> Act(CartActionForm actionForm);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -132,7 +132,7 @@ public class CartsService : BaseService, ICartsService
 		return await GetById(update.Id);
 	}
 
-	public async Task Act(CartActionForm actionForm)
+	public async Task<Response<CartDTO>> Act(CartActionForm actionForm)
 	{
 		await _context.EnsureEntityExists<Cart>(actionForm.Id, "Cart not found");
 
@@ -193,7 +193,7 @@ public class CartsService : BaseService, ICartsService
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet);
 			#endregion
 			
-			return;
+			return await GetById(actionForm.Id);
 		}
 		else
 		{
@@ -202,5 +202,7 @@ public class CartsService : BaseService, ICartsService
 
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
+
+		return await GetById(actionForm.Id);
 	}
 }

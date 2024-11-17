@@ -176,13 +176,11 @@ public class CartsController : BaseController
     /// </remarks>
     [Authorize(Roles = "super-admin,admin,rec")]
     [HttpPut("{id}/act")]
-	public async Task<IActionResult> Act([Required][FromBody] CartActionForm actionForm, Guid id)
+	public async Task<ActionResult<CartDTO>> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{
 		actionForm.Id = id;
 
-		await _cartsService.Act(actionForm);
-			
-		return Ok();
+		return Ok(await _cartsService.Act(actionForm));
 	}
 	#endregion
 }
