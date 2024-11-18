@@ -26,6 +26,8 @@ public class CitiesService : BaseService, ICitiesService
 		var cities = await _context.Cities
 			.WhereBaseFilter(filter)
 			
+			.Where(e => filter.GovernorateId == null || e.GovernorateId == filter.GovernorateId)
+			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			
 			.OrderByCreationDate()

@@ -19,5 +19,7 @@ public class CityDTOSimplified : BaseDTO
 
 public class CityFilter : BaseFilter
 {
+    public Guid? GovernorateId { get; set; }
+    
     public string? Name { get; set; }
 }
