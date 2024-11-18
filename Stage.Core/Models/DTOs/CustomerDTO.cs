@@ -38,7 +38,10 @@ public class CustomerDTO : BaseDTO
     public string Serial { get; set; }
 
     public DateTime? LastReservationDate { get; set; }
+    public DateTime? LastPaymentDate { get; set; } = DateTime.UtcNow; //TODO-IMPLEMENT
+    
     public int? CountInvoices { get; set; }
+    
     public decimal? AmountPaid { get; set; }
     public decimal? AmountLeft { get; set; }
     #endregion

@@ -16,7 +16,8 @@ public interface IReservationsService
 	Task<Response<ReservationDTO>> Create(ReservationFormDTO form);
 	Task Update(ReservationUpdateDTO update);
 	Task Delete(Guid id);
-
+	
+	Task CreateBulk(ReservationFormBulkDTO form);
 	Task Act(ReservationActionForm actionForm);
 }
 
@@ -110,6 +111,41 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.SoftDeleteOrException<Reservation>(id);
 
 	#endregion
+
+	public async Task CreateBulk(ReservationFormBulkDTO form)
+	{
+		if (form.CustomerId == null && form.NewCustomer != null)
+		{
+			var newCustomer = await _customersService.Create(form.NewCustomer);
+			form.CustomerId = newCustomer.Data.Id; // Assign the newly created CustomerId
+		}
+
+		// Map items to individual ReservationFormDTOs
+		var reservations = form.Items.Select(item => new ReservationFormDTO
+		{
+			CreatorId = form.CreatorId,
+			CustomerId = form.CustomerId,
+			ItemId = item.ItemId,
+			EmployeeId = item.EmployeeId,
+			DateStart = item.DateStart,
+			Duration = item.Duration,
+			Notes = item.Notes,
+			BelongsTo = item.BelongsTo,
+			IsWedding = item.IsWedding
+		});
+
+		// Process each reservation
+		foreach (var reservationForm in reservations)
+		{
+			if (reservationForm.Duration.HasValue)
+			{
+				reservationForm.DateEnd = reservationForm.DateStart.AddSeconds(reservationForm.Duration.Value);
+			}
+
+			// Reuse the single reservation creation logic
+			await Create(reservationForm);
+		}
+	}
 
 	public async Task Act(ReservationActionForm actionForm)
 	{

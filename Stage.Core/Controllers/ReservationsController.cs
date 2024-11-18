@@ -167,22 +167,18 @@ public class ReservationsController : BaseController
     /// - SALON = 2
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
-	[HttpPost("many")]
-	public async Task<IActionResult> CreateBulk([Required][FromBody] List<ReservationFormDTO> forms)
+	[HttpPost("bulk")]
+	public async Task<IActionResult> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
 	{
-		foreach (var form in forms)
+		if (form.NewCustomer != null)
 		{
-			form.CreatorId = CurId;
-			if (form.NewCustomer != null)
-			{
-				form.NewCustomer.CreatorId = CurId;
-				form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
-			}
-
-			if (form.Duration != null)
-				form.DateEnd = form.DateStart.AddSeconds(form.Duration.Value);
+			form.NewCustomer.CreatorId = CurId;
+			form.NewCustomer.CreationType = CreationType.BY_ANOTHER_FORM;
 		}
-
+		form.CreatorId = CurId;
+		
+		await _reservationsService.CreateBulk(form);
+		
 		return Ok();
 	}
 	

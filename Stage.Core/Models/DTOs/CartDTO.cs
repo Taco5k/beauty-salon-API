@@ -27,9 +27,9 @@ public class CartDTO : BaseDTO
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
 
-    public DateTime? DateOfClosed { get; set; } = DateTime.UtcNow;
-    public DateTime? DateOfInvoice { get; set; } = DateTime.UtcNow;
-    public DateTime? DateOfCompleted { get; set; } = DateTime.UtcNow;
+    public DateTime? DateOfClosed { get; set; } = DateTime.UtcNow; //TODO-IMPLEMENT
+    public DateTime? DateOfInvoice { get; set; } = DateTime.UtcNow; //TODO-IMPLEMENT
+    public DateTime? DateOfCompleted { get; set; } = DateTime.UtcNow; //TODO-IMPLEMENT
     #endregion
 } 
 

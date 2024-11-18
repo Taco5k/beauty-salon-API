@@ -95,7 +95,6 @@ public class ReservationFormDTO : BaseFormDTO
     public bool? IsWedding { get; set; }
     #endregion
 }
-
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
 {
     public ReservationFormValidator()
@@ -107,6 +106,41 @@ public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
             .GreaterThanOrEqualTo(e => e.DateStart)
             .When(e => e.DateEnd != null);
     }
+}
+
+public class ReservationFormBulkDTO
+{
+    #region Internal
+    [JsonIgnore]
+    [BindNever]
+    public Guid CreatorId { get; set; }
+    #endregion
+
+    #region External
+    public Guid? CustomerId { get; set; }
+    public CustomerFormDTO? NewCustomer { get; set; }
+    [Required]
+    public List<ReservationFormBulkSingleItemDTO> Items { get; set; } = new List<ReservationFormBulkSingleItemDTO>();
+    #endregion
+}
+
+public class ReservationFormBulkSingleItemDTO
+{
+    public Guid? ItemId { get; set; }
+    
+    public Guid? EmployeeId { get; set; }
+    
+    [Required] 
+    public DateTime DateStart { get; set; }
+    
+    [Range(0, long.MaxValue)] 
+    public long? Duration { get; set; }
+    
+    [MaxLength(32)] public List<string>? Notes { get; set; }
+    
+    [Required] public ReservationBelongsTo BelongsTo { get; set; }
+
+    public bool? IsWedding { get; set; }
 }
 
 public class ReservationUpdateDTO : BaseUpdateDTO
