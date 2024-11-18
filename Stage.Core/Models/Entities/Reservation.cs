@@ -63,3 +63,4 @@ public enum ReservationBelongsTo
     CLINIC = 0,
     SALON = 2
 }
+

@@ -39,7 +39,8 @@ public class CustomerDTO : BaseDTO
 
     public DateTime? LastReservationDate { get; set; }
     public int? CountInvoices { get; set; }
-    public decimal? Debit { get; set; }
+    public decimal? AmountPaid { get; set; }
+    public decimal? AmountLeft { get; set; }
     #endregion
 } 
 

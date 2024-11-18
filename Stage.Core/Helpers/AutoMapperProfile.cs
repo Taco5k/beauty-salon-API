@@ -176,10 +176,13 @@ public class AutoMapperProfile : Profile
                 src.Reservations.OrderByDescending(r => r.DateStart).FirstOrDefault().DateStart))
             .ForMember(dest => dest.CountInvoices, opt => opt.MapFrom(src =>
                 src.Carts.Count(c => c.State == CartState.INVOICE)))
-            .ForMember(dest => dest.Debit, opt => opt.MapFrom(src =>
-                src.Carts.Where(c => c.State != CartState.COMPLETED && c.State != CartState.CANCELED)
-                    .Sum(c => (c.PriceTotal ?? 0) - (c.PricePaid ?? 0))));
-        ;
+            .ForMember(dest => dest.AmountLeft, opt => opt.MapFrom(src =>
+                src.Carts.Where(c => c.State != CartState.INVOICE)
+                    .Sum(c => (c.PriceTotal ?? 0) - (c.PricePaid ?? 0))))
+            .ForMember(dest => dest.AmountPaid, opt => opt.MapFrom(src =>
+                src.Carts.Where(c => c.State == CartState.COMPLETED).Sum(c => c.PriceTotal ?? 0) +
+                src.Carts.Where(c => c.State == CartState.PROCESSING).Sum(c => (c.PriceTotal ?? 0) - (c.PricePaid ?? 0))
+            ));
         CreateMap<Customer,CustomerDTOSimplified>();
         CreateMap<CustomerFormDTO,Customer>()
             .ForMember(
