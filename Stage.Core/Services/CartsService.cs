@@ -112,17 +112,8 @@ public class CartsService : BaseService, ICartsService
 
 		foreach (var cartItemForm in update.Items)
 		{
-			var item = await _context.Items
-				.Where(e => e.Id == cartItemForm.ItemId && !e.IsDeleted)
-				.FirstOrDefaultAsync();
-			if (item == null)
-				ErrResponseThrower.BadRequest("Item with Id {0} not found", cartItemForm.ItemId);
-			
-			var employee = await _context.Employees
-				.Where(e => e.Id == cartItemForm.EmployeeId && !e.IsDeleted)
-				.FirstOrDefaultAsync();
-			if (employee == null)
-				ErrResponseThrower.BadRequest("Employee with Id {0} not found", cartItemForm.EmployeeId);
+			await _context.EnsureEntityExists<Item>(cartItemForm.ItemId, "Item not found");
+			await _context.EnsureEntityExists<Employee>(cartItemForm.EmployeeId, "Employee not found");
 		}
 
 		_mapper.Map(update, cart);

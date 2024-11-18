@@ -24,9 +24,9 @@ public class CartItemFormDTO : BaseFormDTO
     public Guid ItemId { get; set; }
     
     [Required] 
-    public Guid EmployeeId { get; set; }
+    public Guid? EmployeeId { get; set; }
     
     [Required]
-    [Range(1, 30)]
+    [Range(1, 500)]
     public int Quantity { get; set; }
 }
