@@ -80,6 +80,10 @@ public class CustomersService : BaseService, ICustomersService
 		await _context.AddAsync(customer);
 		await _context.SaveChangesAsync();
 
+		customer.Qr = await QrGenerator.GenAndSaveQr(customer.Id.ToString());
+		_context.Update(customer);
+		await _context.SaveChangesAsync();
+
 		var dto = await _context.GetById<Customer, CustomerDTO>(customer.Id);
 
 		return new Response<CustomerDTO>(dto, null, 200);

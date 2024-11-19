@@ -25,6 +25,8 @@ public class Customer : BaseEntity
     public long Serial { get; set; }
     
     public CreationType CreationType { get; set; }
+
+    public string? Qr { get; set; }
     #endregion
     
     #region Non-Functional

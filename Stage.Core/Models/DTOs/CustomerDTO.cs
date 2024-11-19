@@ -14,6 +14,8 @@ public class CustomerDTO : BaseDTO
     public Guid? CreatorId { get; set; }
     public string? CreatorName { get; set; }
 
+    public string? Qr { get; set; }
+
     public CustomerWalletDTO? Wallet { get; set; }
 
     public GovernorateDTOSimplified? Governorate { get; set; }
