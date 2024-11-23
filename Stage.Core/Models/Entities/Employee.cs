@@ -31,6 +31,9 @@ public class Employee : BaseEntity
     public string? Notes { get; set; }
     
     public decimal? Salary { get; set; }
+
+    [MaxLength(7)]
+    public string? ColorHex { get; set; }
     #endregion
     
     #region Many-To-N

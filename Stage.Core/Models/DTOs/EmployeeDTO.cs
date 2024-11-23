@@ -22,6 +22,8 @@ public class EmployeeDTO : BaseDTO
     public string? Notes { get; set; }
 
     public decimal? Salary { get; set; }
+
+    public string? ColorHex { get; set; }
     #endregion
 
     #region Manual
@@ -44,6 +46,8 @@ public class EmployeeDTOSimplified
     public string? Notes { get; set; }
 
     public decimal? Salary { get; set; }
+
+    public string? ColorHext { get; set; }
     #endregion
 
     #region Manual
@@ -75,6 +79,9 @@ public class EmployeeFormDTO : BaseFormDTO
     [Range(1, (double)decimal.MaxValue)] 
     public decimal? Salary { get; set; }
 
+    [StringLength(7, MinimumLength = 7)]
+    public string ColorHex { get; set; }
+
     public List<Guid>? JobSpecificationsIds { get; set; }
 }
 
@@ -94,8 +101,11 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     [StringLength(1024)]
     public string? Notes { get; set; }
     
-    [Range(1, (double)decimal.MaxValue)] 
+    [Range(1, (double)decimal.MaxValue)]
     public decimal? Salary { get; set; }
+    
+    [StringLength(7, MinimumLength = 7)]
+    public string ColorHex { get; set; }
     
     public List<Guid>? JobSpecificationsIds { get; set; }
 }
