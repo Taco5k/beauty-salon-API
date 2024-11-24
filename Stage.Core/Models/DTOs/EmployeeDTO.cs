@@ -120,4 +120,6 @@ public class EmployeeFilter : BaseFilter
 
     public decimal? MinSalary { get; set; }
     public decimal? MaxSalary { get; set; }
+
+    public string? NameOrPhone { get; set; }
 }

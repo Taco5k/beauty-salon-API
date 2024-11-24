@@ -154,4 +154,6 @@ public class CustomerFilter : BaseFilter
     
     public DateTime? MinBirthdate { get; set; }
     public DateTime? MaxBirthdate { get; set; }
+
+    public string? NameOrPhone { get; set; }
 }
