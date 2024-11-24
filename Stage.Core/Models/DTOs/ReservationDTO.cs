@@ -25,7 +25,7 @@ public class ReservationDTO : BaseDTO
     
     public bool? IsWedding { get; set; }
     
-    public ReservationBelongsTo? BelongsTo { get; set; }
+    public ItemCategoryBelongsTo? BelongsTo { get; set; }
 
     public ReservationState? State { get; set; }
     #endregion
@@ -49,7 +49,7 @@ public class ReservationDTOSimplified
     
     public bool? IsWedding { get; set; }
 
-    public ReservationBelongsTo? BelongsTo { get; set; }
+    public ItemCategoryBelongsTo? BelongsTo { get; set; }
     #endregion
     
     #region Manual
@@ -88,9 +88,6 @@ public class ReservationFormDTO : BaseFormDTO
 
     [MaxLength(32)]
     public List<string>? Notes { get; set; }
-
-    [Required]
-    public ReservationBelongsTo BelongsTo { get; set; }
     
     public bool? IsWedding { get; set; }
     #endregion
@@ -137,8 +134,6 @@ public class ReservationFormBulkSingleItemDTO
     public long? Duration { get; set; }
     
     [MaxLength(32)] public List<string>? Notes { get; set; }
-    
-    [Required] public ReservationBelongsTo BelongsTo { get; set; }
 
     public bool? IsWedding { get; set; }
 }
@@ -167,7 +162,7 @@ public class ReservationFilter : BaseFilter
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
 
-    public ReservationBelongsTo? BelongsTo { get; set; }
+    public ItemCategoryBelongsTo? BelongsTo { get; set; }
     public ReservationState? State { get; set; }
     
     public DateTime? MinDateStart { get; set; }

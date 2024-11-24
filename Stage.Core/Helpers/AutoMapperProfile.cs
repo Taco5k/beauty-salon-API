@@ -139,7 +139,8 @@ public class AutoMapperProfile : Profile
 
         CreateMap<Reservation, ReservationDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5, '0')));
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.BelongsTo, opt => opt.MapFrom(src => src.Item.Category.BelongsTo));
         CreateMap<Reservation, ReservationDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));

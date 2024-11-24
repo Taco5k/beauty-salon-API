@@ -34,8 +34,6 @@ public class Reservation : BaseEntity
     #endregion
     
     #region Non-Functional
-    public ReservationBelongsTo? BelongsTo { get; set; }
-    
     [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
 
     public bool? IsWedding { get; set; }
@@ -57,10 +55,3 @@ public enum ReservationState
     DONE = 100,
     CANCELED = 102
 }
-
-public enum ReservationBelongsTo
-{
-    CLINIC = 0,
-    SALON = 2
-}
-
