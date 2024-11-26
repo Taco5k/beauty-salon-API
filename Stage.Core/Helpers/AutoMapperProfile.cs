@@ -160,7 +160,13 @@ public class AutoMapperProfile : Profile
                 opt => opt.MapFrom((src, dest, destMember, context) =>
                     context.Items["DbContext"] is MasterDbContext dbContext
                         ? dbContext.EmployeeJobSpecifications.Where(e => src.JobSpecificationsIds.Contains(e.Id)).ToList()
-                        : new List<EmployeeJobSpecification>()));
+                        : new List<EmployeeJobSpecification>()))
+            .ForMember(
+                dest => dest.Groups,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeesGroups.Where(e => src.GroupsIds.Contains(e.Id)).ToList()
+                        : new List<EmployeesGroup>()));
         CreateMap<EmployeeUpdateDTO,Employee>()
             .ForMember(
                 dest => dest.JobSpecifications,
@@ -168,6 +174,12 @@ public class AutoMapperProfile : Profile
                     src.JobSpecificationsIds != null && context.Items["DbContext"] is MasterDbContext dbContext
                         ? dbContext.EmployeeJobSpecifications.Where(e => src.JobSpecificationsIds.Contains(e.Id)).ToList()
                         : dest.JobSpecifications))
+            .ForMember(
+                dest => dest.Groups,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeesGroups.Where(e => src.GroupsIds.Contains(e.Id)).ToList()
+                        : new List<EmployeesGroup>()))
             .IgnoreNullAndEmptyGuids();
 
         CreateMap<Customer, CustomerDTO>()

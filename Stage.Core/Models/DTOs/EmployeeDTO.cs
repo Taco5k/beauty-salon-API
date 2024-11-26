@@ -83,6 +83,7 @@ public class EmployeeFormDTO : BaseFormDTO
     public string ColorHex { get; set; }
 
     public List<Guid>? JobSpecificationsIds { get; set; }
+    public List<Guid>? GroupsIds { get; set; }
 }
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
@@ -108,6 +109,7 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     public string ColorHex { get; set; }
     
     public List<Guid>? JobSpecificationsIds { get; set; }
+    public List<Guid>? GroupsIds { get; set; }
 }
 
 public class EmployeeFilter : BaseFilter

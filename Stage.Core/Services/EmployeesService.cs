@@ -57,6 +57,7 @@ public class EmployeesService : BaseService, IEmployeesService
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(form.JobTitleId, "Job title not found");
 		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(form.JobSpecificationsIds, "Job specification not found");
+		await _context.EnsureEntitiesIdsExists<EmployeesGroup>(form.GroupsIds, "Employee group not found");
 
 		form.Serial = await _context.GetNextEmployeeSerial();
 
@@ -73,6 +74,7 @@ public class EmployeesService : BaseService, IEmployeesService
 	{
 		await _context.EnsureEntityExists<EmployeeJobTitle>(update.JobTitleId, "Job title not found");
 		await _context.EnsureEntitiesIdsExists<EmployeeJobSpecification>(update.JobSpecificationsIds, "Employee job specification not found");
+		await _context.EnsureEntitiesIdsExists<EmployeesGroup>(update.GroupsIds, "Employee group not found");
 
 		var employee = await _context.GetOrException<Employee>(e => e.Id == update.Id,
 			includes: e => e.Include(e => e.JobSpecifications),
