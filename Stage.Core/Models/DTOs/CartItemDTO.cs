@@ -23,7 +23,6 @@ public class CartItemFormDTO : BaseFormDTO
     [Required]
     public Guid ItemId { get; set; }
     
-    [Required] 
     public Guid? EmployeeId { get; set; }
     
     [Required]
