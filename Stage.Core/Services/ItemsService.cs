@@ -91,6 +91,7 @@ public class ItemsService : BaseService, IItemsService
 	public async Task Update(ItemUpdateDTO update)
 	{
 		await _context.EnsureEntityExists<ItemCategory>(update.CategoryId, "Category not found");
+		await _context.EnsureEntitiesIdsExists<EmployeesGroup>(form.EmployeesGroupsIds, "Employee groups not found");
 		
 		var item = await _context.GetOrException<Item>(e =>
 				e.Id == update.Id,
