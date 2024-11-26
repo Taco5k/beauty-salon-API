@@ -65,7 +65,8 @@ public class ItemDTOSimplified
     [MaxLength(7)]
     public string? ColorHex { get; set; }
 
-    public string? ItemCategoryName { get; set; }
+    public string? CategoryName { get; set; }
+    public string? CategoryColorHex { get; set; }
     #endregion
     
     #region Manual
