@@ -131,8 +131,20 @@ public class AutoMapperProfile : Profile
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
-        CreateMap<ItemFormDTO, Item>();
+        CreateMap<ItemFormDTO, Item>()
+            .ForMember(
+                dest => dest.EmployeesGroups,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeesGroups.Where(e => src.EmployeesGroupsIds.Contains(e.Id)).ToList()
+                        : new List<EmployeesGroup>()));
         CreateMap<ItemUpdateDTO, Item>()
+            .ForMember(
+                dest => dest.EmployeesGroups,
+                opt => opt.MapFrom((src, dest, destMember, context) =>
+                    context.Items["DbContext"] is MasterDbContext dbContext
+                        ? dbContext.EmployeesGroups.Where(e => src.EmployeesGroupsIds.Contains(e.Id)).ToList()
+                        : new List<EmployeesGroup>()))
             .IgnoreNullAndEmptyGuids();
         
         CreateMap<ReservationLog,ReservationLogDTO>();

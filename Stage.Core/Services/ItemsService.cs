@@ -74,6 +74,7 @@ public class ItemsService : BaseService, IItemsService
 	public async Task<Response<ItemDTO>> Create(ItemFormDTO form)
 	{
 		await _context.EnsureEntityExists<ItemCategory>(form.CategoryId, "Category not found");
+		await _context.EnsureEntitiesIdsExists<EmployeesGroup>(form.EmployeesGroupsIds, "Employee groups not found");
 		
 		form.Serial = await _context.GetNextItemSerial();
 		

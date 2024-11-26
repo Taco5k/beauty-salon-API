@@ -123,6 +123,8 @@ public class ItemFormDTO : BaseFormDTO
     
     [StringLength(7, MinimumLength = 7)]
     public string? ColorHex { get; set; }
+
+    public List<Guid>? EmployeesGroupsIds { get; set; }
 }
 
 public class ItemUpdateDTO : BaseUpdateDTO
@@ -147,6 +149,8 @@ public class ItemUpdateDTO : BaseUpdateDTO
     
     [StringLength(7, MinimumLength = 7)]
     public string? ColorHex { get; set; }
+    
+    public List<Guid>? EmployeesGroupsIds { get; set; }
 }
  public class ItemFilter : BaseFilter
 {
