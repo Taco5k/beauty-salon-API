@@ -106,7 +106,7 @@ public class ReservationsController : BaseController
 		}
 
 		if (form.Duration != null)
-			form.DateEnd = form.DateStart.AddSeconds(form.Duration.Value);
+			form.DateEnd = form.DateStart.AddMinutes(form.Duration.Value);
 		
 		return Ok(await _reservationsService.Create(form));
 	}

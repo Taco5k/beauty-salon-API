@@ -138,7 +138,7 @@ public class ReservationsService : BaseService, IReservationsService
 		{
 			if (reservationForm.Duration.HasValue)
 			{
-				reservationForm.DateEnd = reservationForm.DateStart.AddSeconds(reservationForm.Duration.Value);
+				reservationForm.DateEnd = reservationForm.DateStart.AddMinutes(reservationForm.Duration.Value);
 			}
 
 			// Reuse the single reservation creation logic
