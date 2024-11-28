@@ -68,6 +68,7 @@ public static class AppServicesExtensions
         services.AddSignalR();
         services.AddScoped<INotificationsService, SignalRNotificationsService>();
         services.AddScoped<IHelperNotifications, HelperNotifications>();
+        services.AddScoped<IMasterHubService, MasterHubService>();
         return services;
     }
     

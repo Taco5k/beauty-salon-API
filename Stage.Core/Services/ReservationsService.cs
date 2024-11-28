@@ -24,9 +24,11 @@ public interface IReservationsService
 public class ReservationsService : BaseService, IReservationsService
 {
 	private readonly ICustomersService _customersService;
-	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService) : base(context, mapper)
+	private readonly IMasterHubService _masterHubService;
+	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IMasterHubService masterHubService) : base(context, mapper)
 	{
-		this._customersService = customersService;
+		_customersService = customersService;
+		_masterHubService = masterHubService;
 	}
 
 	#region CRUDs
@@ -87,6 +89,7 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.SaveChangesAsync();
 		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
 
+
 		var dto = await _context.GetById<Reservation,ReservationDTO>(reservation.Id);
 		return new Response<ReservationDTO>(dto, null, 200);
 	}
@@ -105,10 +108,15 @@ public class ReservationsService : BaseService, IReservationsService
 
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
+		
+		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
 
-	public async Task Delete(Guid id) =>
+	public async Task Delete(Guid id)
+	{
 		await _context.SoftDeleteOrException<Reservation>(id);
+		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
+	}
 
 	#endregion
 
@@ -144,6 +152,8 @@ public class ReservationsService : BaseService, IReservationsService
 			// Reuse the single reservation creation logic
 			await Create(reservationForm);
 		}
+		
+		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
 
 	public async Task Act(ReservationActionForm actionForm)
@@ -182,5 +192,6 @@ public class ReservationsService : BaseService, IReservationsService
 		}
 		
 		await ReservationLog.Capture(reservation.Id, actionForm.ActorId, _context);
+		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
 }
