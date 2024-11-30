@@ -21,23 +21,6 @@ namespace Stage.Core.Extensions;
 
 public static class AppServicesExtensions
 {
-    public static IServiceCollection AddLocalizationConfig(this IServiceCollection services)
-    {
-        services.Configure<RequestLocalizationOptions>(opt =>
-        {
-            var supportedCultures = new[]
-            {
-                new CultureInfo("en"),
-                new CultureInfo("ar"),
-                new CultureInfo("ku")
-            };
-
-            opt.DefaultRequestCulture = new RequestCulture("en");
-            opt.SupportedCultures = supportedCultures;
-        });
-        return services;
-    }
-    
     public static IServiceCollection AddAuthConfig(this IServiceCollection services)
     {
         string jwtSignInKey = ConfigProvider.config.GetSection("Jwt:SecretKey").Get<string>();
@@ -172,17 +155,6 @@ public static class AppServicesExtensions
 
     public static IServiceCollection AddTmpStuff(this IServiceCollection services)
     {
-        return services;
-    }
-
-    public static IServiceCollection AddHangfireConfig(this IServiceCollection services)
-    {
-        services.AddHangfire(config => config
-            .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
-            .UseSimpleAssemblyNameTypeSerializer()
-            .UseRecommendedSerializerSettings()
-            .UsePostgreSqlStorage(ConfigProvider.config.GetConnectionString("Local")));
-
         return services;
     }
 }

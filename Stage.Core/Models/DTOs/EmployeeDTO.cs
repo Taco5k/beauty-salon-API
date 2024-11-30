@@ -47,7 +47,7 @@ public class EmployeeDTOSimplified
 
     public decimal? Salary { get; set; }
 
-    public string? ColorHext { get; set; }
+    public string? ColorHex { get; set; }
     #endregion
 
     #region Manual
