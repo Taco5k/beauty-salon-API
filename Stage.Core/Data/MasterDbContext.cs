@@ -21,6 +21,7 @@ public class MasterDbContext : DbContext
     public DbSet<Notification> Notifications { get; set; }
     
     //{{INSERTION_POINT}}  
+    public DbSet<CustomerWalletLog> CustomerWalletLogs { get; set; }
     public DbSet<City> Cities { get; set; }
     public DbSet<Governorate> Governorates { get; set; }
     public DbSet<EmployeesGroup> EmployeesGroups { get; set; }

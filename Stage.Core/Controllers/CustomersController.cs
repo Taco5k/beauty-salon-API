@@ -149,11 +149,33 @@ public class CustomersController : BaseController
 
 	#region Wallet
 
+	/// <summary>
+	/// Add amount to a customer wallet
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
 	[HttpPost("{id}/wallet/{amount}")]
 	public async Task<IActionResult> AddToWallet(Guid id, decimal amount)
 	{
 		await _customersService.AddToWallet(id, amount);
 		return Ok();
+	}
+
+	/// <summary>
+	/// Retrieves a paged list
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
+	[HttpGet("{id}/wallet/logs")]
+	public async Task<ActionResult<CustomerWalletLogDTO>> GetWalletLogs(Guid id,
+		[FromQuery] CustomerWalletLogFilter filter)
+	{
+		filter.CustomerId = id;
+		return Ok(await _customersService.GetCustomerWalletLogs(filter));
 	}
 	#endregion
 

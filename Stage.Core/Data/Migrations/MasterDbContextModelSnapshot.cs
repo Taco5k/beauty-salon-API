@@ -350,6 +350,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<Guid>("CustomerId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("CustomerWalletId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -364,7 +367,53 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("CustomerId")
                         .IsUnique();
 
+                    b.HasIndex("CustomerWalletId");
+
                     b.ToTable("CustomerWallets");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWalletLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Action")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ActorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("CartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid?>("WalletId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("CartId");
+
+                    b.HasIndex("WalletId");
+
+                    b.ToTable("CustomerWalletLogs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
@@ -1117,7 +1166,35 @@ namespace Stage.Core.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Stage.Core.Models.Entities.CustomerWallet", null)
+                        .WithMany("Wallets")
+                        .HasForeignKey("CustomerWalletId");
+
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWalletLog", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.User", "Actor")
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Stage.Core.Models.Entities.Cart", "Cart")
+                        .WithMany()
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Stage.Core.Models.Entities.CustomerWallet", "Wallet")
+                        .WithMany()
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Actor");
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("Wallet");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
@@ -1256,6 +1333,11 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Reservations");
 
                     b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWallet", b =>
+                {
+                    b.Navigation("Wallets");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>

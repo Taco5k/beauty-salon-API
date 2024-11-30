@@ -26,10 +26,12 @@ public class CartsService : BaseService, ICartsService
 {
 	private readonly ICustomersService _customersService;
 	private readonly IHelperNotifications _helperNotifications;
-	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IHelperNotifications helperNotifications): base(context, mapper)
+	private readonly IHttpContextAccessor _httpContextAccessor;
+	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IHelperNotifications helperNotifications, IHttpContextAccessor httpContextAccessor): base(context, mapper)
 	{
 		_customersService = customersService;
 		_helperNotifications = helperNotifications;
+		_httpContextAccessor = httpContextAccessor;
 	}
 
 	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
@@ -181,7 +183,7 @@ public class CartsService : BaseService, ICartsService
 
 			#region Post-Pay
 			await CartPaymentLog.Capture(_context, cart.Id);
-			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet);
+			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
 			#endregion
 			
 			return await GetById(actionForm.Id);

@@ -23,13 +23,18 @@ public interface ICustomersService
 
 	Task AddToWallet(Guid customerId, decimal amount);
 
+	Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter);
+
 	#endregion
 }
 
 public class CustomersService : BaseService, ICustomersService
 {
-	public CustomersService(MasterDbContext context, IMapper mapper): base(context, mapper)
-	{}
+	private readonly IHttpContextAccessor _httpContextAccessor;
+	public CustomersService(MasterDbContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor): base(context, mapper)
+	{
+		_httpContextAccessor = httpContextAccessor;
+	}
 
 	#region CRUDs
 	public async Task<Response<PagedList<CustomerDTO>>> GetAll(CustomerFilter filter)
@@ -123,6 +128,32 @@ public class CustomersService : BaseService, ICustomersService
 		wallet.Balance += amount;
 		_context.Update(wallet);
 		await _context.SaveChangesAsync();
+
+		#region Logs
+
+		await CustomerWalletLog.CaptureWalletActionAddLog(
+			_httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(),
+			wallet.Id,
+			null,
+			amount,
+			CustomerWalletLogAction.ADD,
+			_context);
+
+		#endregion
+	}
+
+	public async Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter)
+	{
+		var dtos = await _context.CustomerWalletLogs
+			.WhereBaseFilter(filter)
+			
+			.Where(e => filter.CustomerId == null || e.Wallet.CustomerId == filter.CustomerId)
+			
+			.OrderByCreationDate()
+			.ProjectTo<CustomerWalletLogDTO>(_mapper.ConfigurationProvider)
+			.Paginate(filter);
+
+		return new Response<PagedList<CustomerWalletLogDTO>>(dtos, null, 200);
 	}
 	#endregion
 }

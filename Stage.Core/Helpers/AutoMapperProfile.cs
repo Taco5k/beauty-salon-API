@@ -31,6 +31,11 @@ public class AutoMapperProfile : Profile
         
         //{{INSERTION_POINT}}
         
+        CreateMap<CustomerWalletLog,CustomerWalletLogDTO>();
+        CreateMap<CustomerWalletLogFormDTO,CustomerWalletLog>();
+        CreateMap<CustomerWalletLogUpdateDTO,CustomerWalletLog>()
+            .IgnoreNullAndEmptyGuids();
+        
         CreateMap<City,CityDTO>();
         CreateMap<City,CityDTOSimplified>();
         

@@ -19,11 +19,12 @@ public class CustomerWallet : BaseEntity
     #endregion
     
     #region Many-To-N
+    public ICollection<CustomerWallet> Wallets { get; set; } = new List<CustomerWallet>();
     #endregion
 
     #region Helper Methods
 
-    public static async Task CutPrice(MasterDbContext context, Guid customerId ,decimal? amount)
+    public static async Task CutPrice(MasterDbContext context, Guid customerId ,decimal? amount, Guid actorId, Guid cartId)
     {
         if (amount == null || amount == 0)
             return;
@@ -33,6 +34,14 @@ public class CustomerWallet : BaseEntity
         wallet.Balance -= amount.Value;
         context.Update(wallet);
         await context.SaveChangesAsync();
+
+        await CustomerWalletLog.CaptureWalletActionAddLog(
+            actorId,
+            wallet.Id,
+            cartId,
+            amount.Value,
+            CustomerWalletLogAction.PAY,
+            context);
     }
 
     #endregion
