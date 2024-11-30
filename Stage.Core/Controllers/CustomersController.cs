@@ -168,6 +168,12 @@ public class CustomersController : BaseController
 	/// </summary>
 	/// <remarks>
 	/// Required Roles: `Any`
+	///
+	/// Enums
+	/// ---
+	/// Action
+    /// - ADD = 0
+    /// - PAY = 2
 	/// </remarks>
 	[Authorize]
 	[HttpGet("{id}/wallet/logs")]
