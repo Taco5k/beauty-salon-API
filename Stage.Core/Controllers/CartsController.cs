@@ -1,11 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Stage.Core.Models.DTOs;
 using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
-using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
@@ -185,6 +183,27 @@ public class CartsController : BaseController
 		actionForm.Id = id;
 
 		return Ok(await _cartsService.Act(actionForm));
+	}
+	#endregion
+
+	#region Other
+
+	/// <summary>
+	/// Sets a discount for a cart item
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
+	[HttpPut("items/{id}/set-discount")]
+	public async Task<IActionResult> SetDiscountToCartItem(Guid id, [FromBody] DiscountFormDTO form)
+	{
+		await _cartsService.SetDiscountToCartItem(new CartItemDiscountForm()
+		{
+			Id = id,
+			Discount = form
+		});
+		return Ok();
 	}
 	#endregion
 }
