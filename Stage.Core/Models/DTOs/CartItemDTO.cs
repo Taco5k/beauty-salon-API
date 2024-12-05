@@ -22,6 +22,8 @@ public class CartItemDTO : BaseDTO
 
 public class CartItemFormDTO : BaseFormDTO
 {
+    public Guid? Id { get; set; }
+    
     [Required]
     public Guid ItemId { get; set; }
     

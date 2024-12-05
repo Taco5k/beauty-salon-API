@@ -48,7 +48,7 @@ public static class MasterDbContextValidationExtensions
 
     #endregion
 
-    #region Customer Wall
+    #region Customer Wallet
 
     public static async Task EnsureAmountToPayByWalletIsValid(this MasterDbContext context,
         Guid customerId, decimal? amount)
@@ -62,6 +62,20 @@ public static class MasterDbContextValidationExtensions
         
         if (customerWallet.Balance < amount)
             ErrResponseThrower.BadRequest("Wallet balance is not enough");
+    }
+    #endregion
+
+    #region Carts
+
+    public static async Task EnsureCartItemBelongsToThisCart(this MasterDbContext context, Guid? cartItemId, Guid cartId)
+    {
+        if (cartItemId == null)
+            return;
+        if (!await context.CartItems
+                .Where(e => e.Id == cartItemId)
+                .Where(e => e.CartId == cartId)
+                .AnyAsync())
+            ErrResponseThrower.NotFound("One of the cart items is not found");
     }
     #endregion
 }

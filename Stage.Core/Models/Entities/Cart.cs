@@ -48,6 +48,13 @@ public class Cart : BaseEntity
         if (PricePaid == PriceTotal)
             State = CartState.COMPLETED;
     }
+
+    public bool IsValidToRemoveOrAddItems() =>
+        State is CartState.PROCESSING or CartState.CLOSED;
+    
+    public bool IsValidToModifyCartItemsIds() =>
+        State is CartState.PROCESSING or CartState.CLOSED;
+
     #endregion
 }
 
