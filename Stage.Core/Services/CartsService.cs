@@ -41,6 +41,8 @@ public class CartsService : BaseService, ICartsService
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
 	        .ThenInclude(e => e.Discount)
+			.Include(e => e.Items)
+			.ThenInclude(e => e.Discount)
 	        
 			.WhereBaseFilter(filter)
 			.Where(e => e.State != CartState.PENDING)
@@ -82,6 +84,8 @@ public class CartsService : BaseService, ICartsService
 	        .Include(e => e.Discount)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
+	        .ThenInclude(e => e.Discount)
+	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Discount)
 	        
 	        .ProjectTo<CartDTO>(_mapper.ConfigurationProvider)

@@ -9,6 +9,8 @@ public class CartItemDTO : BaseDTO
 
     public EmployeeDTOSimplified? Employee { get; set; }
 
+    public DiscountDTO? Discount { get; set; }
+
     public int? Quantity { get; set; }
     #endregion
     
@@ -28,4 +30,7 @@ public class CartItemFormDTO : BaseFormDTO
     [Required]
     [Range(1, 500)]
     public int Quantity { get; set; }
+
+    [Required]
+    public DiscountFormDTO Discount { get; set; } = new DiscountFormDTO();
 }

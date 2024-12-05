@@ -16,6 +16,10 @@ public class CartItem : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Employee? Employee { get; set; }
     public Guid? EmployeeId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public Discount? Discount { get; set; } = new Discount();
+    public Guid? DiscountId { get; set; }
     #endregion
     
     #region Functional
@@ -34,7 +38,7 @@ public class CartItem : BaseEntity
         Item.Price * Quantity;
 
     public decimal GetFinalPrice() =>
-        Item.GetFinalPrice() * Quantity;
+        Discount.Calculate(Item.GetFinalPrice() * Quantity);
 
     #endregion
 }
