@@ -17,7 +17,7 @@ public interface IReservationsService
 	Task Update(ReservationUpdateDTO update);
 	Task Delete(Guid id);
 	
-	Task<Response<string>> CreateBulk(ReservationFormBulkDTO form);
+	Task<Response<CustomerDTO>> CreateBulk(ReservationFormBulkDTO form);
 	Task Act(ReservationActionForm actionForm);
 }
 
@@ -120,7 +120,7 @@ public class ReservationsService : BaseService, IReservationsService
 
 	#endregion
 
-	public async Task<Response<string>> CreateBulk(ReservationFormBulkDTO form)
+	public async Task<Response<CustomerDTO>> CreateBulk(ReservationFormBulkDTO form)
 	{
 		if (form.CustomerId == null && form.NewCustomer != null)
 		{
@@ -155,11 +155,8 @@ public class ReservationsService : BaseService, IReservationsService
 		
 		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 
-		var qr = await _context.Customers
-			.Where(e => e.Id == form.CustomerId)
-			.Select(e => e.Qr)
-			.FirstOrDefaultAsync();
-		return new Response<string>(qr, null, 200);
+		var dto = await _context.GetById<Customer, CustomerDTO>(form.CustomerId.GetValueOrDefault());
+		return new Response<CustomerDTO>(dto, null, 200);
 	}
 
 	public async Task Act(ReservationActionForm actionForm)

@@ -170,7 +170,7 @@ public class ReservationsController : BaseController
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
 	[HttpPost("bulk")]
-	public async Task<ActionResult<Response<string>>> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
+	public async Task<ActionResult<Response<CustomerDTO>>> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
 	{
 		if (form.NewCustomer != null)
 		{
