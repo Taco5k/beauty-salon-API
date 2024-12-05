@@ -152,6 +152,8 @@ public class ReservationsController : BaseController
 	/// Notes:
 	/// - `newCustomer` will be used when not null
 	/// - `dateEnd` must be greater or equal to `dateStart`.
+	///
+	/// Returns: the customer qr code
     ///
     /// Enums
     /// ---
@@ -168,7 +170,7 @@ public class ReservationsController : BaseController
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
 	[HttpPost("bulk")]
-	public async Task<IActionResult> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
+	public async Task<ActionResult<Response<string>>> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
 	{
 		if (form.NewCustomer != null)
 		{
@@ -177,9 +179,7 @@ public class ReservationsController : BaseController
 		}
 		form.CreatorId = CurId;
 		
-		await _reservationsService.CreateBulk(form);
-		
-		return Ok();
+		return Ok(await _reservationsService.CreateBulk(form));
 	}
 	
 	/// <summary>
