@@ -6,7 +6,6 @@ public class Discount : BaseEntity
     #endregion
     
     #region Functional
-
     public decimal Percentage { get; set; } = 0;
     public decimal Amount { get; set; } = 0;
     #endregion

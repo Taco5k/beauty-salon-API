@@ -143,6 +143,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<Guid?>("DiscountId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("EmployeeId")
                         .HasColumnType("uuid");
 
@@ -161,6 +164,8 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CartId");
+
+                    b.HasIndex("DiscountId");
 
                     b.HasIndex("EmployeeId");
 
@@ -1096,6 +1101,11 @@ namespace Stage.Core.Data.Migrations
                         .HasForeignKey("CartId")
                         .OnDelete(DeleteBehavior.Cascade);
 
+                    b.HasOne("Stage.Core.Models.Entities.Discount", "Discount")
+                        .WithMany()
+                        .HasForeignKey("DiscountId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Stage.Core.Models.Entities.Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
@@ -1107,6 +1117,8 @@ namespace Stage.Core.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Cart");
+
+                    b.Navigation("Discount");
 
                     b.Navigation("Employee");
 
