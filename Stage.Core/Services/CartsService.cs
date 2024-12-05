@@ -113,22 +113,51 @@ public class CartsService : BaseService, ICartsService
 
 	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
+		var oldItemsIds = update.Items
+			.Where(e => e.Id != null)
+			.Select(e => e.Id).ToList();
+		
+		#region Validations
 		var cart = await _context.GetByIdOrException<Cart>(update.Id,
 			includes: e => e
 				.Include(e => e.Discount)
-				.Include(e => e.Items),
+				.Include(e => e.Items)
+				.ThenInclude(e => e.Discount),
 			"Cart not found");
 		
 		if (cart.State != CartState.PROCESSING)
 			ErrResponseThrower.BadRequest("You can only modify the items of a cart of state Processing");
+		
+		if (!cart.IsValidToRemoveOrAddItems() && update.IsRequestingToRemoveOrAddItems)
+			ErrResponseThrower.BadRequest("This cart is invalid to add and remove items");
 
-		foreach (var cartItemForm in update.Items)
+		foreach (var cartItemForm in update.Items.ToList())
 		{
 			await _context.EnsureEntityExists<Item>(cartItemForm.ItemId, "Item not found");
 			await _context.EnsureEntityExists<Employee>(cartItemForm.EmployeeId, "Employee not found");
-		}
+			await _context.EnsureCartItemBelongsToThisCart(cartItemForm.Id, update.Id);
 
-		_mapper.Map(update, cart);
+			if (
+				cart.IsValidToRemoveOrAddItems() &&
+				cartItemForm.Id != null)
+			{
+				var cartItem = await _context.CartItems
+					.Where(e => e.Id == cartItemForm.Id)
+					.FirstOrDefaultAsync();
+				if (cartItem.ItemId != cartItemForm.ItemId)
+					ErrResponseThrower.BadRequest("This cart is invalid for modification of their items ids");
+
+				_mapper.Map(cartItemForm, cartItem);
+				update.Items.Remove(cartItemForm);
+			}
+		}
+		#endregion
+
+		var oldItems = cart.Items.Where(e => oldItemsIds.Contains(e.Id)).ToList();
+		var newItems = _mapper.Map<List<CartItem>>(update.Items).ToList();
+		var items = oldItems.Concat(newItems).ToList();
+		cart.Items = items;
+		//_mapper.Map(update, cart);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
 

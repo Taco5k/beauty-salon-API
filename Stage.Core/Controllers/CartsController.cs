@@ -102,7 +102,11 @@ public class CartsController : BaseController
     /// Required Roles: `Super Admin` `Admin` `Dep` `Rec`
     ///
     /// Notes:
-    /// - You can only update a cart of state `PROCESSING`, such as adding or removing items.
+    /// - To modify existing cart items; pass its `id` in its respected element.
+    /// - To add new cart items; keep `id` null.
+    /// - To remove existing cart items; don't send them in the array.
+    /// - You can't add/remove/ items to a cart of state that isn't `PROCESSING` nor `CLOSED`.
+    /// - You can't modify the item id of a cart of state that isn't `PROCESSING` nor `CLOSED`.
     ///
     /// Enums
     /// ---

@@ -68,6 +68,11 @@ public class CartUpdateDTO : BaseUpdateDTO
 {
     [BindNever] [JsonIgnore] public DiscountUpdateDTO? Discount { get; set; } = new DiscountUpdateDTO();
     public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
+
+    [BindNever]
+    [JsonIgnore]
+    public bool IsRequestingToRemoveOrAddItems =>
+        Items.Any(e => e.Id == null);
 }
 
 public class CartFilter : BaseFilter
