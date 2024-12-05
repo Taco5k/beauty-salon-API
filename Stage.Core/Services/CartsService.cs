@@ -20,6 +20,8 @@ public interface ICartsService
 	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
 	Task<Response<CartDTO>> Act(CartActionForm actionForm);
+
+	Task SetDiscountToCartItem(CartItemDiscountForm form);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -236,5 +238,16 @@ public class CartsService : BaseService, ICartsService
 		await _context.SaveChangesAsync();
 
 		return await GetById(actionForm.Id);
+	}
+
+	public async Task SetDiscountToCartItem(CartItemDiscountForm form)
+	{
+		var cartItem = await _context.GetByIdOrException<CartItem>(
+			form.Id, 
+			includes: e => e.Include(e => e.Discount));
+
+		_mapper.Map(form.Discount, cartItem.Discount);
+		_context.Update(cartItem);
+		await _context.SaveChangesAsync();
 	}
 }

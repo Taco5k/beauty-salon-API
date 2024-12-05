@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs;
 
 namespace Stage.Core.Models.Entities;
 
@@ -57,6 +58,7 @@ public class Cart : BaseEntity
 
     #endregion
 }
+
 
 public enum CartState
 {

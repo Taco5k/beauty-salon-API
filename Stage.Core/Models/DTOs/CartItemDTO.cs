@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Newtonsoft.Json;
 
 namespace Stage.Core.Models.DTOs;
 
@@ -32,7 +34,12 @@ public class CartItemFormDTO : BaseFormDTO
     [Required]
     [Range(1, 500)]
     public int Quantity { get; set; }
+}
 
-    [Required]
-    public DiscountFormDTO Discount { get; set; } = new DiscountFormDTO();
+public class CartItemDiscountForm
+{
+    [JsonIgnore]
+    [BindNever]
+    public Guid Id { get; set; }
+    public DiscountFormDTO Discount { get; set; }
 }
