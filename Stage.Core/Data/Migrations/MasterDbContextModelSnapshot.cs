@@ -664,6 +664,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<float?>("Duration")
                         .HasColumnType("real");
 
+                    b.Property<string>("FrappeId")
+                        .HasColumnType("text");
+
                     b.Property<string>("Img")
                         .HasColumnType("text");
 
