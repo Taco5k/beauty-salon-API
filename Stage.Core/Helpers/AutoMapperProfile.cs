@@ -137,6 +137,12 @@ public class AutoMapperProfile : Profile
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
+        CreateMap<Item, ItemDTOFrappe>()
+            .ForMember(dest => dest.ItemCode, opt => opt.MapFrom(src =>
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.ItemName, opt => opt.MapFrom(src => src.Name))
+            .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description))
+            .ForMember(dest => dest.StandardRate, opt => opt.MapFrom(src => src.Price));
         CreateMap<ItemFormDTO, Item>()
             .ForMember(
                 dest => dest.EmployeesGroups,

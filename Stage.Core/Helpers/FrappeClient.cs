@@ -84,4 +84,32 @@ public static class FrappeClient
             ErrResponseThrower.InternalServerErr("Failed to sync with the erp system");
         }
     }
+    public static async Task PostItem(ItemDTOFrappe frappeItem)
+    {
+        try
+        {
+            var url = $"{_baseUrl}/api/resource/Item";
+
+            var jsonContent = JsonSerializer.Serialize(frappeItem, _jsonOptions);
+            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+            var response = await _client.PostAsync(url, content); // Use POST for new customers
+
+            if (!response.IsSuccessStatusCode)
+            {
+                // Handle existing customers with PUT if already exists
+                var customerId = frappeItem.ItemName.Replace(" ", "%20");
+                var updateUrl = $"{url}/{customerId}";
+                var updateResponse = await _client.PutAsync(updateUrl, content);
+
+                updateResponse.EnsureSuccessStatusCode();
+            }
+
+            response.EnsureSuccessStatusCode();
+        }
+        catch (Exception ex)
+        {
+            ErrResponseThrower.InternalServerErr("Failed to sync with the erp system");
+        }
+    }
 }
