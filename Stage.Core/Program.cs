@@ -37,6 +37,11 @@ FirebaseApp.Create(new AppOptions()
 #region App Builder
 var builder = WebApplication.CreateBuilder(args);
 ConfigProvider.config = builder.Configuration;
+FrappeClient.Init(
+    builder.Configuration.GetSection("Frappe:BaseUrl").Get<string>(),
+    builder.Configuration.GetSection("Frappe:Key").Get<string>(),
+    builder.Configuration.GetSection("Frappe:Secret").Get<string>()
+    );
 
 builder.Services.AddDbContext<MasterDbContext>(opt =>
 {

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
+using Stage.Core.Helpers;
 using Stage.Core.Null;
 
 namespace Stage.Core.Controllers;
@@ -17,6 +18,13 @@ public class DummyController : BaseController
     public DummyController(MasterDbContext context)
     {
         _context = context;
+    }
+
+    [HttpPost("test-erp-token")]
+    public async Task<IActionResult> Test()
+    {
+        await FrappeClient.TestToken();
+        return Ok();
     }
 
     [HttpKhalid]
