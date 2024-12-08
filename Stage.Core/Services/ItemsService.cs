@@ -82,7 +82,7 @@ public class ItemsService : BaseService, IItemsService
 	    await item.EnsureFinalPriceIsValid();
 	    
 	    await _context.Items.AddAsync(item);
-	    await FrappeClient.PostItem(_mapper.Map<ItemDTOFrappe>(item));
+	    //await FrappeClient.PostItem(_mapper.Map<ItemDTOFrappe>(item)); TODO-IMPLEMENT
 	    await _context.SaveChangesAsync();
 
 	    var dto = await _context.GetById<Item, ItemDTO>(item.Id);

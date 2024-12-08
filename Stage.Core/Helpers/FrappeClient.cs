@@ -56,60 +56,47 @@ public static class FrappeClient
         }
     }
 
-    public static async Task PostCustomer(CustomerDTOFrappe frappeCustomer)
+    public static async Task<string> Sync(object frappeForm, string frappeResourceName, string? id = null)
     {
         try
         {
-            var url = $"{_baseUrl}/api/resource/Customer";
+            var url = $"{_baseUrl}/api/resource/{frappeResourceName}";
+            if (!string.IsNullOrEmpty(id))
+            {
+                // Append the ID for PUT requests
+                url = $"{url}/{id}";
+            }
 
-            var jsonContent = JsonSerializer.Serialize(frappeCustomer, _jsonOptions);
+            var jsonContent = JsonSerializer.Serialize(frappeForm, _jsonOptions);
             var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-            var response = await _client.PostAsync(url, content); // Use POST for new customers
+            HttpResponseMessage response;
 
-            if (!response.IsSuccessStatusCode)
+            if (string.IsNullOrEmpty(id))
             {
-                // Handle existing customers with PUT if already exists
-                var customerId = frappeCustomer.CustomerName.Replace(" ", "%20");
-                var updateUrl = $"{url}/{customerId}";
-                var updateResponse = await _client.PutAsync(updateUrl, content);
-
-                updateResponse.EnsureSuccessStatusCode();
+                // POST for creating new resource
+                response = await _client.PostAsync(url, content);
+            }
+            else
+            {
+                // PUT for updating existing resource
+                response = await _client.PutAsync(url, content);
             }
 
             response.EnsureSuccessStatusCode();
+
+            // Parse the response to extract the "name" field
+            var responseString = await response.Content.ReadAsStringAsync();
+            var responseJson = JsonSerializer.Deserialize<JsonElement>(responseString);
+            var doctypeId = responseJson.GetProperty("data").GetProperty("name").GetString();
+
+            return doctypeId; // Return the Doctype ID
         }
         catch (Exception ex)
         {
-            ErrResponseThrower.InternalServerErr("Failed to sync with the erp system");
+            ErrResponseThrower.InternalServerErr("Failed to sync with the ERP system");
+            throw;
         }
     }
-    public static async Task PostItem(ItemDTOFrappe frappeItem)
-    {
-        try
-        {
-            var url = $"{_baseUrl}/api/resource/Item";
 
-            var jsonContent = JsonSerializer.Serialize(frappeItem, _jsonOptions);
-            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-            var response = await _client.PostAsync(url, content); // Use POST for new customers
-
-            if (!response.IsSuccessStatusCode)
-            {
-                // Handle existing customers with PUT if already exists
-                var customerId = frappeItem.ItemName.Replace(" ", "%20");
-                var updateUrl = $"{url}/{customerId}";
-                var updateResponse = await _client.PutAsync(updateUrl, content);
-
-                updateResponse.EnsureSuccessStatusCode();
-            }
-
-            response.EnsureSuccessStatusCode();
-        }
-        catch (Exception ex)
-        {
-            ErrResponseThrower.InternalServerErr("Failed to sync with the erp system");
-        }
-    }
 }
