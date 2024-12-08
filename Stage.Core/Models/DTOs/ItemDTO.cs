@@ -37,6 +37,8 @@ public class ItemDTO : BaseDTO
     public string? Serial { get; set; }
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
+
+    public List<Guid>? EmployeesGroupsIds { get; set; }
     #endregion
 } 
 

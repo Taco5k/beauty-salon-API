@@ -28,6 +28,8 @@ public class EmployeeDTO : BaseDTO
 
     #region Manual
     public string? Serial { get; set; }
+
+    public List<Guid>? GroupsIds { get; set; }
     #endregion
 }
 public class EmployeeDTOSimplified

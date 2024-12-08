@@ -131,7 +131,9 @@ public class AutoMapperProfile : Profile
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
-            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
+            .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()))
+            .ForMember(dest => dest.EmployeesGroupsIds,
+                opt => opt.MapFrom(src => src.EmployeesGroups.Select(e => e.Id).ToList()));
         CreateMap<Item, ItemDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))
@@ -171,10 +173,11 @@ public class AutoMapperProfile : Profile
         CreateMap<ReservationFormDTO, Reservation>();
         CreateMap<ReservationUpdateDTO,Reservation>()
             .IgnoreNullAndEmptyGuids();
-        
-        CreateMap<Employee,EmployeeDTO>()
+
+        CreateMap<Employee, EmployeeDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5, '0')));
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.GroupsIds, opt => opt.MapFrom(src => src.Groups.Select(e => e.Id).ToList()));
         CreateMap<Employee,EmployeeDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
