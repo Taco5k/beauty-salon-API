@@ -85,6 +85,7 @@ public class CustomersService : BaseService, ICustomersService
 
 		var customer = _mapper.Map<Customer>(form, opt => opt.Items["DbContext"] = _context);
 		await _context.AddAsync(customer);
+		await FrappeClient.PostCustomer(_mapper.Map<CustomerDTOFrappe>(customer));
 		await _context.SaveChangesAsync();
 
 		customer.Qr = await QrGenerator.GenAndSaveQr(customer.Id.ToString());

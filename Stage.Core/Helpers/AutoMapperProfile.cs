@@ -215,6 +215,13 @@ public class AutoMapperProfile : Profile
                 src.Carts.Where(c => c.State == CartState.PROCESSING).Sum(c => (c.PriceTotal ?? 0) - (c.PricePaid ?? 0))
             ));
         CreateMap<Customer,CustomerDTOSimplified>();
+        CreateMap<Customer, CustomerDTOFrappe>()
+            .ForMember(dest => dest.CustomerName, opt => opt.MapFrom(
+                src => src.Name))
+            .ForMember(dest => dest.Email, opt => opt.MapFrom(
+                src => src.Email))
+            .ForMember(dest => dest.Phone, opt => opt.MapFrom(
+                src => src.Phone));
         CreateMap<CustomerFormDTO,Customer>()
             .ForMember(
                 dest => dest.Tags,

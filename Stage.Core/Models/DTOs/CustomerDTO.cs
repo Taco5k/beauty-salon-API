@@ -68,7 +68,17 @@ public class CustomerDTOSimplified
     public DateTime? Birthdate { get; set; }
 
     public List<CustomerTagDTOSimplified> Tags { get; set; }
-} 
+}
+
+public class CustomerDTOFrappe
+{
+    public string CustomerName { get; set; } // Map from Name
+    public string CustomerType { get; set; } = "Individual"; // Default value
+    public string CustomerGroup { get; set; } = "All Customer Groups"; // Default value
+    public string Territory { get; set; } = "All Territories"; // Default value
+    public string Email { get; set; } // Map from Email
+    public string Phone { get; set; } // Map from Phone
+}
 
 public class CustomerFormDTO : BaseFormDTO
 {
