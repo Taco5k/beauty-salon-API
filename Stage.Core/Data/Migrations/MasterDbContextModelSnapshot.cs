@@ -268,6 +268,9 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
+                    b.Property<string>("FrappeId")
+                        .HasColumnType("text");
+
                     b.Property<int?>("Gender")
                         .HasColumnType("integer");
 
