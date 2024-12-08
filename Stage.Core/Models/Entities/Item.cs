@@ -21,6 +21,8 @@ public class Item : BaseEntity
     #endregion
     
     #region Functional
+    public string? FrappeId { get; set; }
+    
     public long Serial { get; set; }
     
     public CreationType? CreationType { get; set; }

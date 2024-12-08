@@ -82,7 +82,7 @@ public class ItemsService : BaseService, IItemsService
 	    await item.EnsureFinalPriceIsValid();
 	    
 	    await _context.Items.AddAsync(item);
-	    //await FrappeClient.PostItem(_mapper.Map<ItemDTOFrappe>(item)); TODO-IMPLEMENT
+	    item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
 	    await _context.SaveChangesAsync();
 
 	    var dto = await _context.GetById<Item, ItemDTO>(item.Id);
@@ -105,6 +105,11 @@ public class ItemsService : BaseService, IItemsService
 		item.Serial = await _context.GetNextItemSerial();
 		await item.EnsureFinalPriceIsValid();
 	    _context.Update(item);
+	    item.FrappeId = await FrappeClient.Sync(
+		    _mapper.Map<ItemDTOFrappe>(item),
+		    "Item",
+		    item.FrappeId
+	    );
 	    await _context.SaveChangesAsync();
 	}
 	
