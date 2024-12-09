@@ -53,6 +53,20 @@ public class CartDTOSimplified
     #endregion
 }
 
+public class CartDTOFrappeInvoice
+{
+    public string CustomerId { get; set; } // The Frappe Customer ID
+    public List<CartDTOFrappeInvoiceItem> Items { get; set; } = new List<CartDTOFrappeInvoiceItem>(); // List of items
+}
+
+public class CartDTOFrappeInvoiceItem
+{
+    public string ItemCode { get; set; } // Frappe Item ID
+    public int Qty { get; set; } // Quantity of the item
+    public decimal Rate { get; set; } // Price per unit
+}
+
+
 public class CartFormDTO : BaseFormDTO
 {
     [BindNever] [JsonIgnore] public DiscountFormDTO Discount { get; set; } = new DiscountFormDTO();

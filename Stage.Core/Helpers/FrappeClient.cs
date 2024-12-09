@@ -98,4 +98,30 @@ public static class FrappeClient
             throw;
         }
     }
+
+    public static async Task PostInvoice(CartDTOFrappeInvoice frappeForm)
+    {
+        try
+        {
+            //var url = $"{_baseUrl}/api/resource/Sales Invoice"; // Endpoint for Sales Invoice
+            var url = $"{_baseUrl}/api/method/super.super.api.create_invoice"; // Endpoint for Sales Invoice
+
+            // Serialize the invoice DTO
+            var jsonContent = JsonSerializer.Serialize(frappeForm, _jsonOptions);
+            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+            // Send the POST request
+            var response = await new HttpClient().PostAsync(url, content);
+
+            // Ensure the request was successful
+            response.EnsureSuccessStatusCode();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error creating invoice: {ex.Message}");
+            ErrResponseThrower.InternalServerErr("Failed to create the invoice in Frappe");
+            throw;
+        }
+    }
+
 }

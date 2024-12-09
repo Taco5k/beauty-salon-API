@@ -178,6 +178,7 @@ public class CartsService : BaseService, ICartsService
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
 				.ThenInclude(e => e.Discount)
+				.Include(e => e.Customer)
 			);
 
 		if (actionForm.Action == CartAction.CLOSE)
@@ -202,6 +203,7 @@ public class CartsService : BaseService, ICartsService
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
 
+			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
 		}

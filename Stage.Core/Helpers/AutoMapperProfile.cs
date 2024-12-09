@@ -92,6 +92,14 @@ public class AutoMapperProfile : Profile
                 src => src.GetOriginalPrice()))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
                 src => src.GetFinalPrice()));
+        CreateMap<CartItem, CartDTOFrappeInvoiceItem>()
+            .ForMember(dest => dest.Qty, opt => opt.MapFrom(src => src.Quantity))
+            .ForMember(dest => dest.ItemCode,
+                opt => opt.MapFrom(src => src.Item.Serial.ToString().PadLeft(5, '0'))) // Use ItemCode for Frappe
+            .ForMember(dest => dest.Rate, opt => opt.MapFrom(src => src.GetOriginalPrice()));
+        CreateMap<Cart, CartDTOFrappeInvoice>()
+            .ForMember(dest => dest.CustomerId, opt => opt.MapFrom(src => src.Customer.FrappeId))
+            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.Items));
         CreateMap<Cart, CartDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));

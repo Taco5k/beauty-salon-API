@@ -154,9 +154,9 @@ using (var scope = app.Services.CreateScope())
     await seeder.SeedDep("dep@example.com");
     #endregion
 
-    await seeder.SeedDummyCustomers();
+    //await seeder.SeedDummyCustomers();
     await seeder.SeedDummyEmployees();
-    await seeder.SeedDummyItems();
+    //await seeder.SeedDummyItems();
     await seeder.SeedGovernoratesAndCities();
     if (app.Environment.IsDevelopment())
     {
