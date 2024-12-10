@@ -88,6 +88,13 @@ public class ItemDTOFrappe
     public string StockUOM { get; set; } = "Nos"; // Default value
 }
 
+public class ItemPriceDTOFrappe
+{
+    public string PriceList { get; set; } = "Stage";
+    public string ItemCode { get; set; } // Map from Name
+    public string PriceListRate { get; set; } // Optional
+}
+
 public class ItemFormDTO : BaseFormDTO
 {
     [JsonIgnore]
