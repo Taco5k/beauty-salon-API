@@ -84,7 +84,7 @@ public class ItemDTOFrappe
     public string ItemName { get; set; } // Map from Name
     public string Description { get; set; } // Optional
     public decimal StandardRate { get; set; } // Map from Price
-    public string ItemGroup { get; set; } = "All Item Groups"; // Default value
+    public string ItemGroup { get; set; } = "Stage"; // Default value
     public string StockUOM { get; set; } = "Nos"; // Default value
 }
 
