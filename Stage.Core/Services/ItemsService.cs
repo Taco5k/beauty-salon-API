@@ -83,6 +83,7 @@ public class ItemsService : BaseService, IItemsService
 	    
 	    await _context.Items.AddAsync(item);
 	    item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
+	    await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
 	    await _context.SaveChangesAsync();
 
 	    var dto = await _context.GetById<Item, ItemDTO>(item.Id);

@@ -96,7 +96,8 @@ public class AutoMapperProfile : Profile
             .ForMember(dest => dest.Qty, opt => opt.MapFrom(src => src.Quantity))
             .ForMember(dest => dest.ItemCode,
                 opt => opt.MapFrom(src => src.Item.Serial.ToString().PadLeft(5, '0'))) // Use ItemCode for Frappe
-            .ForMember(dest => dest.Rate, opt => opt.MapFrom(src => src.GetOriginalPrice()));
+            .ForMember(dest => dest.Rate, opt => opt.MapFrom(src => src.GetFinalPrice() / src.Quantity));
+            
         CreateMap<Cart, CartDTOFrappeInvoice>()
             .ForMember(dest => dest.CustomerId, opt => opt.MapFrom(src => src.Customer.FrappeId))
             .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.Items));
@@ -147,6 +148,9 @@ public class AutoMapperProfile : Profile
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(src => src.Price))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(src => src.GetFinalPrice()));
+        CreateMap<Item, ItemPriceDTOFrappe>()
+            .ForMember(dest => dest.ItemCode, opt => opt.MapFrom(src => src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.PriceListRate, opt => opt.MapFrom(src => src.Price));
         CreateMap<Item, ItemDTOFrappe>()
             .ForMember(dest => dest.ItemCode, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))

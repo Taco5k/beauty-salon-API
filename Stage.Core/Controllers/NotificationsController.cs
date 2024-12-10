@@ -73,6 +73,7 @@ public class NotificationsController : BaseController
         return Ok(await _notificationsService.GetAll(filter));
     }
     
+    
     /// <summary>
     /// Returns the counr of your unseen notifications
     /// </summary>
