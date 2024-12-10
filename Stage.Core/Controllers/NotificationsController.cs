@@ -59,6 +59,11 @@ public class NotificationsController : BaseController
     /// - Sent to: `Super Admin` `Admin`.
     /// - helperIdType: `CART = 10`.
     /// - Invoked when: converting a cart state to `INVOICE` while the carts customer already has unpaid invoices
+    /// 
+    /// NEW_CLOSED_CART = 14:
+    /// - Sent to: `Rec` .
+    /// - helperIdType: `CART = 10`.
+    /// - Invoked when: converting a cart to state `CLOSED`.
     /// </remarks>
     [Authorize]
     [HttpGet]

@@ -10,6 +10,8 @@ public interface IHelperNotifications
 {
     Task Send_Dummy();
 
+    Task Send_NewClosedCart(Guid cartid);
+    
     Task Send_NewInvoice(Guid cartId);
     Task Send_NewSuspiciousInvoice(Guid cartId);
 }
@@ -42,6 +44,35 @@ public class HelperNotifications : IHelperNotifications
             .ToListAsync());
 
         await _notificationsService.Send(notificationForm);
+    }
+
+    public async Task Send_NewClosedCart(Guid cartId)
+    {
+        var msgData = await _context.Carts
+            .Where(e => e.Id == cartId)
+            .Select(e => new
+            {
+                serial = e.Serial,
+                customerName = e.Customer.Name
+            })
+            .FirstOrDefaultAsync();
+
+        var form = new NotificationForm()
+        {
+            ActorId = _httpContextAccessor.HttpContext.GetCurUserId(),
+            NotifiersIds = await _context.Users
+                .Where(e => !e.IsDeleted)
+                .Where(e => e.Role == StaticRole.REC)
+                .Select(e => e.Id).ToListAsync(),
+
+            Type = NotificationType.NEW_CLOSED_CART,
+            Tags = [NotificationTag.CART],
+            HelperIdType = NotificationHelperIdType.CART,
+
+            Title = "There's a new closed cart",
+            Content = $"Cart #{msgData.serial} for {msgData.customerName}"
+        };
+        await _notificationsService.Send(form);
     }
 
     public async Task Send_NewInvoice(Guid cartId)

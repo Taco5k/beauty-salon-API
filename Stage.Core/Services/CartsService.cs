@@ -190,6 +190,8 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("Cart is empty, please add at least one item");
 
 			cart.State = CartState.CLOSED;
+
+			await _helperNotifications.Send_NewClosedCart(cart.Id);
 		}
 		else if (actionForm.Action == CartAction.SET_TO_INVOICE)
 		{

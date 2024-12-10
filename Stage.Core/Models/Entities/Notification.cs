@@ -38,6 +38,7 @@ public enum NotificationType
     
     NEW_INVOICE = 10,
     NEW_INVOICE_SUSPICIOUS = 12,
+    NEW_CLOSED_CART = 14,
         
     DUMMY = 69
 }
