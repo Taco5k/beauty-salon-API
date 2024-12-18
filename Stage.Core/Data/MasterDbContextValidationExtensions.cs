@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
 

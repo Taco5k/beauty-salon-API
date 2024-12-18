@@ -10,6 +10,9 @@ public class ItemCategoryDTO : BaseDTO
 {
     #region Auto
     public UserDTOSimplified? Creator { get; set; }
+    public ItemCategoryDTOSimplified? Parent { get; set; }
+
+    public int? Depth { get; set; }
     
     public string? Name { get; set; }
     
@@ -33,9 +36,16 @@ public class ItemCategoryDTOSimplified
 
 public class ItemCategoryFormDTO : BaseFormDTO
 {
+    #region Internal
     [JsonIgnore]
     [BindNever]
     public Guid? CreatorId { get; set; }
+
+    [JsonIgnore] [BindNever] public int? Depth { get; set; } = 0;
+    #endregion
+
+    #region External
+    public Guid? ParentId { get; set; }
     
     [Required]
     [StringLength(128,MinimumLength = 2)]
@@ -45,6 +55,7 @@ public class ItemCategoryFormDTO : BaseFormDTO
     public string? ColorHex { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    #endregion
 }
 
 public class ItemCategoryUpdateDTO : BaseUpdateDTO
@@ -60,6 +71,9 @@ public class ItemCategoryUpdateDTO : BaseUpdateDTO
 
 public class ItemCategoryFilter : BaseFilter
 {
+    public Guid? ParentId { get; set; }
+    public int? Depth { get; set; }
+    
     public string? Name { get; set; }
 
     public bool? IsRoot { get; set; }

@@ -27,6 +27,9 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 		var itemCategories = await _context.ItemCategories
 			.WhereBaseFilter(filter)
 			
+			.Where(e => filter.ParentId == null || e.ParentId == filter.ParentId)
+			.Where(e => filter.Depth == null || e.Depth == filter.Depth)
+			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			
 			.Where(e => filter.BelongsTo == null || e.BelongsTo == filter.BelongsTo)
@@ -46,6 +49,12 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 
 	public async Task<Response<ItemCategoryDTO>> Create(ItemCategoryFormDTO form)
 	{
+		if (form.ParentId != null)
+		{
+			var parent = await _context.GetByIdOrException<ItemCategory>(form.ParentId.Value, "Parent category not found");
+			form.Depth = parent.Depth + 1;
+		}
+		
 	    var dto = await _context.CreateWithMapper<ItemCategory,ItemCategoryDTO>(form, _mapper);
 
 		return new Response<ItemCategoryDTO>(dto, null, 200);

@@ -9,9 +9,14 @@ public class ItemCategory : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public User? Creator { get; set; }
     public Guid? CreatorId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.Cascade)]
+    public ItemCategory? Parent { get; set; }
+    public Guid? ParentId { get; set; }
     #endregion
     
     #region Functional
+    public int Depth { get; set; }
     #endregion
     
     #region Non-Functional
