@@ -856,6 +856,9 @@ namespace Stage.Core.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("text[]");
 
+                    b.Property<int?>("Referral")
+                        .HasColumnType("integer");
+
                     b.Property<long>("Serial")
                         .HasColumnType("bigint");
 

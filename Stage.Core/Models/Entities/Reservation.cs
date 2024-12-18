@@ -37,6 +37,8 @@ public class Reservation : BaseEntity
     [MaxLength(32)] public List<string> Notes { get; set; } = new List<string>();
 
     public bool? IsWedding { get; set; }
+
+    public ReservationReferral? Referral { get; set; }
     #endregion
 
     #region Many-To-N
@@ -54,4 +56,9 @@ public enum ReservationState
     
     DONE = 100,
     CANCELED = 102
+}
+
+public enum ReservationReferral
+{
+    DUMMY = 69
 }

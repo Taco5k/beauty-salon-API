@@ -55,6 +55,8 @@ public class ReservationsService : BaseService, IReservationsService
 			
 			.Where(e => filter.IsWedding == null || e.IsWedding == filter.IsWedding)
 			
+			.Where(e => filter.Referral == null || e.Referral == filter.Referral)
+			
 			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
 			.ThenBy(e => filter.SortByEnd ? e.DateEnd : DateTime.MinValue)
 

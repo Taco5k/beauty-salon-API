@@ -24,6 +24,8 @@ public class ReservationDTO : BaseDTO
     public List<string>? Notes { get; set; }
     
     public bool? IsWedding { get; set; }
+
+    public ReservationReferral? Referral { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
 
@@ -90,6 +92,8 @@ public class ReservationFormDTO : BaseFormDTO
     public List<string>? Notes { get; set; }
     
     public bool? IsWedding { get; set; }
+    
+    public ReservationReferral? Referral { get; set; }
     #endregion
 }
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
@@ -172,6 +176,8 @@ public class ReservationFilter : BaseFilter
     public DateTime? MaxDateEnd { get; set; }
     
     public bool? IsWedding { get; set; }
+    
+    public ReservationReferral? Referral { get; set; }
 
     #region Sorting
     public bool SortByStartDate { get; set; }
