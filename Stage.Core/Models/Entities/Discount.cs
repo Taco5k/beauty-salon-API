@@ -19,7 +19,7 @@ public class Discount : BaseEntity
     #region Helper Methods
 
     public decimal Calculate(decimal originalPrice) =>
-        originalPrice * (1 - Percentage) - Amount;
+        (Amount == 0 ? originalPrice : Amount) * (1 - Percentage);
 
     #endregion
 }
