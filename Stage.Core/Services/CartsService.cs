@@ -1,12 +1,10 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Microsoft.AspNetCore.Components.Web;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Data;
 using Stage.Core.Extensions;
 using Stage.Core.Helpers;
-using Stage.Core.Models.DTOs;
 using Stage.Core.Models.Entities;
 using Stage.Core.Services.Notifications;
 
@@ -16,6 +14,7 @@ public interface ICartsService
 {
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
+	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
 	Task<Response<CartDTO>> Create(CartFormDTO form);
 	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
@@ -98,6 +97,15 @@ public class CartsService : BaseService, ICartsService
 		return new Response<CartDTO>(dto, null, 200);
 	}
 
+	public async Task<Response<CartDTO>> GetByCustomerId(Guid customerId)
+	{
+		await _context.EnsureEntityExists<Customer>(customerId);
+		return new Response<CartDTO>(
+			await Cart.GetCustomerCartDTO(_context, _mapper, customerId),
+			null,
+			200);
+	}
+
 	public async Task<Response<CartDTO>> Create(CartFormDTO form)
 	{
 		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
@@ -107,7 +115,7 @@ public class CartsService : BaseService, ICartsService
 			form.CustomerId = newCustomer.Data.Id;
 		}
 
-		form.Serial = await _context.GetNextItemSerial();
+		form.Serial = await _context.GetNextCartSerial();
 
 		var dto = await _context.CreateWithMapper<Cart, CartDTO>(form, _mapper);
 		return new Response<CartDTO>(dto, null, 200);
@@ -115,23 +123,24 @@ public class CartsService : BaseService, ICartsService
 
 	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
+		await _context.EnsureEntityExists<Customer>(update.CustomerId, "Customer not found");
+		
 		var oldItemsIds = update.Items
 			.Where(e => e.Id != null)
 			.Select(e => e.Id).ToList();
 		
 		#region Validations
-		var cart = await _context.GetByIdOrException<Cart>(update.Id,
-			includes: e => e
-				.Include(e => e.Discount)
-				.Include(e => e.Items)
-				.ThenInclude(e => e.Discount),
-			"Cart not found");
+		//var cart = await _context.GetByIdOrException<Cart>(update.Id,
+		//	includes: e => e
+		//		.Include(e => e.Discount)
+		//		.Include(e => e.Items)
+		//		.ThenInclude(e => e.Discount),
+		//	"Cart not found");
+		var cart = await Cart.GetCustomerCart(_context, update.CustomerId);
+		update.Id = cart.Id;
 		
 		if (cart.State != CartState.PROCESSING)
 			ErrResponseThrower.BadRequest("You can only modify the items of a cart of state Processing");
-		
-		if (!cart.IsValidToRemoveOrAddItems() && update.IsRequestingToRemoveOrAddItems)
-			ErrResponseThrower.BadRequest("This cart is invalid to add and remove items");
 
 		foreach (var cartItemForm in update.Items.ToList())
 		{
@@ -140,7 +149,6 @@ public class CartsService : BaseService, ICartsService
 			await _context.EnsureCartItemBelongsToThisCart(cartItemForm.Id, update.Id);
 
 			if (
-				cart.IsValidToRemoveOrAddItems() &&
 				cartItemForm.Id != null)
 			{
 				var cartItem = await _context.CartItems
@@ -181,22 +189,10 @@ public class CartsService : BaseService, ICartsService
 				.Include(e => e.Customer)
 			);
 
-		if (actionForm.Action == CartAction.CLOSE)
+		if (actionForm.Action == CartAction.SET_TO_INVOICE)
 		{
 			if (cart.State != CartState.PROCESSING)
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
-			
-			if (!cart.Items.Any())
-				ErrResponseThrower.BadRequest("Cart is empty, please add at least one item");
-
-			cart.State = CartState.CLOSED;
-
-			await _helperNotifications.Send_NewClosedCart(cart.Id);
-		}
-		else if (actionForm.Action == CartAction.SET_TO_INVOICE)
-		{
-			if (cart.State != CartState.CLOSED)
-				ErrResponseThrower.BadRequest("This cart is not of state closed");
 			
 			cart.State = CartState.INVOICE;
 			if (actionForm.Discount != null)

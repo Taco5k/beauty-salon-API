@@ -80,6 +80,10 @@ public class CartFormDTO : BaseFormDTO
 }
 public class CartUpdateDTO : BaseUpdateDTO
 {
+    [JsonIgnore]
+    [BindNever]
+    public Guid CustomerId { get; set; }
+    
     [BindNever] [JsonIgnore] public DiscountUpdateDTO? Discount { get; set; } = new DiscountUpdateDTO();
     public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
 
@@ -147,7 +151,6 @@ public class CartActionFormValidator : AbstractValidator<CartActionForm>
 
 public enum CartAction
 {
-    CLOSE = 0,
     SET_TO_INVOICE = 1,
     PAY = 2
 }

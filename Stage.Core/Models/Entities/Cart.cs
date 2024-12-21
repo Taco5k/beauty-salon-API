@@ -1,4 +1,7 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
+using Stage.Core.Data;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
 
@@ -50,11 +53,64 @@ public class Cart : BaseEntity
             State = CartState.COMPLETED;
     }
 
-    public bool IsValidToRemoveOrAddItems() =>
-        State is CartState.PROCESSING or CartState.CLOSED;
-    
-    public bool IsValidToModifyCartItemsIds() =>
-        State is CartState.PROCESSING or CartState.CLOSED;
+    public static async Task<Cart> GetCustomerCart(MasterDbContext _context, Guid customerId)
+    {
+        var cart = await _context.Carts
+            .Where(e => e.CustomerId == customerId)
+            .Where(e => e.State == CartState.PROCESSING)
+            .FirstOrDefaultAsync();
+        if (cart == null)
+        {
+            cart = new Cart()
+            {
+                CustomerId = customerId,
+                Discount = new Discount(),
+                Serial = await _context.GetNextCartSerial()
+            };
+            await _context.AddAsync(cart);
+            await _context.SaveChangesAsync();
+        }
+
+        var ret = await _context.Carts
+            .Include(e => e.Discount)
+            .Include(e => e.Items)
+            .ThenInclude(e => e.Item)
+            .ThenInclude(e => e.Discount)
+            .Include(e => e.Customer)
+            .FirstOrDefaultAsync();
+
+        return ret;
+    }
+
+    public static async Task<CartDTO> GetCustomerCartDTO(MasterDbContext _context, IMapper _mapper, Guid customerId)
+    {
+        var cart = await _context.Carts
+            .Where(e => e.CustomerId == customerId)
+            .Where(e => e.State == CartState.PROCESSING)
+            .FirstOrDefaultAsync();
+        if (cart == null)
+        {
+            cart = new Cart()
+            {
+                CustomerId = customerId,
+                Discount = new Discount(),
+                Serial = await _context.GetNextCartSerial()
+            };
+            await _context.AddAsync(cart);
+            await _context.SaveChangesAsync();
+        }
+
+        var ret = await _context.Carts
+            .Include(e => e.Discount)
+            .Include(e => e.Items)
+            .ThenInclude(e => e.Item)
+            .ThenInclude(e => e.Discount)
+            .Include(e => e.Customer)
+            .ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
+            .FirstOrDefaultAsync();
+
+        return ret;
+    }
 
     #endregion
 }
@@ -64,7 +120,6 @@ public enum CartState
 {
     PENDING = 0,
     PROCESSING = 2,
-    CLOSED = 3,
     
     INVOICE = 4,
     
