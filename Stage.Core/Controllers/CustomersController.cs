@@ -17,10 +17,12 @@ namespace Stage.Core.Controllers;
 public class CustomersController : BaseController
 {
 	private readonly ICustomersService _customersService;
+	private readonly ICartsService _cartsService;
 
-	public CustomersController(ICustomersService customersService)
+	public CustomersController(ICustomersService customersService, ICartsService cartsService)
 	{
 		_customersService = customersService;
+		_cartsService = cartsService;
 	}
 	
 	#region CRUDs
@@ -182,6 +184,60 @@ public class CustomersController : BaseController
 	{
 		filter.CustomerId = id;
 		return Ok(await _customersService.GetCustomerWalletLogs(filter));
+	}
+	#endregion
+
+	#region Cart
+
+	/// <summary>
+	/// Retrieves the customer's active cart
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	///
+    /// Enums
+    /// ---
+    /// State
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
+    /// - CANCELED = 12
+	/// </remarks>
+	[Authorize]
+	[HttpGet("{id}/cart")]
+	public async Task<ActionResult<Response<CartDTO>>> GetCustomerCart(Guid id) =>
+		Ok(await _cartsService.GetByCustomerId(id));
+	
+    /// <summary>
+    /// Updates a customer's cart
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Super Admin` `Admin` `Dep` `Rec`
+    ///
+    /// Notes:
+    /// - To modify existing cart items; pass its `id` in its respected element.
+    /// - To add new cart items; keep `id` null.
+    /// - To remove existing cart items; don't send them in the array.
+    /// - You can't add/remove/ items to a cart of state that isn't `PROCESSING`.
+    /// - You can't modify the item id of a cart of state that isn't `PROCESSING`.
+    ///
+    /// Enums
+    /// ---
+    /// State
+    /// - PENDING = 0
+    /// - PROCESSING = 2
+    /// - INVOICE = 4
+    /// - COMPLETED = 10
+    /// - CANCELED = 12
+    /// </remarks>
+	[Authorize(Roles = "super-admin,admin,dep,rec")]
+	[HttpPut("{id}/cart")]
+	[ProducesResponseType(404)]
+	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
+	{
+		update.CustomerId = id;
+		return Ok(await _cartsService.Update(update));
 	}
 	#endregion
 

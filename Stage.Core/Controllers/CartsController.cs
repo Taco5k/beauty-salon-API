@@ -94,7 +94,7 @@ public class CartsController : BaseController
 		Ok(await _cartsService.GetById(id));
 
     /// <summary>
-    /// Updates an instance determined by its ID
+    /// Updates an instance determined by its customer Id
     /// </summary>
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin` `Dep` `Rec`
@@ -103,25 +103,24 @@ public class CartsController : BaseController
     /// - To modify existing cart items; pass its `id` in its respected element.
     /// - To add new cart items; keep `id` null.
     /// - To remove existing cart items; don't send them in the array.
-    /// - You can't add/remove/ items to a cart of state that isn't `PROCESSING` nor `CLOSED`.
-    /// - You can't modify the item id of a cart of state that isn't `PROCESSING` nor `CLOSED`.
+    /// - You can't add/remove/ items to a cart of state that isn't `PROCESSING`.
+    /// - You can't modify the item id of a cart of state that isn't `PROCESSING`.
     ///
     /// Enums
     /// ---
     /// State
     /// - PENDING = 0
     /// - PROCESSING = 2
-    /// - CLOSED = 3
     /// - INVOICE = 4
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin,dep,rec")]
-	[HttpPut("{id}")]
+	[HttpPut("{customerId}")]
 	[ProducesResponseType(404)]
-	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
+	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid customerId)
 	{
-		update.Id = id;
+		update.CustomerId = customerId;
 		return Ok(await _cartsService.Update(update));
 	}
 	#endregion
