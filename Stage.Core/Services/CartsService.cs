@@ -72,6 +72,12 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => filter.MinDiscountAmount == null || e.Discount.Amount >= filter.MinDiscountAmount)
 			.Where(e => filter.MaxDiscountAmount == null || e.Discount.Amount <= filter.MaxDiscountAmount)
 			
+			.Where(e => 
+					(filter.IsEmpty == null) || 
+					(filter.IsEmpty == true && !e.Items.Any()) ||
+					(filter.IsEmpty == false && e.Items.Any())
+						)
+			
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);

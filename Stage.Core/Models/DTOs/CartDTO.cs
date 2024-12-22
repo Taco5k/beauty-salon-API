@@ -119,6 +119,8 @@ public class CartFilter : BaseFilter
     public decimal? MaxDiscountPercentage { get; set; }
     public decimal? MinDiscountAmount { get; set; }
     public decimal? MaxDiscountAmount { get; set; }
+
+    public bool? IsEmpty { get; set; }
 }
 
 public class CartActionForm
