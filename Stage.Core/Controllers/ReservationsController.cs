@@ -40,6 +40,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
     /// </remarks>
 	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
@@ -65,6 +76,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
     /// </remarks>
 	[Authorize]
 	[HttpGet("{id}")]
@@ -93,6 +115,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
 	[HttpPost]
@@ -129,6 +162,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
     /// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
 	[HttpPut("{id}")]
@@ -167,6 +211,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
 	/// </remarks>
 	[Authorize(Roles = "super-admin,rec")]
 	[HttpPost("bulk")]
@@ -200,6 +255,17 @@ public class ReservationsController : BaseController
     /// Belongs To
     /// - CLINIC = 0
     /// - SALON = 2
+    ///
+    /// Referral
+    /// - FACEBOOK = 0
+    /// - INSTAGRAM = 2
+    /// - REC_A = 4
+    /// - REC_B = 6
+    /// - REC_C = 8
+    /// - PHONE_A = 10
+    /// - PHONE_B = 12
+    /// - PHONE_C = 14
+    /// - DUMMY = 69
     ///
     /// Action:
     /// - CANCEL = 0

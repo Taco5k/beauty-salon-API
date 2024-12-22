@@ -60,5 +60,13 @@ public enum ReservationState
 
 public enum ReservationReferral
 {
+    FACEBOOK = 0,
+    INSTAGRAM = 2,
+    REC_A = 4,
+    REC_B = 6,
+    REC_C = 8,
+    PHONE_A = 10,
+    PHONE_B = 12,
+    PHONE_C = 14,
     DUMMY = 69
 }
