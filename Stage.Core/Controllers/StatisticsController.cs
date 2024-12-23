@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
@@ -7,7 +8,7 @@ using Stage.Core.Models.Statistics;
 
 namespace Stage.Core.Controllers;
 
-#if false
+#if true
 /// <summary>
 /// Statistics, graphs, counts of various tables
 /// </summary>
@@ -36,5 +37,36 @@ public class StatisticsController : BaseController
 
         return Ok(new Response<BaseStatisticsDTO<User>>(s, null, 200));
     }
+
+    /// <summary>
+    /// Reservations count over a month each day
+    /// </summary>
+    /// <remarks>
+    /// Required Roles: `Super Admin` `Admin`
+    /// </remarks>
+    [Authorize(Roles = "super-admin,admin")]
+    [HttpGet("reservations")]
+    public async Task<ActionResult<Response<ReservationsStatisticsDTO>>> Reservations(
+        [FromQuery] ReservationsStatisticsFilter filter)
+    {
+        var dto = new ReservationsStatisticsDTO
+        {
+            Counts = new List<int>(new int[31]) // Max days in a month
+        };
+
+        var startOfMonth = new DateTime(filter.Year, filter.Month, 1);
+        var daysInMonth = DateTime.DaysInMonth(filter.Year, filter.Month);
+
+        for (int day = 1; day <= daysInMonth; day++)
+        {
+            var dateToCheck = startOfMonth.AddDays(day - 1);
+
+            dto.Counts[day - 1] = await _context.Reservations
+                .CountAsync(r => r.DateStart.Date == dateToCheck);
+        }
+
+        return Ok(new Response<ReservationsStatisticsDTO>(dto, null, 200));
+    }
+
 }
 #endif
