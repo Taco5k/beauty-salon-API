@@ -77,6 +77,9 @@ public class Cart : BaseEntity
             .ThenInclude(e => e.Item)
             .ThenInclude(e => e.Discount)
             .Include(e => e.Customer)
+            
+            .Where(e => e.CustomerId == customerId)
+            
             .FirstOrDefaultAsync();
 
         return ret;
@@ -106,6 +109,9 @@ public class Cart : BaseEntity
             .ThenInclude(e => e.Item)
             .ThenInclude(e => e.Discount)
             .Include(e => e.Customer)
+            
+            .Where(e => e.CustomerId == customerId)
+            
             .ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
 
