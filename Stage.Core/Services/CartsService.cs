@@ -170,10 +170,19 @@ public class CartsService : BaseService, ICartsService
 		#endregion
 
 		var oldItems = cart.Items.Where(e => oldItemsIds.Contains(e.Id)).ToList();
+		foreach (var oldItem in oldItems)
+		{
+			var discountForm = update.Items
+				.FirstOrDefault(item => item.Id == oldItem.Id)?.Discount;
+
+			if (discountForm != null)
+			{
+				_mapper.Map(discountForm, oldItem.Discount);
+			}
+		}
 		var newItems = _mapper.Map<List<CartItem>>(update.Items).ToList();
 		var items = oldItems.Concat(newItems).ToList();
 		cart.Items = items;
-		//_mapper.Map(update, cart);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
 

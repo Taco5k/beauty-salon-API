@@ -34,6 +34,8 @@ public class CartItemFormDTO : BaseFormDTO
     [Required]
     [Range(1, 500)]
     public int Quantity { get; set; }
+
+    public DiscountUpdateDTO? Discount { get; set; }
 }
 
 public class CartItemDiscountForm
