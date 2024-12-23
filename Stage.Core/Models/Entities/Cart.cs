@@ -104,14 +104,16 @@ public class Cart : BaseEntity
         }
 
         var ret = await _context.Carts
+                
+            .Where(e => e.CustomerId == customerId)
+            
             .Include(e => e.Discount)
             .Include(e => e.Items)
             .ThenInclude(e => e.Item)
             .ThenInclude(e => e.Discount)
             .Include(e => e.Customer)
-            
-            .Where(e => e.CustomerId == customerId)
-            
+	        .Include(e => e.Items)
+	        .ThenInclude(e => e.Discount)
             .ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
 
