@@ -105,7 +105,7 @@ public class Cart : BaseEntity
 
         var ret = await _context.Carts
                 
-            .Where(e => e.CustomerId == customerId)
+            .Where(e => e.Id == cart.Id)
             
             .Include(e => e.Discount)
             .Include(e => e.Items)
