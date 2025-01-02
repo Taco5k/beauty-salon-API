@@ -893,11 +893,29 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<DateTime?>("DateEnd")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateStart")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<Guid?>("EmployeeId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
+
+                    b.Property<bool?>("IsWedding")
+                        .HasColumnType("boolean");
+
+                    b.Property<List<string>>("Notes")
+                        .HasColumnType("text[]");
+
+                    b.Property<int?>("Referral")
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("ReservationId")
                         .HasColumnType("uuid");
@@ -911,6 +929,8 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ActorId");
+
+                    b.HasIndex("EmployeeId");
 
                     b.HasIndex("ReservationId");
 
@@ -1344,6 +1364,11 @@ namespace Stage.Core.Data.Migrations
                         .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
 
+                    b.HasOne("Stage.Core.Models.Entities.Employee", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Stage.Core.Models.Entities.Reservation", "Reservation")
                         .WithMany("Logs")
                         .HasForeignKey("ReservationId")
@@ -1351,6 +1376,8 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Actor");
+
+                    b.Navigation("Employee");
 
                     b.Navigation("Reservation");
                 });

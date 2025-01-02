@@ -111,6 +111,7 @@ public class ReservationsService : BaseService, IReservationsService
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
 		
+		await ReservationLog.Capture(reservation.Id, update.ActorId, _context);
 		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
 

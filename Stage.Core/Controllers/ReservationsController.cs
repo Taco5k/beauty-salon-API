@@ -181,6 +181,7 @@ public class ReservationsController : BaseController
 	public async Task<IActionResult> Update([Required][FromBody] ReservationUpdateDTO update, Guid id)
 	{
 		update.Id = id;
+		update.ActorId = CurId;
 		await _reservationsService.Update(update);
 		
 		return Ok();
@@ -266,7 +267,7 @@ public class ReservationsController : BaseController
     /// - PHONE_B = 12
     /// - PHONE_C = 14
     /// - DUMMY = 69
-    ///
+    /// 
     /// Action:
     /// - CANCEL = 0
     /// - SET_WAITING = 2

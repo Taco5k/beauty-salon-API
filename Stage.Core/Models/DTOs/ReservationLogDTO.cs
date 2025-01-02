@@ -9,7 +9,18 @@ public class ReservationLogDTO : BaseDTO
     
     public UserDTOSimplified Actor { get; set; }
     
+    public EmployeeDTOSimplified Employee { get; set; }
+    
     public ReservationState State { get; set; }
+
+    public DateTime? DateStart { get; set; }
+    public DateTime? DateEnd { get; set; }
+
+    public List<string>? Notes { get; set; }
+
+    public bool? IsWedding { get; set; }
+
+    public ReservationReferral? Referral { get; set; }
     #endregion
     
     #region Manual

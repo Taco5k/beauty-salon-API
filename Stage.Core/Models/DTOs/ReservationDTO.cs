@@ -144,6 +144,12 @@ public class ReservationFormBulkSingleItemDTO
 
 public class ReservationUpdateDTO : BaseUpdateDTO
 {
+    #region Internal
+    [JsonIgnore]
+    [BindNever]
+    public Guid ActorId { get; set; }
+    #endregion
+    
     public Guid? ItemId { get; set; }
     public Guid? EmployeeId { get; set; }
     
