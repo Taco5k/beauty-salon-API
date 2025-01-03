@@ -15,7 +15,6 @@ public interface ICartsService
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
-	Task<Response<CartDTO>> Create(CartFormDTO form);
 	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
 	Task<Response<CartDTO>> Act(CartActionForm actionForm);
@@ -112,21 +111,6 @@ public class CartsService : BaseService, ICartsService
 			200);
 	}
 
-	public async Task<Response<CartDTO>> Create(CartFormDTO form)
-	{
-		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
-		if (form.NewCustomer != null)
-		{
-			var newCustomer = await _customersService.Create(form.NewCustomer);
-			form.CustomerId = newCustomer.Data.Id;
-		}
-
-		form.Serial = await _context.GetNextCartSerial();
-
-		var dto = await _context.CreateWithMapper<Cart, CartDTO>(form, _mapper);
-		return new Response<CartDTO>(dto, null, 200);
-	}
-
 	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
 		await _context.EnsureEntityExists<Customer>(update.CustomerId, "Customer not found");
@@ -135,16 +119,10 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => e.Id != null)
 			.Select(e => e.Id).ToList();
 		
-		#region Validations
-		//var cart = await _context.GetByIdOrException<Cart>(update.Id,
-		//	includes: e => e
-		//		.Include(e => e.Discount)
-		//		.Include(e => e.Items)
-		//		.ThenInclude(e => e.Discount),
-		//	"Cart not found");
 		var cart = await Cart.GetCustomerCart(_context, update.CustomerId);
 		update.Id = cart.Id;
 		
+		#region Validations
 		if (cart.State != CartState.PROCESSING)
 			ErrResponseThrower.BadRequest("You can only modify the items of a cart of state Processing");
 
@@ -154,15 +132,14 @@ public class CartsService : BaseService, ICartsService
 			await _context.EnsureEntityExists<Employee>(cartItemForm.EmployeeId, "Employee not found");
 			await _context.EnsureCartItemBelongsToThisCart(cartItemForm.Id, update.Id);
 
-			if (
-				cartItemForm.Id != null)
+			if (cartItemForm.Id != null)
 			{
 				var cartItem = await _context.CartItems
 					.Where(e => e.Id == cartItemForm.Id)
 					.FirstOrDefaultAsync();
 				if (cartItem.ItemId != cartItemForm.ItemId)
 					ErrResponseThrower.BadRequest("This cart is invalid for modification of their items ids");
-
+				
 				_mapper.Map(cartItemForm, cartItem);
 				update.Items.Remove(cartItemForm);
 			}
@@ -200,6 +177,8 @@ public class CartsService : BaseService, ICartsService
 				.Include(e => e.Discount)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
+				.ThenInclude(e => e.Discount)
+				.Include(e => e.Items)
 				.ThenInclude(e => e.Discount)
 				.Include(e => e.Customer)
 			);

@@ -65,7 +65,8 @@ public class Cart : BaseEntity
             {
                 CustomerId = customerId,
                 Discount = new Discount(),
-                Serial = await _context.GetNextCartSerial()
+                Serial = await _context.GetNextCartSerial(),
+                State = CartState.PROCESSING
             };
             await _context.AddAsync(cart);
             await _context.SaveChangesAsync();
@@ -78,7 +79,7 @@ public class Cart : BaseEntity
             .ThenInclude(e => e.Discount)
             .Include(e => e.Customer)
             
-            .Where(e => e.CustomerId == customerId)
+            .Where(e => e.Id == cart.Id)
             
             .FirstOrDefaultAsync();
 
