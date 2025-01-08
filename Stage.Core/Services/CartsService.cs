@@ -189,8 +189,6 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			
 			cart.State = CartState.INVOICE;
-			if (actionForm.Discount != null)
-				_mapper.Map(actionForm.Discount, cart.Discount);
 			cart.PricePaid = 0;
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
