@@ -145,10 +145,7 @@ public class CartsController : BaseController
     /// ```
     /// {
 	///     "action": 1,
-	///     "discount": {
-	/// 	    "percentage": 0.3,
-	/// 	    "amount": 100
-	///     }
+    ///		"amountToPay": 1000
     /// }    
     /// ```
     /// 
