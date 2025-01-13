@@ -64,6 +64,8 @@ builder.Services.AddCors(opt =>
                 #region Http
                 "http://dev-api-stage.example.com",
                 "http://dev-stage.example.com",
+                "http://api-stage.example.com",
+                "http://stage.example.com",
                 
                 "http://localhost:6969", "http://127.0.0.1:6969", "http://203.0.113.10:6969",
                 
@@ -81,6 +83,8 @@ builder.Services.AddCors(opt =>
                 #region Https
                 "https://dev-api-stage.example.com",
                 "https://dev-stage.example.com",
+                "https://api-stage.example.com",
+                "https://stage.example.com",
                 
                 "https://localhost:6969", "https://127.0.0.1:6969", "https://203.0.113.10:6969",
                 
