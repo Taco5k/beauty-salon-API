@@ -15,6 +15,7 @@ public interface ICartsService
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
+	Task<Response<CartDTO>> Create(CartFormDTO form);
 	Task<Response<CartDTO>> Update(CartUpdateDTO update);
 
 	Task<Response<CartDTO>> Act(CartActionForm actionForm);
@@ -111,6 +112,19 @@ public class CartsService : BaseService, ICartsService
 			200);
 	}
 
+	public async Task<Response<CartDTO>> Create(CartFormDTO form)
+	{
+		await _context.EnsureEntityExists<Customer>(form.CustomerId, "Customer not found");
+		if (form.NewCustomer != null)
+		{
+			var newCustomer = await _customersService.Create(form.NewCustomer);
+			form.CustomerId = newCustomer.Data.Id;
+		}
+		form.Serial = await _context.GetNextCartSerial();
+		var dto = await _context.CreateWithMapper<Cart, CartDTO>(form, _mapper);
+		return new Response<CartDTO>(dto, null, 200);
+	}
+
 	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
 		await _context.EnsureEntityExists<Customer>(update.CustomerId, "Customer not found");
@@ -118,9 +132,19 @@ public class CartsService : BaseService, ICartsService
 		var oldItemsIds = update.Items
 			.Where(e => e.Id != null)
 			.Select(e => e.Id).ToList();
+
+		if (update.CustomerId != null)
+		{
+			var tmp = await Cart.GetCustomerCart(_context, update.CustomerId.GetValueOrDefault());
+			update.Id = tmp.Id;
+		}
 		
-		var cart = await Cart.GetCustomerCart(_context, update.CustomerId);
-		update.Id = cart.Id;
+		var cart = await _context.GetByIdOrException<Cart>(update.Id,
+			includes: e => e
+				.Include(e => e.Discount)
+				.Include(e => e.Items)
+				.ThenInclude(e => e.Discount),
+			"Cart not found");
 		
 		#region Validations
 		if (cart.State != CartState.PROCESSING)

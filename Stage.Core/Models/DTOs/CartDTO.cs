@@ -82,7 +82,11 @@ public class CartUpdateDTO : BaseUpdateDTO
 {
     [JsonIgnore]
     [BindNever]
-    public Guid CustomerId { get; set; }
+    public Guid? CustomerId { get; set; }
+    
+    [JsonIgnore]
+    [BindNever]
+    public Guid Id { get; set; }
     
     [BindNever] [JsonIgnore] public DiscountUpdateDTO? Discount { get; set; } = new DiscountUpdateDTO();
     public List<CartItemFormDTO> Items { get; set; } = new List<CartItemFormDTO>();
