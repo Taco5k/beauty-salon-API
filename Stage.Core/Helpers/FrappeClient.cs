@@ -58,6 +58,7 @@ public static class FrappeClient
 
     public static async Task<string> Sync(object frappeForm, string frappeResourceName, string? id = null)
     {
+        return "NOT-SYNCED";
         try
         {
             var url = $"{_baseUrl}/api/resource/{frappeResourceName}";
@@ -101,6 +102,7 @@ public static class FrappeClient
 
     public static async Task PostInvoice(CartDTOFrappeInvoice frappeForm)
     {
+        return;
         try
         {
             //var url = $"{_baseUrl}/api/resource/Sales Invoice"; // Endpoint for Sales Invoice
