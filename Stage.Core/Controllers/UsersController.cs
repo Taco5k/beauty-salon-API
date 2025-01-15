@@ -122,6 +122,7 @@ public class UsersController : BaseController
     [HttpPut("{id}")]
     public async Task<ActionResult<Response<UserDTO>>> Update(Guid id, [Required] [FromBody] UserUpdateDTO update)
     {
+        update.Id = id;
         await _usersService.Update(update);
         return Ok();
     }

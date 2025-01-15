@@ -159,9 +159,9 @@ using (var scope = app.Services.CreateScope())
     #endregion
 
     //await seeder.SeedDummyCustomers();
-    await seeder.SeedDummyEmployees();
+    //await seeder.SeedDummyEmployees();
     //await seeder.SeedDummyItems();
-    await seeder.SeedGovernoratesAndCities();
+    //await seeder.SeedGovernoratesAndCities();
     if (app.Environment.IsDevelopment())
     {
         bool ignoreExistingRecords = false;
