@@ -13,11 +13,11 @@ namespace Stage.Core.Controllers;
 /// </summary>
 public class SystemSettingsController : BaseController
 {
-	private readonly ISystemSettingsesService _systemSettingsesService;
+	private readonly ISystemSettingsService _systemSettingsService;
 
-	public SystemSettingsController(ISystemSettingsesService systemSettingsesService)
+	public SystemSettingsController(ISystemSettingsService systemSettingsService)
 	{
-		_systemSettingsesService = systemSettingsesService;
+		_systemSettingsService = systemSettingsService;
 	}
 	
 	#region CRUDs
@@ -30,7 +30,7 @@ public class SystemSettingsController : BaseController
 	/// </remarks>
 	[HttpGet]
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Get() =>
-		Ok(await _systemSettingsesService.Get());
+		Ok(await _systemSettingsService.Get());
 
 	/// <summary>
 	/// Updates the system settings
@@ -43,7 +43,7 @@ public class SystemSettingsController : BaseController
 	[ProducesResponseType(204)]
 	public async Task<ActionResult<Response<SystemSettingsDTO>>> Update([Required] [FromBody] SystemSettingsUpdateDTO update)
 	{
-		await _systemSettingsesService.Update(update);
+		await _systemSettingsService.Update(update);
 		return Ok();
 	}
 	#endregion

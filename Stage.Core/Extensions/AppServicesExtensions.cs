@@ -61,7 +61,7 @@ public static class AppServicesExtensions
         services.AddScoped<PhoneNumberNormalizer>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUsersService, UsersService>();
-        services.AddScoped<ISystemSettingsesService, SystemSettingsesService>();
+        services.AddScoped<ISystemSettingsService, SystemSettingsService>();
         
         //{{INSERTION_POINT}}
         services.AddScoped<ICitiesService, CitiesService>();
