@@ -6,15 +6,15 @@ using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Services;
 
-public interface ISystemSettingsesService
+public interface ISystemSettingsService
 {
 	Task<Response<SystemSettingsDTO>> Get();
 	Task Update(SystemSettingsUpdateDTO update);
 }
 
-public class SystemSettingsesService : BaseService, ISystemSettingsesService
+public class SystemSettingsService : BaseService, ISystemSettingsService
 {
-	public SystemSettingsesService(MasterDbContext context, IMapper mapper): base(context, mapper)
+	public SystemSettingsService(MasterDbContext context, IMapper mapper): base(context, mapper)
 	{}
 
 	public async Task<Response<SystemSettingsDTO>> Get()

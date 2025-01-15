@@ -97,7 +97,7 @@ public class ReservationsController : BaseController
 	/// Creates a new instance
 	/// </summary>
 	/// <remarks>
-	/// Required Roles: `Super Admin` `Rec`
+	/// Required Roles: `Super Admin` `Admin` `Rec`
 	///
 	/// Notes:
 	/// - `newCustomer` will be used when not null
@@ -127,7 +127,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
 	/// </remarks>
-	[Authorize(Roles = "super-admin,rec")]
+	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ReservationDTO>>> Create([Required][FromBody] ReservationFormDTO form)
 	{
@@ -148,7 +148,7 @@ public class ReservationsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Rec`
+    /// Required Roles: `Super Admin` `Admin` `Rec`
     ///
     /// Enums
     /// ---
@@ -174,7 +174,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
     /// </remarks>
-	[Authorize(Roles = "super-admin,rec")]
+	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -192,7 +192,7 @@ public class ReservationsController : BaseController
 	/// Creates new instances
 	/// </summary>
 	/// <remarks>
-	/// Required Roles: `Super Admin` `Rec`
+	/// Required Roles: `Super Admin` `Admin` `Rec`
 	///
 	/// Notes:
 	/// - `newCustomer` will be used when not null
@@ -224,7 +224,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
 	/// </remarks>
-	[Authorize(Roles = "super-admin,rec")]
+	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost("bulk")]
 	public async Task<ActionResult<Response<CustomerDTO>>> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
 	{
@@ -242,7 +242,7 @@ public class ReservationsController : BaseController
 	/// Act upon a reservation, e.g. canceling it
 	/// </summary>
 	/// <remarks>
-	/// Required Roles: `Super Admin` `Rec`
+	/// Required Roles: `Super Admin` `Admin` `Rec`
 	/// 
     /// Enums
     /// ---
@@ -274,7 +274,7 @@ public class ReservationsController : BaseController
     /// - SET_PROCESSING = 4
     /// - SET_DONE = 6
 	/// </remarks>
-	[Authorize(Roles = "super-admin,rec")]
+	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPut("{id}/act")]
 	public async Task<IActionResult> Act(Guid id, [Required] ReservationActionForm actionForm)
 	{

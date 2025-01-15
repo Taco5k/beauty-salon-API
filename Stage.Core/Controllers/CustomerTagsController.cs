@@ -61,7 +61,7 @@ public class CustomerTagsController : BaseController
     /// Updates an instance determined by its ID
     /// </summary>
     /// <remarks>
-    /// Required Roles: `Super Admin` `Admin
+    /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
 	[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
