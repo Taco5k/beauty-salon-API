@@ -41,8 +41,10 @@ public class AutoMapperProfile : Profile
         
         CreateMap<Governorate,GovernorateDTO>();
         CreateMap<Governorate,GovernorateDTOSimplified>();
-        
-        CreateMap<EmployeesGroup,EmployeesGroupDTO>();
+
+        CreateMap<EmployeesGroup, EmployeesGroupDTO>()
+            .ForMember(dest => dest.Employees, opt => opt.MapFrom(src => src.Employees.Where(e => !e.IsDeleted)))
+            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.Items.Where(e => !e.IsDeleted)));
         CreateMap<EmployeesGroupFormDTO, EmployeesGroup>()
             .ForMember(
                 dest => dest.Employees,
