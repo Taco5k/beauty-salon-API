@@ -77,7 +77,8 @@ public class EmployeesService : BaseService, IEmployeesService
 		await _context.EnsureEntitiesIdsExists<EmployeesGroup>(update.GroupsIds, "Employee group not found");
 
 		var employee = await _context.GetOrException<Employee>(e => e.Id == update.Id,
-			includes: e => e.Include(e => e.JobSpecifications),
+			includes: e => e.Include(e => e.JobSpecifications)
+				.Include(e => e.Groups),
 			"Employee not found");
 		_mapper.Map(update, employee, opts => opts.Items["DbContext"] = _context);
 
