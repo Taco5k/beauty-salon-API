@@ -145,7 +145,8 @@ public class CartsController : BaseController
     /// ```
     /// {
 	///     "action": 1,
-    ///		"amountToPay": 1000
+    ///		"amountToPay": 1000,
+    ///		"amountToPayByWallet": 500
     /// }    
     /// ```
     /// 

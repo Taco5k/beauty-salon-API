@@ -231,7 +231,10 @@ public class CartsService : BaseService, ICartsService
 			#endregion
 
 			#region Pay
-			cart.PricePaid = (cart.PricePaid ?? 0) + actionForm.AmountToPay + actionForm.AmountToPayByWallet;
+			cart.PricePaid = 
+				cart.PricePaid.GetValueOrDefault() + 
+				actionForm.AmountToPay.GetValueOrDefault() + 
+				actionForm.AmountToPayByWallet.GetValueOrDefault();
 			cart.EnsurePaidPriceIsValid();
 			
 			_context.Update(cart);
