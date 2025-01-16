@@ -82,6 +82,8 @@ public class CustomerDTOFrappe
 
 public class CustomerFormDTO : BaseFormDTO
 {
+    public CustomerWalletDTO? Wallet { get; set; } = new CustomerWalletDTO();
+    
     [JsonIgnore]
     [BindNever]
     public long Serial { get; set; }

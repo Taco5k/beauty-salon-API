@@ -73,7 +73,7 @@ public class AutoMapperProfile : Profile
                         : new List<Item>()))
             .IgnoreNullAndEmptyGuids();
         
-        CreateMap<CustomerWallet,CustomerWalletDTO>();
+        CreateMap<CustomerWallet,CustomerWalletDTO>().ReverseMap();
         
         CreateMap<CartPaymentLog,CartPaymentLogDTO>();
 
