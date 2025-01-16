@@ -86,7 +86,7 @@ public class CustomersController : BaseController
 	/// </remarks>
 	[Authorize]
 	[HttpPost]
-	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CustomerFormDTO form)
+	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
 	{
 		form.CreatorId = CurId;
 		form.CreationType = CreationType.NORMAL_CRUD;

@@ -82,7 +82,7 @@ public class CustomerDTOFrappe
 
 public class CustomerFormDTO : BaseFormDTO
 {
-    public CustomerWalletLogFormDTO? Wallet { get; set; }
+    public CustomerWalletDTO? Wallet { get; set; } = new CustomerWalletDTO();
     
     [JsonIgnore]
     [BindNever]
