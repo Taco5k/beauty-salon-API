@@ -213,9 +213,12 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			
 			cart.State = CartState.INVOICE;
-			cart.PricePaid = actionForm.AmountToPay ?? 0;
+			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
+			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
+			//TODO cart payment log
+			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
 
 			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
