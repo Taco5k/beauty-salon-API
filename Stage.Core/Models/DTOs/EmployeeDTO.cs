@@ -9,6 +9,7 @@ public class EmployeeDTO : BaseDTO
 {
     #region Auto
     public EmployeeJobTitleDTOSimplified JobTitle { get; set; }
+    public ItemCategoryDTOSimplified? ItemCategory { get; set; }
     public List<EmployeeJobSpecificationDTO>? JobSpecifications { get; set; }
     
     public CreationType CreationType { get; set; }
@@ -59,9 +60,13 @@ public class EmployeeDTOSimplified
 
 public class EmployeeFormDTO : BaseFormDTO
 {
+    #region Internal
     [BindNever]
     [JsonIgnore]
     public long Serial { get; set; }
+    #endregion
+    
+    public Guid? ItemCategoryId { get; set; }
     
     public Guid? JobTitleId { get; set; }
     
@@ -90,6 +95,8 @@ public class EmployeeFormDTO : BaseFormDTO
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
 {
+    public Guid? ItemCategoryId { get; set; }
+    
     public Guid? JobTitleId { get; set; }
     
     [StringLength(128, MinimumLength = 2)]
@@ -116,6 +123,7 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
 
 public class EmployeeFilter : BaseFilter
 {
+    public Guid? ItemCategoryId { get; set; }
     public Guid? ItemId { get; set; }
     
     public string? Name { get; set; }

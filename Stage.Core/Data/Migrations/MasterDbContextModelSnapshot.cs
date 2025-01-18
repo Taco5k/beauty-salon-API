@@ -479,6 +479,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<Guid?>("ItemCategoryId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("JobTitleId")
                         .HasColumnType("uuid");
 
@@ -504,6 +507,8 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemCategoryId");
 
                     b.HasIndex("JobTitleId");
 
@@ -1248,10 +1253,17 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
                 {
+                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "ItemCategory")
+                        .WithMany()
+                        .HasForeignKey("ItemCategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Stage.Core.Models.Entities.EmployeeJobTitle", "JobTitle")
                         .WithMany("Employees")
                         .HasForeignKey("JobTitleId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ItemCategory");
 
                     b.Navigation("JobTitle");
                 });
