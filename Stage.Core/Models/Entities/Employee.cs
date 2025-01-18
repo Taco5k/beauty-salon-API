@@ -9,6 +9,10 @@ public class Employee : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public EmployeeJobTitle? JobTitle { get; set; }
     public Guid? JobTitleId { get; set; }
+
+    [DeleteBehavior(DeleteBehavior.SetNull)]
+    public ItemCategory? ItemCategory { get; set; }
+    public Guid?  ItemCategoryId { get; set; }
     #endregion
     
     #region Functional
