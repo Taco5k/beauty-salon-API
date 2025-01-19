@@ -29,7 +29,7 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 		var itemCategories = await _context.ItemCategories
 			.WhereBaseFilter(filter)
 			
-			.Where(e => filter.ParentId == null || e.Parents.Any(e => e.ParentId == filter.ParentId))
+			.Where(e => filter.ParentId == null || (e.Parents.Any(e => e.ParentId == filter.ParentId || e.ParentId == filter.ParentId)))
 			.Where(e => filter.Depth == null || e.Depth == filter.Depth)
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
