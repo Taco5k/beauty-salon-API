@@ -31,7 +31,9 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 			
 			.Where(e => filter.ParentId == null || (e.Parents.Any(e => e.ParentId == filter.ParentId || e.ParentId == filter.ParentId)))
 			//.Where(e => filter.Depth == null || e.Depth == filter.Depth)
-			.Where(e => filter.Depth == null || (e.Depth == 0 && !e.Parents.Any(e => !e.IsDeleted)) || (e.Depth == 1 && e.Parents.Any(e => !e.IsDeleted)))
+			.Where(e => filter.Depth == null || 
+			            (filter.Depth == 0 && !e.Parents.Any(p => !p.IsDeleted)) || 
+			            (filter.Depth == 1 && e.Parents.Any(p => !p.IsDeleted)))
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
 			
