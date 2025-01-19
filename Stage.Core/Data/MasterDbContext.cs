@@ -40,6 +40,7 @@ public class MasterDbContext : DbContext
     public DbSet<Employee> Employees { get; set; }
     public DbSet<Customer> Customers { get; set; }
     public DbSet<SystemSettings> SystemSettings { get; set; }
+    public DbSet<ItemCategoryRelation> ItemCategoryRelations { get; set; }
 
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -51,6 +52,16 @@ public class MasterDbContext : DbContext
                 .HasForeignKey(e => e.ActorId)
                 .OnDelete(DeleteBehavior.SetNull);
         });
+
+        modelBuilder.Entity<ItemCategoryRelation>()
+            .HasOne(e => e.Parent)
+            .WithMany(e => e.Children)
+            .HasForeignKey(e => e.ParentId);
+        
+        modelBuilder.Entity<ItemCategoryRelation>()
+            .HasOne(e => e.Child)
+            .WithMany(e => e.Parents)
+            .HasForeignKey(e => e.ChildId);
         
         base.OnModelCreating(modelBuilder);
 
