@@ -1,5 +1,7 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using FluentValidation.Validators;
+using Microsoft.EntityFrameworkCore;
 using Stage.Core.Models.DTOs;
 using Stage.Core.Data;
 using Stage.Core.Extensions;
@@ -27,7 +29,7 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 		var itemCategories = await _context.ItemCategories
 			.WhereBaseFilter(filter)
 			
-			.Where(e => filter.ParentId == null || e.ParentId == filter.ParentId)
+			.Where(e => filter.ParentId == null || e.Parents.Any(e => e.ParentId == filter.ParentId))
 			.Where(e => filter.Depth == null || e.Depth == filter.Depth)
 			
 			.Where(e => filter.Name == null || e.Name.ToLower().Contains(filter.Name.ToLower()))
@@ -54,15 +56,79 @@ public class ItemCategoriesService : BaseService, IItemCategoriesService
 			var parent = await _context.GetByIdOrException<ItemCategory>(form.ParentId.Value, "Parent category not found");
 			form.Depth = parent.Depth + 1;
 		}
-		
-	    var dto = await _context.CreateWithMapper<ItemCategory,ItemCategoryDTO>(form, _mapper);
 
+		await _context.EnsureEntitiesIdsExists<ItemCategory>(form.ParentsIds);
+		await _context.EnsureEntitiesIdsExists<ItemCategory>(form.ChildrenIds);
+
+		var itemCategory = _mapper.Map<ItemCategory>(form);
+		await _context.AddAsync(itemCategory);
+		
+
+		if (form.ParentsIds != null && form.ParentsIds.Any())
+		{
+			var parents = form.ParentsIds
+				.Select(e => new ItemCategoryRelation
+				{
+					ParentId = e,
+					ChildId = itemCategory.Id
+				}).ToList();
+
+			await _context.ItemCategoryRelations.AddRangeAsync(parents);
+		}
+
+		if (form.ChildrenIds != null && form.ChildrenIds.Any())
+		{
+			var children = form.ChildrenIds
+				.Select(e => new ItemCategoryRelation
+				{
+					ParentId = itemCategory.Id,
+					ChildId = e
+				}).ToList();
+
+			await _context.ItemCategoryRelations.AddRangeAsync(children);
+		}
+
+		await _context.SaveChangesAsync();
+
+		var dto = await _context.GetById<ItemCategory, ItemCategoryDTO>(itemCategory.Id);
 		return new Response<ItemCategoryDTO>(dto, null, 200);
 	}
 
+
 	public async Task Update(ItemCategoryUpdateDTO update)
 	{
-	    await _context.UpdateWithMapperOrException<ItemCategory,ItemCategoryUpdateDTO>(update, _mapper);
+		var itemCategory = await _context.GetOrException<ItemCategory>(
+			e => e.Id == update.Id,
+			i => i
+				.Include(i => i.Parents)
+				.Include(i => i.Children)
+				.Include(i => i.Parent)
+				);
+		await _context.EnsureEntitiesIdsExists<ItemCategory>(update.ParentsIds);
+		await _context.EnsureEntitiesIdsExists<ItemCategory>(update.ChildrenIds);
+
+		if (update.ParentsIds != null)
+		{
+			update.Parents = update.ParentsIds
+				.Select(e => new ItemCategoryRelationFormDTO()
+				{
+					ParentId = e,
+					ChildId = update.Id
+				}).ToList();
+		}
+		if (update.ChildrenIds != null)
+		{
+			update.Children = update.ChildrenIds
+				.Select(e => new ItemCategoryRelationFormDTO()
+				{
+					ParentId = update.Id,
+					ChildId = e
+				}).ToList();
+		}
+
+		_mapper.Map(update, itemCategory);
+		_context.Update(itemCategory);
+		await _context.SaveChangesAsync();
 	}
 
 	public async Task Delete(Guid id) =>

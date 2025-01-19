@@ -9,6 +9,9 @@ namespace Stage.Core.Models.DTOs;
 public class ItemCategoryDTO : BaseDTO
 {
     #region Auto
+    public List<ItemCategoryDTOSimplified> Parents { get; set; }
+    public List<ItemCategoryDTOSimplified> Children { get; set; }
+    
     public UserDTOSimplified? Creator { get; set; }
     public ItemCategoryDTOSimplified? Parent { get; set; }
 
@@ -42,9 +45,20 @@ public class ItemCategoryFormDTO : BaseFormDTO
     public Guid? CreatorId { get; set; }
 
     [JsonIgnore] [BindNever] public int? Depth { get; set; } = 0;
+
+    [JsonIgnore]
+    [BindNever]
+    public List<ItemCategoryRelationFormDTO>? Parents { get; set; }
+    [JsonIgnore]
+    [BindNever]
+    public List<ItemCategoryRelationFormDTO>? Children { get; set; }
     #endregion
 
     #region External
+
+    public List<Guid>? ParentsIds { get; set; }
+    public List<Guid>? ChildrenIds { get; set; }
+    
     public Guid? ParentId { get; set; }
     
     [Required]
@@ -60,6 +74,19 @@ public class ItemCategoryFormDTO : BaseFormDTO
 
 public class ItemCategoryUpdateDTO : BaseUpdateDTO
 {
+    #region Internal
+    [JsonIgnore]
+    [BindNever]
+    public List<ItemCategoryRelationFormDTO>? Parents { get; set; }
+    [JsonIgnore]
+    [BindNever]
+    public List<ItemCategoryRelationFormDTO>? Children { get; set; }
+    #endregion
+
+    #region External
+    public List<Guid>? ParentsIds { get; set; }
+    public List<Guid>? ChildrenIds { get; set; }
+    
     [StringLength(128,MinimumLength = 2)]
     public string? Name { get; set; }
     
@@ -67,6 +94,7 @@ public class ItemCategoryUpdateDTO : BaseUpdateDTO
     public string? ColorHex { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    #endregion
 }
 
 public class ItemCategoryFilter : BaseFilter

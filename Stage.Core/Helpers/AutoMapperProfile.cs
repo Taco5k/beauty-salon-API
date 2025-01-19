@@ -30,6 +30,7 @@ public class AutoMapperProfile : Profile
         
         
         //{{INSERTION_POINT}}
+        CreateMap<ItemCategoryRelationFormDTO, ItemCategoryRelation>();
         
         CreateMap<CustomerWalletLog,CustomerWalletLogDTO>();
         CreateMap<CustomerWalletLogFormDTO,CustomerWalletLog>();
@@ -131,8 +132,10 @@ public class AutoMapperProfile : Profile
         CreateMap<DiscountFormDTO,Discount>();
         CreateMap<DiscountUpdateDTO,Discount>()
             .IgnoreNullAndEmptyGuids();
-        
-        CreateMap<ItemCategory,ItemCategoryDTO>();
+
+        CreateMap<ItemCategory, ItemCategoryDTO>()
+            .ForMember(dest => dest.Parents, opt => opt.MapFrom(src => src.Parents.Select(r => r.Parent)))
+            .ForMember(dest => dest.Children, opt => opt.MapFrom(src => src.Children.Select(r => r.Child)));
         CreateMap<ItemCategory,ItemCategoryDTOSimplified>();
         CreateMap<ItemCategoryFormDTO,ItemCategory>();
         CreateMap<ItemCategoryUpdateDTO,ItemCategory>()

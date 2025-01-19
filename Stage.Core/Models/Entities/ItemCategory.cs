@@ -30,6 +30,10 @@ public class ItemCategory : BaseEntity
     #endregion
     
     #region Many-To-N
+
+    public ICollection<ItemCategoryRelation> Parents { get; set; } = new List<ItemCategoryRelation>();
+    public ICollection<ItemCategoryRelation> Children { get; set; } = new List<ItemCategoryRelation>();
+
     #endregion
 }
 

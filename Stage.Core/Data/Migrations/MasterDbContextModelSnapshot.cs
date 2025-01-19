@@ -759,6 +759,39 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("ItemCategories");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategoryRelation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ChildId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChildId");
+
+                    b.HasIndex("ParentId");
+
+                    b.ToTable("ItemCategoryRelations");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1320,6 +1353,23 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategoryRelation", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Child")
+                        .WithMany("Parents")
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Child");
+
+                    b.Navigation("Parent");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.User", "Actor")
@@ -1418,6 +1468,13 @@ namespace Stage.Core.Data.Migrations
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>
                 {
                     b.Navigation("Employees");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategory", b =>
+                {
+                    b.Navigation("Children");
+
+                    b.Navigation("Parents");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
