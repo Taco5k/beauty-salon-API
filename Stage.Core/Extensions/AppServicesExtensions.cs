@@ -119,13 +119,23 @@ public static class AppServicesExtensions
             
             opt.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
-                Description = "JWT Authorization header, \"Authorization: Bearer {token}\"",
+                Description = "JWT Authorization header. Example: \"Authorization: Bearer {token}\"",
                 Name = "Authorization",
                 In = ParameterLocation.Header,
                 Type = SecuritySchemeType.Http,
                 Scheme = "bearer"
             });
-            
+
+            // Add ERP token security definition
+            opt.AddSecurityDefinition("ERP", new OpenApiSecurityScheme
+            {
+                Description = "ERP Token header. Example: \"erp-token: {token}\"",
+                Name = "erp-token",
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.ApiKey
+            });
+
+            // Add security requirements for both schemes
             opt.AddSecurityRequirement(new OpenApiSecurityRequirement
             {
                 {
@@ -137,7 +147,18 @@ public static class AppServicesExtensions
                             Id = "Bearer"
                         }
                     },
-                    new string[] { }
+                    Array.Empty<string>()
+                },
+                {
+                    new OpenApiSecurityScheme
+                    {
+                        Reference = new OpenApiReference
+                        {
+                            Type = ReferenceType.SecurityScheme,
+                            Id = "ERP"
+                        }
+                    },
+                    Array.Empty<string>()
                 }
             });
             
