@@ -53,7 +53,7 @@ public class ItemsService : BaseService, IItemsService
 				
 			.Where(e => filter.CategoriesIds == null || 
 			            filter.CategoriesIds.Contains(e.CategoryId) || 
-			            filter.CategoriesIds.Contains(e.Category.ParentId ?? Guid.Empty))
+			            e.Category.Parents.Any(p => filter.CategoriesIds.Contains(p.ParentId.Value)))
 			
 			.OrderByCreationDate()
 			.ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)
