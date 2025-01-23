@@ -105,7 +105,6 @@ public class ItemsService : BaseService, IItemsService
 
 		_mapper.Map(update, item, opts: opts => opts.Items["DbContext"] = _context);
 		item.Price = update.Price ?? tmp;
-		item.Serial = await _context.GetNextItemSerial();
 		await item.EnsureFinalPriceIsValid();
 	    _context.Update(item);
 	    item.FrappeId = await FrappeClient.Sync(
