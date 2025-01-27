@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
 using Stage.Core.Null;
+using Stage.Core.Services;
 
 namespace Stage.Core.Controllers;
 
@@ -14,10 +15,28 @@ namespace Stage.Core.Controllers;
 public class DummyController : BaseController
 {
     private readonly MasterDbContext _context;
+    private readonly ICustomersService _customersService;
+    private readonly IItemsService _itemsService;
 
-    public DummyController(MasterDbContext context)
+    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService)
     {
         _context = context;
+        _customersService = customersService;
+        _itemsService = itemsService;
+    }
+
+    [HttpPost("sync-customers")]
+    public async Task<IActionResult> SyncCustomers()
+    {
+        await _customersService.SyncAll();
+        return Ok();
+    }
+    
+    [HttpPost("sync-items")]
+    public async Task<IActionResult> SyncItems()
+    {
+        await _itemsService.SyncAll();
+        return Ok();
     }
 
     [HttpPost("test-erp-token")]
