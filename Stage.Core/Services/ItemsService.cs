@@ -129,12 +129,16 @@ public class ItemsService : BaseService, IItemsService
 		var itemsToSync = await _context.Items
 			.Include(e => e.Discount)
 			.Where(e => !e.IsDeleted)
-			.Where(e => String.IsNullOrEmpty(e.FrappeId))
+			//.Where(e => String.IsNullOrEmpty(e.FrappeId))
 			.ToListAsync();
 		foreach (var item in itemsToSync)
 		{
-			item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
-			await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
+			item.FrappeId = await FrappeClient.Sync(
+				_mapper.Map<ItemDTOFrappe>(item),
+				"Item",
+				item.FrappeId);
+			//await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
+			_context.Update(item);
 			await _context.SaveChangesAsync();
 		}
 	}
