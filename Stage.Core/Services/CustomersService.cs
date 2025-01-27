@@ -26,6 +26,10 @@ public interface ICustomersService
 	Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter);
 
 	#endregion
+
+	#region Erp
+	Task SyncAll();
+	#endregion
 }
 
 public class CustomersService : BaseService, ICustomersService
@@ -162,5 +166,24 @@ public class CustomersService : BaseService, ICustomersService
 
 		return new Response<PagedList<CustomerWalletLogDTO>>(dtos, null, 200);
 	}
+
+	public async Task SyncAll()
+	{
+		var customersToSync = await _context.Customers
+			.Where(e => !e.IsDeleted)
+			.Where(e => String.IsNullOrEmpty(e.FrappeId))
+			.ToListAsync();
+		foreach (var customer in customersToSync)
+		{
+			customer.FrappeId = await FrappeClient.Sync(
+				_mapper.Map<CustomerDTOFrappe>(customer),
+				"Customer",
+				customer.FrappeId
+			);
+			_context.Update(customer);
+			await _context.SaveChangesAsync();
+		}
+	}
+
 	#endregion
 }

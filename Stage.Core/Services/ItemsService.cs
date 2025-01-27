@@ -12,11 +12,17 @@ namespace Stage.Core.Services;
 
 public interface IItemsService
 {
+	#region CRUD
 	Task<Response<PagedList<ItemDTO>>> GetAll(ItemFilter filter);
 	Task<Response<ItemDTO>> GetById(Guid id);
 	Task<Response<ItemDTO>> Create(ItemFormDTO form);
 	Task Update(ItemUpdateDTO update);
 	Task Delete(Guid id);
+	#endregion
+
+	#region Erp
+	Task SyncAll();
+	#endregion
 }
 
 public class ItemsService : BaseService, IItemsService
@@ -117,4 +123,19 @@ public class ItemsService : BaseService, IItemsService
 	
 	public async Task Delete(Guid id) =>
 	    await _context.SoftDeleteOrException<Item>(id);
+
+	public async Task SyncAll()
+	{
+		var itemsToSync = await _context.Items
+			.Include(e => e.Discount)
+			.Where(e => !e.IsDeleted)
+			.Where(e => String.IsNullOrEmpty(e.FrappeId))
+			.ToListAsync();
+		foreach (var item in itemsToSync)
+		{
+			item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
+			await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
+			await _context.SaveChangesAsync();
+		}
+	}
 }

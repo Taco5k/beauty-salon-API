@@ -1,3 +1,5 @@
+#define SYNC_ON
+
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -29,6 +31,9 @@ public static class FrappeClient
 
     public static async Task TestToken()
     {
+#if SYNC_OFF
+        return;
+#endif        
         try
         {
             var url = $"{_baseUrl}/api/method/frappe.auth.get_logged_user"; // Test endpoint
@@ -58,7 +63,9 @@ public static class FrappeClient
 
     public static async Task<string> Sync(object frappeForm, string frappeResourceName, string? id = null)
     {
-        return "NOT-SYNCED";
+#if SYNC_OFF
+        return "";
+#endif        
         try
         {
             var url = $"{_baseUrl}/api/resource/{frappeResourceName}";
@@ -102,7 +109,9 @@ public static class FrappeClient
 
     public static async Task PostInvoice(CartDTOFrappeInvoice frappeForm)
     {
+#if SYNC_OFF
         return;
+#endif        
         try
         {
             //var url = $"{_baseUrl}/api/resource/Sales Invoice"; // Endpoint for Sales Invoice
