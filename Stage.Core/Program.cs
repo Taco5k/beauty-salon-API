@@ -1,4 +1,4 @@
-#define USE_DB_PROD
+#define USE_DB_DEV
 #define USE_FIREBASE_OFF
 #define SET_LEGACY_TIMESTAMP
 #define RUN_PLAYGROUND_APP_OFF
