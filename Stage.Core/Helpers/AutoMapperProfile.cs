@@ -198,6 +198,11 @@ public class AutoMapperProfile : Profile
         CreateMap<Employee,EmployeeDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')));
+        CreateMap<Employee, EmployeeDTOFrappe>()
+            .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.Name))
+            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToGenderName()))
+            .ForMember(desst => desst.DateOfBirth, opt => opt.MapFrom(src => DateTime.UtcNow.AddYears(-20).ToString("yyyy-MM-dd")))
+            .ForMember(desst => desst.DateOfJoining, opt => opt.MapFrom(src => DateTime.UtcNow.AddYears(-1).ToString("yyyy-MM-dd")));
         CreateMap<EmployeeFormDTO,Employee>()
             .ForMember(
                 dest => dest.JobSpecifications,

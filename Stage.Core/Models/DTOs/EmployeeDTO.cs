@@ -25,6 +25,8 @@ public class EmployeeDTO : BaseDTO
     public decimal? Salary { get; set; }
 
     public string? ColorHex { get; set; }
+
+    public Gender Gender { get; set; }
     #endregion
 
     #region Manual
@@ -51,11 +53,28 @@ public class EmployeeDTOSimplified
     public decimal? Salary { get; set; }
 
     public string? ColorHex { get; set; }
+
+    public Gender? Gender { get; set; }
     #endregion
 
     #region Manual
     public string? Serial { get; set; }
     #endregion
+}
+
+public class EmployeeDTOFrappe
+{
+    public string NamingSeries { get; set; } = "HR-EMP-";
+    
+    public string FirstName { get; set; }
+    public string Gender { get; set; }
+    
+    public DateTime DateOfBirth { get; set; }
+    public DateTime DateOfJoining { get; set; }
+
+    public string Status { get; set; } = "Active";
+
+    public string Company { get; set; } = "Stage";
 }
 
 public class EmployeeFormDTO : BaseFormDTO
@@ -89,6 +108,8 @@ public class EmployeeFormDTO : BaseFormDTO
     [StringLength(7, MinimumLength = 7)]
     public string ColorHex { get; set; }
 
+    public Gender? Gender { get; set; }
+
     public List<Guid>? JobSpecificationsIds { get; set; }
     public List<Guid>? GroupsIds { get; set; }
 }
@@ -117,6 +138,8 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     [StringLength(7, MinimumLength = 7)]
     public string ColorHex { get; set; }
     
+    public Gender? Gender { get; set; }
+    
     public List<Guid>? JobSpecificationsIds { get; set; }
     public List<Guid>? GroupsIds { get; set; }
 }
@@ -129,6 +152,7 @@ public class EmployeeFilter : BaseFilter
     public string? Name { get; set; }
     public string? Phone { get; set; }
     public string? Email { get; set; }
+    public Gender? Gender { get; set; }
 
     public decimal? MinSalary { get; set; }
     public decimal? MaxSalary { get; set; }

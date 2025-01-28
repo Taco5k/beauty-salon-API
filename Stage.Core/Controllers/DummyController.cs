@@ -17,12 +17,14 @@ public class DummyController : BaseController
     private readonly MasterDbContext _context;
     private readonly ICustomersService _customersService;
     private readonly IItemsService _itemsService;
+    private readonly IEmployeesService _employeesService;
 
-    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService)
+    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService)
     {
         _context = context;
         _customersService = customersService;
         _itemsService = itemsService;
+        _employeesService = employeesService;
     }
 
     [HttpPost("sync-customers")]
@@ -36,6 +38,13 @@ public class DummyController : BaseController
     public async Task<IActionResult> SyncItems()
     {
         await _itemsService.SyncAll();
+        return Ok();
+    }
+    
+    [HttpPost("sync-employees")]
+    public async Task<IActionResult> SyncEmployees()
+    {
+        await _employeesService.SyncAll();
         return Ok();
     }
 
