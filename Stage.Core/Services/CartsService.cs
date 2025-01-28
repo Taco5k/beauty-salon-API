@@ -9,7 +9,6 @@ using Stage.Core.Models.Entities;
 using Stage.Core.Services.Notifications;
 
 namespace Stage.Core.Services;
-
 public interface ICartsService
 {
 	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
@@ -198,6 +197,7 @@ public class CartsService : BaseService, ICartsService
 		var cart = await _context.GetById<Cart>(
 			actionForm.Id,
 			e => e
+				.Include(e => e.Customer)
 				.Include(e => e.Discount)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Item)
@@ -221,6 +221,12 @@ public class CartsService : BaseService, ICartsService
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
 
 			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
+			if (cart.PricePaid != 0)
+			{
+				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
+					"Payment Entry");
+				await FrappeClient.Submit("Payment Entry", paymentName);
+			}
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
 		}
@@ -240,6 +246,12 @@ public class CartsService : BaseService, ICartsService
 				actionForm.AmountToPayByWallet.GetValueOrDefault();
 			cart.EnsurePaidPriceIsValid();
 			
+			if (cart.PricePaid != 0)
+			{
+				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
+					"Payment Entry");
+				await FrappeClient.Submit("Payment Entry", paymentName);
+			}
 			_context.Update(cart);
 			await _context.SaveChangesAsync();
 			#endregion

@@ -135,4 +135,42 @@ public static class FrappeClient
         }
     }
 
+
+    public static async Task Submit(string doctype, string docName)
+    {
+#if SYNC_OFF
+    return;
+#endif
+        try
+        {
+            // Define the URL for the submit method in Frappe
+            var url = $"{_baseUrl}/api/resource/{doctype}/{docName}";
+
+            // Construct the payload for submission (Frappe API requires `action: 'submit'`)
+            var payload = new
+            {
+                action = "submit"
+            };
+
+            var jsonContent = JsonSerializer.Serialize(payload, _jsonOptions);
+            var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+            // Send a POST request to trigger the submission
+            var response = await _client.PutAsync(url, content);
+
+            // Ensure the request was successful
+            response.EnsureSuccessStatusCode();
+
+            // Parse the response to confirm submission
+            var responseString = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"Successfully submitted {doctype}: {docName}. Response: {responseString}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error submitting {doctype} {docName}: {ex.Message}");
+            ErrResponseThrower.InternalServerErr($"Failed to submit {doctype}: {docName} in Frappe");
+            throw;
+        }
+    }
+
 }
