@@ -485,7 +485,7 @@ namespace Stage.Core.Data.Migrations
                     b.Property<string>("FrappeId")
                         .HasColumnType("text");
 
-                    b.Property<int?>("Gender")
+                    b.Property<int>("Gender")
                         .HasColumnType("integer");
 
                     b.Property<bool>("IsDeleted")

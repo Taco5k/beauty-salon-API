@@ -27,7 +27,7 @@ public class Employee : BaseEntity
     [MaxLength(128)]
     public string Name { get; set; }
 
-    public Gender? Gender { get; set; }
+    public Gender Gender { get; set; } = Entities.Gender.MALE;
     
     [MaxLength(16)]
     public string? Phone { get; set; }

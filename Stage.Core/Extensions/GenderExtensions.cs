@@ -4,7 +4,7 @@ namespace Stage.Core.Extensions;
 
 public static class GenderExtensions
 {
-    public static string ToGenderName(this Gender? gender)
+    public static string ToGenderName(this Gender gender)
     {
         return gender switch
         {
