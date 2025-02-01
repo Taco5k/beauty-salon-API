@@ -81,6 +81,7 @@ public class CustomersService : BaseService, ICustomersService
 
 	public async Task<Response<CustomerDTO>> Create(CustomerFormDTO form)
 	{
+		await _context.EnsureCustomerPhoneIsUnique(form.Phone);
 		await _context.EnsureEntitiesIdsExists<CustomerTag>(form.TagsIds, "Customer tag ID not found");
 		await _context.EnsureEntityExists<Governorate>(form.GovernorateId, "Governorate not found");
 		await _context.EnsureEntityExists<City>(form.CityId, "Governorate not found");
@@ -112,6 +113,15 @@ public class CustomersService : BaseService, ICustomersService
 			i => i
 				.Include(e => e.Tags)
 			);
+
+		if (customer.Phone != update.Phone)
+		{
+			await _context.EnsureCustomerPhoneIsUnique(update.Phone);
+		}
+		else
+		{
+			update.Phone = null;
+		}
 		
 		_mapper.Map(update, customer, opts: opts => opts.Items["DbContext"] = _context);
 

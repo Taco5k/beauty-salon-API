@@ -1,4 +1,3 @@
-#define USE_DB_PROD
 #define USE_FIREBASE_OFF
 #define SET_LEGACY_TIMESTAMP
 #define RUN_PLAYGROUND_APP_OFF
@@ -38,30 +37,15 @@ FirebaseApp.Create(new AppOptions()
 var builder = WebApplication.CreateBuilder(args);
 ConfigProvider.config = builder.Configuration;
 FrappeClient.Init(
-#if USE_DB_DEV
-    builder.Configuration.GetSection("Frappe:Dev:BaseUrl").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Dev:Key").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Dev:Secret").Get<string>()
-#endif
-#if USE_DB_PROD    
-    builder.Configuration.GetSection("Frappe:Prod:BaseUrl").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Prod:Key").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Prod:Secret").Get<string>()
-#endif
+    builder.Configuration.GetSection("Frappe:BaseUrl").Get<string>(),
+    builder.Configuration.GetSection("Frappe:Key").Get<string>(),
+    builder.Configuration.GetSection("Frappe:Secret").Get<string>()
     );
 
 builder.Services.AddDbContext<MasterDbContext>(opt =>
 {
     opt.AddInterceptors(new DateSetterInterceptor());
-#if USE_DB_LOCAL
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
-#endif
-#if USE_DB_DEV    
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Dev"));
-#endif
-#if USE_DB_PROD
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Prod"));
-#endif
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("Default"));
 });
 
 builder.Services.AddCors(opt =>

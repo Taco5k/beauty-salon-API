@@ -77,6 +77,7 @@ public class AutoMapperProfile : Profile
         CreateMap<CustomerWallet,CustomerWalletDTO>().ReverseMap();
         
         CreateMap<CartPaymentLog,CartPaymentLogDTO>();
+        CreateMap<CartPaymentLog,CartPaymentLogDTO>();
 
         CreateMap<CartItem, CartItemDTO>()
             .ForMember(dest => dest.Item, opt => opt.MapFrom(src => src.Item))
