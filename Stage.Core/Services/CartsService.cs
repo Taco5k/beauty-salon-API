@@ -225,7 +225,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
 					"Payment Entry");
-				await FrappeClient.Submit("Payment Entry", paymentName);
+				//await FrappeClient.Submit("Payment Entry", paymentName); TODO-DELETE
 			}
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
@@ -250,7 +250,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
 					"Payment Entry");
-				await FrappeClient.Submit("Payment Entry", paymentName);
+				//await FrappeClient.Submit("Payment Entry", paymentName); TODO-DELETE
 			}
 			_context.Update(cart);
 			await _context.SaveChangesAsync();

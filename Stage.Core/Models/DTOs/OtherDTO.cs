@@ -2,6 +2,8 @@ namespace Stage.Core.Models.DTOs;
 
 public class PaymentEntryFrappeDTO
 {
+    public FrappeDocStatus Docstatus { get; set; } = FrappeDocStatus.SUBMITTED;
+    
     public string Series { get; set; } = "ACC-PAY-.YYYY.";
     public string PaymentType { get; set; } = "Receive";
     public string PaidFromAccountCurrency { get; set; } = "IQD";
@@ -22,4 +24,9 @@ public class PaymentEntryFrappeDTO
         PaidAmount = paidAmount;
         ReceivedAmount = PaidAmount;
     }
+}
+
+public enum FrappeDocStatus
+{
+    SUBMITTED = 1
 }
