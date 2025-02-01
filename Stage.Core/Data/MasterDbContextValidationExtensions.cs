@@ -49,6 +49,20 @@ public static class MasterDbContextValidationExtensions
 
     #endregion
 
+    #region Customer
+
+    public static async Task EnsureCustomerPhoneIsUnique(this MasterDbContext dbContext, string phone)
+    {
+        if (phone == null)
+            return;
+        
+        var invalid = await dbContext.Customers
+            .AnyAsync(e => e.Phone == phone);
+        if (invalid)
+            ErrResponseThrower.BadRequest("Phone number is taken");
+    }
+    #endregion
+
     #region Customer Wallet
 
     public static async Task EnsureAmountToPayByWalletIsValid(this MasterDbContext context,
