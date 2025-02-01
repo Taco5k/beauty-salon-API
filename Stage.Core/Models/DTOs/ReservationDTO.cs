@@ -171,6 +171,9 @@ public class ReservationFilter : BaseFilter
     
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
+    
+    public Guid? ItemId { get; set; }
+    public int? ItemCategoryDepth { get; set; }
 
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
     public ReservationState? State { get; set; }

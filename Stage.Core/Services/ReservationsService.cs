@@ -41,6 +41,11 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
 			.Where(e => filter.EmployeeId == null || e.EmployeeId == filter.EmployeeId)
+			.Where(e => filter.ItemId == null || e.ItemId == filter.ItemId)
+			
+			.Where(e => filter.ItemCategoryDepth == null || 
+			            (filter.ItemCategoryDepth == 0 && !e.Item.Category.Parents.Any(p => !p.IsDeleted)) || 
+			            (filter.ItemCategoryDepth == 1 && e.Item.Category.Parents.Any(p => !p.IsDeleted)))
 			
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			
