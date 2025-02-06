@@ -25,7 +25,7 @@ public class ItemCategoryDTO : BaseDTO
     #endregion
     
     #region Manual
-    public int TotalReservations { get; set; }
+    public int? TotalReservations { get; set; }
     #endregion
 }
 
@@ -108,4 +108,6 @@ public class ItemCategoryFilter : BaseFilter
     public bool? IsRoot { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+
+    public bool? IncludeTotalReservations { get; set; }
 }
