@@ -45,6 +45,9 @@ public class CartsService : BaseService, ICartsService
 			.ThenInclude(e => e.Discount)
 	        
 			.WhereBaseFilter(filter)
+			
+			.Where(e => e.Items.Any())
+            
 			.Where(e => e.State != CartState.PENDING)
 			
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)

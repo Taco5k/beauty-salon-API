@@ -137,9 +137,13 @@ public class AutoMapperProfile : Profile
         CreateMap<ItemCategory, ItemCategoryDTO>()
             .ForMember(dest => dest.Parents, opt => opt.MapFrom(src => src.Parents.Select(r => r.Parent)))
             .ForMember(dest => dest.Children, opt => opt.MapFrom(src => src.Children.Select(r => r.Child)));
+        //    .ForMember(dest => dest.TotalReservations, opt => opt.MapFrom((src, dest, destMember, context) =>
+        //        context.Items["IncludeTotalReservations"] is bool includeTotalReservations
+        //            ? src.
+        //            :));
             
         CreateMap<ItemCategory,ItemCategoryDTOSimplified>();
-        CreateMap<ItemCategoryFormDTO,ItemCategory>();
+        CreateMap<ItemCategoryFormDTO, ItemCategory>();
         CreateMap<ItemCategoryUpdateDTO,ItemCategory>()
             .IgnoreNullAndEmptyGuids();
 
