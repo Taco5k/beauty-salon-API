@@ -30,6 +30,12 @@ public class Cart : BaseEntity
     
     #region Non-Functional
     #endregion
+
+    #region Flat Logs
+    public DateTime? DateOfInvoice { get; set; }
+    public DateTime? DateOfCompleted { get; set; }
+    public DateTime? DateOfCanceled { get; set; }
+    #endregion
     
     #region Many-To-N
     public ICollection<CartItem> Items { get; set; } = new List<CartItem>();
@@ -50,7 +56,10 @@ public class Cart : BaseEntity
             ErrResponseThrower.BadRequest("Paid price is greater than total price");
 
         if (PricePaid == PriceTotal)
+        {
             State = CartState.COMPLETED;
+            DateOfCompleted = DateTime.UtcNow;
+        }
     }
 
     public static async Task<Cart> GetCustomerCart(MasterDbContext _context, Guid customerId)

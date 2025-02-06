@@ -36,6 +36,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0
@@ -72,6 +76,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0
@@ -111,6 +119,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0
@@ -158,6 +170,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0
@@ -208,6 +224,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0
@@ -252,6 +272,10 @@ public class ReservationsController : BaseController
     /// - PROCESSING = 4
     /// - DONE = 100
     /// - CANCELED = 102
+    /// - CONFIRMED = 1000
+    /// - REACHED = 1002
+    /// - REACHED_LATE = 1004
+    /// - NOT_REACHED = 1006
     ///
     /// Belongs To
     /// - CLINIC = 0

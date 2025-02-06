@@ -137,6 +137,7 @@ public class AutoMapperProfile : Profile
         CreateMap<ItemCategory, ItemCategoryDTO>()
             .ForMember(dest => dest.Parents, opt => opt.MapFrom(src => src.Parents.Select(r => r.Parent)))
             .ForMember(dest => dest.Children, opt => opt.MapFrom(src => src.Children.Select(r => r.Child)));
+            
         CreateMap<ItemCategory,ItemCategoryDTOSimplified>();
         CreateMap<ItemCategoryFormDTO,ItemCategory>();
         CreateMap<ItemCategoryUpdateDTO,ItemCategory>()

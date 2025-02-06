@@ -25,6 +25,7 @@ public class ItemCategoryDTO : BaseDTO
     #endregion
     
     #region Manual
+    public int TotalReservations { get; set; }
     #endregion
 }
 

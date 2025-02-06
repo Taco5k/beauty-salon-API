@@ -55,7 +55,12 @@ public enum ReservationState
     PROCESSING = 4,
     
     DONE = 100,
-    CANCELED = 102
+    CANCELED = 102,
+    
+    CONFIRMED = 1000,
+    REACHED = 1002,
+    REACHED_LATE = 1004,
+    NOT_REACHED = 1006
 }
 
 public enum ReservationReferral
