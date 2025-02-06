@@ -217,6 +217,7 @@ public class CartsService : BaseService, ICartsService
 			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
+			cart.DateOfInvoice = DateTime.UtcNow;
 			//TODO cart payment log
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
 

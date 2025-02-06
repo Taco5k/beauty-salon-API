@@ -11,6 +11,7 @@ namespace Stage.Core.Services;
 
 public interface IReservationsService
 {
+	#region CRUDs
 	Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter);
 	Task<Response<ReservationDTO>> GetById(Guid id);
 	Task<Response<ReservationDTO>> Create(ReservationFormDTO form);
@@ -18,7 +19,14 @@ public interface IReservationsService
 	Task Delete(Guid id);
 	
 	Task<Response<CustomerDTO>> CreateBulk(ReservationFormBulkDTO form);
+	#endregion
+
+	#region Other
 	Task Act(ReservationActionForm actionForm);
+
+	Task Excel(ReservationFilter filter);
+
+	#endregion
 }
 
 public class ReservationsService : BaseService, IReservationsService
@@ -125,9 +133,7 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.SoftDeleteOrException<Reservation>(id);
 		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
-
-	#endregion
-
+	
 	public async Task<Response<CustomerDTO>> CreateBulk(ReservationFormBulkDTO form)
 	{
 		if (form.CustomerId == null && form.NewCustomer != null)
@@ -167,6 +173,10 @@ public class ReservationsService : BaseService, IReservationsService
 		return new Response<CustomerDTO>(dto, null, 200);
 	}
 
+
+	#endregion
+
+	#region Other
 	public async Task Act(ReservationActionForm actionForm)
 	{
 		var reservation = await _context.GetByIdOrException<Reservation>(
@@ -205,4 +215,20 @@ public class ReservationsService : BaseService, IReservationsService
 		await ReservationLog.Capture(reservation.Id, actionForm.ActorId, _context);
 		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 	}
+
+	public async Task Excel(ReservationFilter filter)
+	{
+		var fileName = $"reservations_{DateTime.UtcNow:yyyyMMddHHmmss}.xlsx";
+		var filePath = Path.Combine("wwwroot", "excels", fileName);
+
+		var directory = Path.GetDirectoryName(filePath);
+		if (!Directory.Exists(directory))
+		{
+			Directory.CreateDirectory(directory);
+		}
+		
+        //TODO-FINISH
+		//using (var workbook = ne)
+	}
+	#endregion
 }

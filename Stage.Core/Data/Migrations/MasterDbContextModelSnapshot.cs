@@ -95,6 +95,15 @@ namespace Stage.Core.Data.Migrations
                     b.Property<Guid>("CustomerId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("DateOfCanceled")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateOfCompleted")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateOfInvoice")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
 
