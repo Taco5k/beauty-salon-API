@@ -30,6 +30,8 @@ public class ReservationDTO : BaseDTO
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
 
     public ReservationState? State { get; set; }
+    
+    public DateTime? DateOfExist { get; set; }
     #endregion
     
     #region Manual
@@ -94,6 +96,8 @@ public class ReservationFormDTO : BaseFormDTO
     public bool? IsWedding { get; set; }
     
     public ReservationReferral? Referral { get; set; }
+    
+    public DateTime? DateOfExist { get; set; }
     #endregion
 }
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
@@ -161,6 +165,8 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     public List<string>? Notes { get; set; }
     
     public bool? IsWedding { get; set; }
+    
+    public DateTime? DateOfExist { get; set; }
 }
 
 public class ReservationFilter : BaseFilter
