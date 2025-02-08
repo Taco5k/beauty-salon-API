@@ -106,7 +106,8 @@ public class ItemsService : BaseService, IItemsService
 		var item = await _context.GetOrException<Item>(e =>
 				e.Id == update.Id,
 			i => i
-				.Include(e => e.Discount));
+				.Include(e => e.Discount)
+				.Include(e => e.EmployeesGroups));
 		var tmp = item.Price; //TODO-FIX this is a temporary solution
 
 		_mapper.Map(update, item, opts: opts => opts.Items["DbContext"] = _context);
