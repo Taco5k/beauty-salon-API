@@ -243,15 +243,15 @@ public class CartsService : BaseService, ICartsService
 			#endregion
 
 			#region Pay
-			cart.PricePaid = 
-				cart.PricePaid.GetValueOrDefault() + 
+            var amountToPay = 
 				actionForm.AmountToPay.GetValueOrDefault() + 
 				actionForm.AmountToPayByWallet.GetValueOrDefault();
+            cart.PricePaid = cart.PricePaid.GetValueOrDefault() + amountToPay;
 			cart.EnsurePaidPriceIsValid();
 			
 			if (cart.PricePaid != 0)
 			{
-				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
+				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, amountToPay),
 					"Payment Entry");
 			}
 			_context.Update(cart);
