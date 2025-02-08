@@ -39,6 +39,8 @@ public class Reservation : BaseEntity
     public bool? IsWedding { get; set; }
 
     public ReservationReferral? Referral { get; set; }
+
+    public DateTime? DateOfExist { get; set; }
     #endregion
 
     #region Many-To-N

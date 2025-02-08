@@ -116,6 +116,10 @@ public class ReservationsService : BaseService, IReservationsService
 		
 		#region Stupid validation
 		var reservation = await _context.GetByIdOrException<Reservation>(update.Id);
+		if (update.Duration != null)
+			update.DateOfEnd = update.DateStart != null
+				? update.DateStart.Value.AddMinutes(update.Duration.Value)
+				: reservation.DateStart;
 		_mapper.Map(update, reservation, opts => opts.Items["DbContext"] = _context);
 		if (reservation.DateEnd != null && reservation.DateEnd < reservation.DateStart)
 			ErrResponseThrower.BadRequest("Reservation end date must be greater or equal to its start date");

@@ -35,7 +35,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("TagsId");
 
-                    b.ToTable("CustomerCustomerTag", (string)null);
+                    b.ToTable("CustomerCustomerTag");
                 });
 
             modelBuilder.Entity("EmployeeEmployeeJobSpecification", b =>
@@ -50,7 +50,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("JobSpecificationsId");
 
-                    b.ToTable("EmployeeEmployeeJobSpecification", (string)null);
+                    b.ToTable("EmployeeEmployeeJobSpecification");
                 });
 
             modelBuilder.Entity("EmployeeEmployeesGroup", b =>
@@ -65,7 +65,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("GroupsId");
 
-                    b.ToTable("EmployeeEmployeesGroup", (string)null);
+                    b.ToTable("EmployeeEmployeesGroup");
                 });
 
             modelBuilder.Entity("EmployeesGroupItem", b =>
@@ -80,7 +80,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ItemsId");
 
-                    b.ToTable("EmployeesGroupItem", (string)null);
+                    b.ToTable("EmployeesGroupItem");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
@@ -134,7 +134,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("DiscountId");
 
-                    b.ToTable("Carts", (string)null);
+                    b.ToTable("Carts");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CartItem", b =>
@@ -180,7 +180,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("CartItems", (string)null);
+                    b.ToTable("CartItems");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CartPaymentLog", b =>
@@ -214,7 +214,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CartId");
 
-                    b.ToTable("CartPaymentLogs", (string)null);
+                    b.ToTable("CartPaymentLogs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.City", b =>
@@ -246,7 +246,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("GovernorateId");
 
-                    b.ToTable("Cities", (string)null);
+                    b.ToTable("Cities");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
@@ -326,7 +326,7 @@ namespace Stage.Core.Data.Migrations
                         .IsUnique()
                         .HasFilter("\"Phone\" IS NOT NULL");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CustomerTag", b =>
@@ -353,7 +353,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CustomerTags", (string)null);
+                    b.ToTable("CustomerTags");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWallet", b =>
@@ -390,7 +390,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("CustomerWalletId");
 
-                    b.ToTable("CustomerWallets", (string)null);
+                    b.ToTable("CustomerWallets");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CustomerWalletLog", b =>
@@ -434,7 +434,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("WalletId");
 
-                    b.ToTable("CustomerWalletLogs", (string)null);
+                    b.ToTable("CustomerWalletLogs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Discount", b =>
@@ -463,7 +463,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Discounts", (string)null);
+                    b.ToTable("Discounts");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Employee", b =>
@@ -537,7 +537,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("JobTitleId");
 
-                    b.ToTable("Employees", (string)null);
+                    b.ToTable("Employees");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobSpecification", b =>
@@ -572,7 +572,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("EmployeeJobSpecifications", (string)null);
+                    b.ToTable("EmployeeJobSpecifications");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeeJobTitle", b =>
@@ -602,7 +602,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EmployeeJobTitles", (string)null);
+                    b.ToTable("EmployeeJobTitles");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.EmployeesGroup", b =>
@@ -629,7 +629,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EmployeesGroups", (string)null);
+                    b.ToTable("EmployeesGroups");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Governorate", b =>
@@ -656,7 +656,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Governorates", (string)null);
+                    b.ToTable("Governorates");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
@@ -734,7 +734,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("DiscountId");
 
-                    b.ToTable("Items", (string)null);
+                    b.ToTable("Items");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategory", b =>
@@ -781,7 +781,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ParentId");
 
-                    b.ToTable("ItemCategories", (string)null);
+                    b.ToTable("ItemCategories");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategoryRelation", b =>
@@ -814,7 +814,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ParentId");
 
-                    b.ToTable("ItemCategoryRelations", (string)null);
+                    b.ToTable("ItemCategoryRelations");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Notification", b =>
@@ -873,7 +873,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("NotifierId");
 
-                    b.ToTable("Notifications", (string)null);
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Reservation", b =>
@@ -892,6 +892,9 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("DateEnd")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateOfExist")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DateStart")
@@ -941,7 +944,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("Reservations", (string)null);
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.ReservationLog", b =>
@@ -997,7 +1000,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasIndex("ReservationId");
 
-                    b.ToTable("ReservationLogs", (string)null);
+                    b.ToTable("ReservationLogs");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.SystemSettings", b =>
@@ -1055,7 +1058,7 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettings", (string)null);
+                    b.ToTable("SystemSettings");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.User", b =>
@@ -1113,7 +1116,7 @@ namespace Stage.Core.Data.Migrations
                         .IsUnique()
                         .HasFilter("\"Email\" IS NOT NULL");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("CustomerCustomerTag", b =>
@@ -1339,7 +1342,7 @@ namespace Stage.Core.Data.Migrations
             modelBuilder.Entity("Stage.Core.Models.Entities.Item", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.ItemCategory", "Category")
-                        .WithMany()
+                        .WithMany("Items")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
@@ -1498,6 +1501,8 @@ namespace Stage.Core.Data.Migrations
             modelBuilder.Entity("Stage.Core.Models.Entities.ItemCategory", b =>
                 {
                     b.Navigation("Children");
+
+                    b.Navigation("Items");
 
                     b.Navigation("Parents");
                 });

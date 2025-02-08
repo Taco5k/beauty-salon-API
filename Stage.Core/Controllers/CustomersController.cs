@@ -255,4 +255,13 @@ public class CustomersController : BaseController
 	[HttpPost("{id}/send-qr")]
 	public async Task<IActionResult> SendQr() => Ok();
 	#endregion
+
+	#region Other
+
+	public async Task<ActionResult<Response<bool>>> IsPhoneTaken(string phone)
+	{
+		phone = phone.Normalize();
+		return Ok(await _customersService.IsPhoneTaken(phone));
+	}
+	#endregion
 }
