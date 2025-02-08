@@ -40,7 +40,7 @@ public class Reservation : BaseEntity
 
     public ReservationReferral? Referral { get; set; }
 
-    public DateTime? DateOfExist { get; set; }
+    public DateTime? DateOfExit { get; set; }
     #endregion
 
     #region Many-To-N

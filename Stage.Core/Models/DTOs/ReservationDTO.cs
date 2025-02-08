@@ -31,7 +31,7 @@ public class ReservationDTO : BaseDTO
 
     public ReservationState? State { get; set; }
     
-    public DateTime? DateOfExist { get; set; }
+    public DateTime? DateOfExit { get; set; }
     #endregion
     
     #region Manual
@@ -97,7 +97,7 @@ public class ReservationFormDTO : BaseFormDTO
     
     public ReservationReferral? Referral { get; set; }
     
-    public DateTime? DateOfExist { get; set; }
+    public DateTime? DateOfExit { get; set; }
     #endregion
 }
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>
@@ -171,7 +171,7 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     
     public bool? IsWedding { get; set; }
     
-    public DateTime? DateOfExist { get; set; }
+    public DateTime? DateOfExit { get; set; }
     #endregion
 }
 

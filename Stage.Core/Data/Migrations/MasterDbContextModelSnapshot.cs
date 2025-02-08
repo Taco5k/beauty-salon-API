@@ -894,7 +894,7 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("DateEnd")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<DateTime?>("DateOfExist")
+                    b.Property<DateTime?>("DateOfExit")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("DateStart")
