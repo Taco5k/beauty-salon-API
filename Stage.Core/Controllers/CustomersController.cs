@@ -258,6 +258,12 @@ public class CustomersController : BaseController
 
 	#region Other
 
+	/// <summary>
+	/// Is phone taken
+	/// </summary>
+	/// Required Roles: `Any`
+	[Authorize]
+	[HttpGet("is-phone-taken")]
 	public async Task<ActionResult<Response<bool>>> IsPhoneTaken(string phone)
 	{
 		phone = phone.Normalize();
