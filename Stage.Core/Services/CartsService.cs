@@ -227,8 +227,8 @@ public class CartsService : BaseService, ICartsService
 			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
 			if (cart.PricePaid != 0)
 			{
-				//var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
-				//	"Payment Entry");
+				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
+					"Payment Entry");
 			}
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
@@ -251,8 +251,8 @@ public class CartsService : BaseService, ICartsService
 			
 			if (cart.PricePaid != 0)
 			{
-				//var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
-				//	"Payment Entry");
+				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, cart.PricePaid.GetValueOrDefault()),
+					"Payment Entry");
 			}
 			_context.Update(cart);
 			await _context.SaveChangesAsync();

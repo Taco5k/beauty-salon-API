@@ -9,8 +9,8 @@ public class PaymentEntryFrappeDTO
     public string PaidFromAccountCurrency { get; set; } = "IQD";
     public string PartyType { get; set; } = "Customer";
     
-    public string PaidFrom { get; set; } = "1310 - Debtors - S";
-    public string PaidTo { get; set; } = "1110 - Cash - S";
+    public string PaidFrom { get; set; } = "1311 - مدينون - S";
+    public string PaidTo { get; set; } = "1655 - القاصة - S";
     
     public string PostingDate { get; set; }
     public string Party { get; set; }
