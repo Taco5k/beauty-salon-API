@@ -20,15 +20,16 @@ public interface ICustomersService
 	#endregion
 
 	#region Wallet
-
 	Task AddToWallet(Guid customerId, decimal amount);
-
 	Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter);
-
 	#endregion
 
 	#region Erp
 	Task SyncAll();
+	#endregion
+
+	#region Other
+	Task<Response<bool>> IsPhoneTaken(string phone);
 	#endregion
 }
 
@@ -193,6 +194,13 @@ public class CustomersService : BaseService, ICustomersService
 			_context.Update(customer);
 			await _context.SaveChangesAsync();
 		}
+	}
+
+	public async Task<Response<bool>> IsPhoneTaken(string phone)
+	{
+		bool isTaken = await _context.Customers
+			.AnyAsync(e => e.Phone == phone);
+		return new Response<bool>(isTaken, null, 200);
 	}
 
 	#endregion
