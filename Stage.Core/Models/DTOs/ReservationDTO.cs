@@ -138,6 +138,8 @@ public class ReservationFormBulkSingleItemDTO
     [Required] 
     public DateTime DateStart { get; set; }
     
+    public DateTime? DateOfExit { get; set; }
+    
     [Range(0, long.MaxValue)] 
     public long? Duration { get; set; }
     
