@@ -198,6 +198,7 @@ public class ReservationsController : BaseController
 	{
 		update.Id = id;
 		update.ActorId = CurId;
+		
 		await _reservationsService.Update(update);
 		
 		return Ok();

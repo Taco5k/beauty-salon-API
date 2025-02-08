@@ -152,8 +152,13 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     [JsonIgnore]
     [BindNever]
     public Guid ActorId { get; set; }
+
+    [JsonIgnore]
+    [BindNever]
+    public DateTime? DateOfEnd { get; set; }
     #endregion
-    
+
+    #region External
     public Guid? ItemId { get; set; }
     public Guid? EmployeeId { get; set; }
     
@@ -167,6 +172,7 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     public bool? IsWedding { get; set; }
     
     public DateTime? DateOfExist { get; set; }
+    #endregion
 }
 
 public class ReservationFilter : BaseFilter
