@@ -156,6 +156,7 @@ public class ReservationsService : BaseService, IReservationsService
 			DateStart = item.DateStart,
 			Duration = item.Duration,
 			Notes = item.Notes,
+			DateOfExit = item.DateOfExit,
 			IsWedding = item.IsWedding
 		});
 
