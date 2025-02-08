@@ -292,20 +292,12 @@ public class ReservationsController : BaseController
     /// - PHONE_B = 12
     /// - PHONE_C = 14
     /// - DUMMY = 69
-    /// 
-    /// Action:
-    /// - CANCEL = 0
-    /// - SET_WAITING = 2
-    /// - SET_PROCESSING = 4
-    /// - SET_DONE = 6
 	/// </remarks>
 	[Authorize(Roles = "super-admin,admin,rec")]
-	[HttpPut("{id}/act")]
-	public async Task<IActionResult> Act(Guid id, [Required] ReservationActionForm actionForm)
+	[HttpPut("{id}/{state:int}")]
+	public async Task<IActionResult> Act(Guid id, ReservationState state)
 	{
-		actionForm.Id = id;
-		actionForm.ActorId = CurId;
-		await _reservationsService.Act(actionForm);
+		await _reservationsService.SetState(id, state);
 		return Ok();
 	}
 }
