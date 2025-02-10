@@ -52,7 +52,10 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.EmployeeId == null || e.EmployeeId == filter.EmployeeId)
 			.Where(e => filter.ItemId == null || e.ItemId == filter.ItemId)
 			
-			.Where(e => filter.ItemCategoryId == null || e.Item.CategoryId == filter.ItemCategoryId)
+			.Where(e => 
+				filter.ItemCategoryId == null || 
+				e.Item.CategoryId == filter.ItemCategoryId || 
+				e.Item.Category.Parents.Any(e => e.ParentId == filter.ItemCategoryId))
 			.Where(e => filter.ItemCategoryDepth == null || 
 			            (filter.ItemCategoryDepth == 0 && !e.Item.Category.Parents.Any(p => !p.IsDeleted)) || 
 			            (filter.ItemCategoryDepth == 1 && e.Item.Category.Parents.Any(p => !p.IsDeleted)))
