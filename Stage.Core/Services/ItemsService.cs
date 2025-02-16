@@ -122,8 +122,17 @@ public class ItemsService : BaseService, IItemsService
 	    await _context.SaveChangesAsync();
 	}
 	
-	public async Task Delete(Guid id) =>
+	public async Task Delete(Guid id)
+	{
+		var itemIsInProcessingCarts = await _context.CartItems
+			.Where(e => e.ItemId == id)
+			.Where(e => e.Cart.State == CartState.PROCESSING)
+			.AnyAsync();
+		if (itemIsInProcessingCarts)
+			ErrResponseThrower.BadRequest("Item is used in some carts, delete it from the carts first in order to delete the item");
+		
 	    await _context.SoftDeleteOrException<Item>(id);
+	}
 
 	public async Task SyncAll()
 	{

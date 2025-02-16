@@ -156,7 +156,8 @@ public class CartsService : BaseService, ICartsService
 		{
 			await _context.EnsureEntityExists<Item>(cartItemForm.ItemId, "Item not found");
 			await _context.EnsureEntityExists<Employee>(cartItemForm.EmployeeId, "Employee not found");
-			await _context.EnsureCartItemBelongsToThisCart(cartItemForm.Id, update.Id);
+			if (cartItemForm.Id != null)
+				await _context.EnsureCartItemBelongsToThisCart(cartItemForm.Id, update.Id);
 
 			if (cartItemForm.Id != null)
 			{
