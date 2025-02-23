@@ -297,7 +297,7 @@ public class ReservationsController : BaseController
 	[HttpPut("{id}/{state:int}")]
 	public async Task<IActionResult> Act(Guid id, ReservationState state)
 	{
-		await _reservationsService.SetState(id, state);
+		await _reservationsService.SetState(id, state, CurId);
 		return Ok();
 	}
 }

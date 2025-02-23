@@ -19,7 +19,7 @@ public interface IReservationsService
 	Task Delete(Guid id);
 	
 	Task<Response<CustomerDTO>> CreateBulk(ReservationFormBulkDTO form);
-	Task SetState(Guid reservationid, ReservationState state);
+	Task SetState(Guid reservationid, ReservationState state, Guid actorId);
 	#endregion
 
 	#region Other
@@ -183,12 +183,13 @@ public class ReservationsService : BaseService, IReservationsService
 		return new Response<CustomerDTO>(dto, null, 200);
 	}
 
-	public async Task SetState(Guid reservationid, ReservationState state)
+	public async Task SetState(Guid reservationid, ReservationState state, Guid actorId)
 	{
 		var reservation = await _context.GetByIdOrException<Reservation>(reservationid);
 		reservation.State = state;
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
+		await ReservationLog.Capture(reservation.Id, actorId, _context);
 	}
 
 	#endregion
