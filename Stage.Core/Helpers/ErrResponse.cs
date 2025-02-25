@@ -37,7 +37,7 @@ public static class ErrResponseThrower
     {
         throw new ErrResponseException(msgKey, 400, args);
     }
-    public static void Unauthorized(string msgKey = "Unauthorized", params object[] args)
+public static void Unauthorized(string msgKey = "Unauthorized", params object[] args)
     {
         throw new ErrResponseException(msgKey, 401, args);
     }

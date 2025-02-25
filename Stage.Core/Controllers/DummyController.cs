@@ -18,13 +18,22 @@ public class DummyController : BaseController
     private readonly ICustomersService _customersService;
     private readonly IItemsService _itemsService;
     private readonly IEmployeesService _employeesService;
+    private readonly IQrSenderService _qrSenderService;
 
-    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService)
+    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService)
     {
         _context = context;
         _customersService = customersService;
         _itemsService = itemsService;
         _employeesService = employeesService;
+        _qrSenderService = qrSenderService;
+    }
+
+    [HttpPost("test-sms")]
+    public async Task<IActionResult> TestSms(string to)
+    {
+        await _qrSenderService.Test(to);
+        return Ok();
     }
 
     [HttpPost("sync-customers")]

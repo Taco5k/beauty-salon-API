@@ -23,6 +23,7 @@ public class CustomerDTO : BaseDTO
     
     public string? Name { get; set; }
     
+    public string? PhoneCountryCode { get; set; }
     public string? Phone { get; set; }
     
     public string? Email { get; set; }
@@ -57,6 +58,7 @@ public class CustomerDTOSimplified
     
     public string? Name { get; set; }
     
+    public string? PhoneCountryCode { get; set; }
     public string? Phone { get; set; }
     
     public string? Email { get; set; }
@@ -103,6 +105,9 @@ public class CustomerFormDTO : BaseFormDTO
     [StringLength(128, MinimumLength = 2)]
     public string Name { get; set; }
     
+    [MaxLength(4)]
+    public string? PhoneCountryCode { get; set; }
+    
     [MaxLength(16)]
     public string? Phone { get; set; }
     
@@ -127,8 +132,12 @@ public class CustomerUpdateDTO : BaseUpdateDTO
     public Guid? GovernorateId { get; set; }
     public Guid? CityId { get; set; }
     
+    
     [StringLength(128, MinimumLength = 2)]
     public string? Name { get; set; }
+    
+    [StringLength(4)]
+    public string? PhoneCountryCode { get; set; }
     
     [StringLength(16)]
     public string? Phone { get; set; }

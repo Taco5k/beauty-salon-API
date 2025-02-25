@@ -29,14 +29,20 @@ public class Customer : BaseEntity
     public CreationType CreationType { get; set; }
 
     public string? Qr { get; set; }
+    
+    
+    [MaxLength(4)]
+    public string? PhoneCountryCode { get; set; }
+    
+    [MaxLength(12)]
+    public string? Phone { get; set; }
+    
     #endregion
     
     #region Non-Functional
     [MaxLength(128)]
     public string Name { get; set; }
     
-    [MaxLength(16)]
-    public string? Phone { get; set; }
     
     [MaxLength(64)]
     public string? Email { get; set; }

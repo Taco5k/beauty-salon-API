@@ -31,6 +31,8 @@ public class Reservation : BaseEntity
     public DateTime DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     public long? Duration { get; set; }
+
+    public string? Qr { get; set; }
     #endregion
     
     #region Non-Functional

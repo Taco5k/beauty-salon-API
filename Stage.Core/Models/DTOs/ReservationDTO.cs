@@ -17,6 +17,8 @@ public class ReservationDTO : BaseDTO
 
     public EmployeeDTOSimplified? Employee { get; set; }
 
+    public string? Qr { get; set; }
+
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
     public long? Duration { get; set; }
@@ -98,6 +100,9 @@ public class ReservationFormDTO : BaseFormDTO
     public ReservationReferral? Referral { get; set; }
     
     public DateTime? DateOfExit { get; set; }
+
+    public bool? SendSms { get; set; } = false;
+
     #endregion
 }
 public class ReservationFormValidator : AbstractValidator<ReservationFormDTO>

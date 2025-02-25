@@ -302,8 +302,12 @@ namespace Stage.Core.Data.Migrations
                         .HasColumnType("character varying(1024)");
 
                     b.Property<string>("Phone")
-                        .HasMaxLength(16)
-                        .HasColumnType("character varying(16)");
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)");
+
+                    b.Property<string>("PhoneCountryCode")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
 
                     b.Property<string>("Qr")
                         .HasColumnType("text");
@@ -921,6 +925,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<List<string>>("Notes")
                         .HasMaxLength(32)
                         .HasColumnType("text[]");
+
+                    b.Property<string>("Qr")
+                        .HasColumnType("text");
 
                     b.Property<int?>("Referral")
                         .HasColumnType("integer");
