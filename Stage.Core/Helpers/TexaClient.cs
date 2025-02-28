@@ -23,7 +23,7 @@ public static class TexaClient
                 phoneNumbers = new[] { to },
                 content = msg,
                 projectCode = _code,
-                imageUrl = imgUrl ?? ""
+                imageUrl = imgUrl
             };
             var reqBodyJson = JsonConvert.SerializeObject(reqBody);
             var reqMsg = new HttpRequestMessage(HttpMethod.Post, _url)
