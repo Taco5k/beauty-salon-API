@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
+using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Services;
 
@@ -27,6 +28,8 @@ public class QrSenderService : IQrSenderService
 
     public async Task SendReservationQr(Guid id)
     {
+        await _context.EnsureEntityExists<Reservation>(id);
+        
         var data = await _context.Reservations
             .Where(e => e.Id == id)
             .Select(e => new

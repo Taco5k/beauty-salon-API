@@ -6,6 +6,7 @@ using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
 using Stage.Core.Services;
+using Task = DocumentFormat.OpenXml.Office2021.DocumentTasks.Task;
 
 namespace Stage.Core.Controllers;
 
@@ -15,10 +16,12 @@ namespace Stage.Core.Controllers;
 public class ReservationsController : BaseController
 {
 	private readonly IReservationsService _reservationsService;
+	private readonly IQrSenderService _qrSenderService;
 
-	public ReservationsController(IReservationsService reservationsService)
+	public ReservationsController(IReservationsService reservationsService, IQrSenderService qrSenderService)
 	{
 		_reservationsService = reservationsService;
+		_qrSenderService = qrSenderService;
 	}
 	
 	#region CRUDs
@@ -205,6 +208,8 @@ public class ReservationsController : BaseController
 	}
 	#endregion
 
+	#region Create Bulk
+
 	/// <summary>
 	/// Creates new instances
 	/// </summary>
@@ -259,6 +264,9 @@ public class ReservationsController : BaseController
 		return Ok(await _reservationsService.CreateBulk(form));
 	}
 	
+	#endregion
+
+	#region Actions
 	/// <summary>
 	/// Act upon a reservation, e.g. canceling it
 	/// </summary>
@@ -300,4 +308,22 @@ public class ReservationsController : BaseController
 		await _reservationsService.SetState(id, state, CurId);
 		return Ok();
 	}
+	
+	#endregion
+
+	#region Send Qr
+
+	/// <summary>
+	/// Sends the reservation details and qr through whatsapp
+	/// </summary>
+	/// <returns></returns>
+	[Authorize(Roles = "super-admin")]
+	[HttpPost("{id}/send-sms")]
+	public async Task<IActionResult> SendQr(Guid id)
+	{
+		await _qrSenderService.SendReservationQr(id);
+		return Ok();
+	}
+
+	#endregion
 }
