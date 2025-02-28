@@ -30,9 +30,9 @@ public class DummyController : BaseController
     }
 
     [HttpPost("test-sms")]
-    public async Task<IActionResult> TestSms(string to)
+    public async Task<IActionResult> TestSms(string to, string path)
     {
-        await _qrSenderService.Test(to);
+        await _qrSenderService.Test(to, path);
         return Ok();
     }
 
