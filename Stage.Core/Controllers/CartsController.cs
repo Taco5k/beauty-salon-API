@@ -15,10 +15,12 @@ namespace Stage.Core.Controllers;
 public class CartsController : BaseController
 {
 	private readonly ICartsService _cartsService;
+	private readonly IQrSenderService _qrSenderService;
 
-	public CartsController(ICartsService cartsService)
+	public CartsController(ICartsService cartsService, IQrSenderService qrSenderService)
 	{
 		_cartsService = cartsService;
+		_qrSenderService = qrSenderService;
 	}
 	
 	#region CRUDs
@@ -202,5 +204,23 @@ public class CartsController : BaseController
 		});
 		return Ok();
 	}
+	#endregion
+
+	#region Send Qr
+
+	/// <summary>
+	/// Sends the invoice qr and details
+	/// </summary>
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
+	[HttpPost("{id}/send-sms")]
+	public async Task<IActionResult> SendSms(Guid id)
+	{
+		await _qrSenderService.SendInvoiceQr(id);
+		return Ok();
+	}
+
 	#endregion
 }

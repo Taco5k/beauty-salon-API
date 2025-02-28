@@ -18,11 +18,15 @@ public class CustomersController : BaseController
 {
 	private readonly ICustomersService _customersService;
 	private readonly ICartsService _cartsService;
+	private readonly PhoneNumberNormalizer _phoneNumberNormalizer;
+	private readonly IQrSenderService _qrSenderService;
 
-	public CustomersController(ICustomersService customersService, ICartsService cartsService)
+	public CustomersController(ICustomersService customersService, ICartsService cartsService, PhoneNumberNormalizer phoneNumberNormalizer, IQrSenderService qrSenderService)
 	{
 		_customersService = customersService;
 		_cartsService = cartsService;
+		_phoneNumberNormalizer = phoneNumberNormalizer;
+		_qrSenderService = qrSenderService;
 	}
 	
 	#region CRUDs
@@ -90,6 +94,12 @@ public class CustomersController : BaseController
 	{
 		form.CreatorId = CurId;
 		form.CreationType = CreationType.NORMAL_CRUD;
+		
+		if (form.Phone != null)
+			form.Phone = _phoneNumberNormalizer.Normalize(form.Phone);
+		if (form.PhoneCountryCode != null)
+			form.PhoneCountryCode = _phoneNumberNormalizer.Normalize(form.PhoneCountryCode);
+		
 		return Ok(await _customersService.Create(form));
 	}
 
@@ -252,8 +262,13 @@ public class CustomersController : BaseController
 	/// - This feature is just a placeholder for now
 	/// </remarks>
 	[Authorize]
-	[HttpPost("{id}/send-qr")]
-	public async Task<IActionResult> SendQr() => Ok();
+	[HttpPost("{id}/send-sms")]
+	public async Task<IActionResult> SendSms(Guid id)
+	{
+		await _qrSenderService.SendCustomerQr(id);
+		return Ok();
+	}
+
 	#endregion
 
 	#region Other
