@@ -37,6 +37,7 @@ public class QrSenderService : IQrSenderService
             .FirstOrDefaultAsync();
         
         var qrImgPath = await QrGenerator.GenAndSaveQr(id.ToString());
+        var path = $"{_baseUrl}/{qrImgPath}";
         await TexaClient.Send(data.phone, "Your reservation QR", qrImgPath);
     }
 }
