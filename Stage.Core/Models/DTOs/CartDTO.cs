@@ -124,6 +124,9 @@ public class CartFilter : BaseFilter
     public decimal? MinDiscountAmount { get; set; }
     public decimal? MaxDiscountAmount { get; set; }
 
+    public DateTime? MinDateOfInvoice { get; set; }
+    public DateTime? MaxDateOfInvoice { get; set; }
+
     public bool? IsEmpty { get; set; }
 }
 

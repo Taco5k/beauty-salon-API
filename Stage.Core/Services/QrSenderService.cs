@@ -1,0 +1,42 @@
+using Microsoft.EntityFrameworkCore;
+using Stage.Core.Data;
+using Stage.Core.Helpers;
+
+namespace Stage.Core.Services;
+
+public interface IQrSenderService
+{
+    Task Test(string to);
+    Task SendReservationQr(Guid id);
+}
+public class QrSenderService : IQrSenderService
+{
+    private readonly MasterDbContext _context;
+    private readonly string _baseUrl;
+
+    public QrSenderService(MasterDbContext context)
+    {
+        _context = context;
+        _baseUrl = ConfigProvider.config.GetSection("BaseUrl").Get<string>();
+    }
+
+    public async Task Test(string to)
+    {
+        await TexaClient.Send(to, "Hi");
+    }
+
+    public async Task SendReservationQr(Guid id)
+    {
+        var data = await _context.Reservations
+            .Where(e => e.Id == id)
+            .Select(e => new
+            {
+                name = e.Customer.Name,
+                phone = e.Customer.Phone
+            })
+            .FirstOrDefaultAsync();
+        
+        var qrImgPath = await QrGenerator.GenAndSaveQr(id.ToString());
+        await TexaClient.Send(data.phone, "Your reservation QR", qrImgPath);
+    }
+}

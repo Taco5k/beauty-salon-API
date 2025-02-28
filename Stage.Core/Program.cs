@@ -41,6 +41,10 @@ FrappeClient.Init(
     builder.Configuration.GetSection("Frappe:Key").Get<string>(),
     builder.Configuration.GetSection("Frappe:Secret").Get<string>()
     );
+TexaClient.Init(
+    builder.Configuration.GetSection("Texa:Url").Get<string>(),
+    builder.Configuration.GetSection("Texa:Code").Get<string>()
+    );
 
 builder.Services.AddDbContext<MasterDbContext>(opt =>
 {

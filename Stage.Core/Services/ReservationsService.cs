@@ -34,10 +34,12 @@ public class ReservationsService : BaseService, IReservationsService
 {
 	private readonly ICustomersService _customersService;
 	private readonly IMasterHubService _masterHubService;
-	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IMasterHubService masterHubService) : base(context, mapper)
+	private readonly IQrSenderService _qrSenderService;
+	public ReservationsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IMasterHubService masterHubService, IQrSenderService qrSenderService) : base(context, mapper)
 	{
 		_customersService = customersService;
 		_masterHubService = masterHubService;
+		_qrSenderService = qrSenderService;
 	}
 
 	#region CRUDs
@@ -109,6 +111,12 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.SaveChangesAsync();
 		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
 
+		reservation.Qr = await QrGenerator.GenAndSaveQr(reservation.Id.ToString());
+		if (form.SendSms == true)
+		{
+			await _qrSenderService.SendReservationQr(reservation.Id);
+			//await TexaClient
+		}
 
 		var dto = await _context.GetById<Reservation,ReservationDTO>(reservation.Id);
 		return new Response<ReservationDTO>(dto, null, 200);
