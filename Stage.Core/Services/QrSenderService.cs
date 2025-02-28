@@ -32,12 +32,22 @@ public class QrSenderService : IQrSenderService
             .Select(e => new
             {
                 name = e.Customer.Name,
-                phone = e.Customer.Phone
+                phone = e.Customer.Phone,
+                date = e.DateStart,
+                itemName = e.Item.Name,
+                employeeName = e.Employee.Name
             })
             .FirstOrDefaultAsync();
+
+        var msg = "تفاصيل حجز Stage Beauty Center" +
+                  $"\nالاسم: {data.name}" +
+                  $"\nرقم الهاتف: {data.phone}" +
+                  $"\nالموعد: {data.date:D}" +
+                  $"\nالمنتج\\الخدمة: {data.itemName}" +
+                  $"\nمقدم الخدمة: {data.employeeName}";
         
         var qrImgPath = await QrGenerator.GenAndSaveQr(id.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
-        await TexaClient.Send(data.phone, "Your reservation QR", path);
+        await TexaClient.Send(data.phone, msg, path);
     }
 }
