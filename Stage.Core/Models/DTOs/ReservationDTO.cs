@@ -151,6 +151,8 @@ public class ReservationFormBulkSingleItemDTO
     [MaxLength(32)] public List<string>? Notes { get; set; }
 
     public bool? IsWedding { get; set; }
+
+    public bool? SendSms { get; set; } = true;
 }
 
 public class ReservationUpdateDTO : BaseUpdateDTO
