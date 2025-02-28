@@ -316,8 +316,10 @@ public class ReservationsController : BaseController
 	/// <summary>
 	/// Sends the reservation details and qr through whatsapp
 	/// </summary>
-	/// <returns></returns>
-	[Authorize(Roles = "super-admin")]
+	/// <remarks>
+	/// Required Roles: `Any`
+	/// </remarks>
+	[Authorize]
 	[HttpPost("{id}/send-sms")]
 	public async Task<IActionResult> SendQr(Guid id)
 	{
