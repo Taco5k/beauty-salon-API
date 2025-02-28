@@ -6,7 +6,7 @@ namespace Stage.Core.Services;
 
 public interface IQrSenderService
 {
-    Task Test(string to);
+    Task Test(string to, string? imgPath = null);
     Task SendReservationQr(Guid id);
 }
 public class QrSenderService : IQrSenderService
@@ -20,9 +20,9 @@ public class QrSenderService : IQrSenderService
         _baseUrl = ConfigProvider.config.GetSection("BaseUrl").Get<string>();
     }
 
-    public async Task Test(string to)
+    public async Task Test(string to, string? imgPath = null)
     {
-        await TexaClient.Send(to, "Hi");
+        await TexaClient.Send(to, "Hi", imgPath);
     }
 
     public async Task SendReservationQr(Guid id)

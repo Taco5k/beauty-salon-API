@@ -29,7 +29,8 @@ public static class TexaClient
             var reqMsg = new HttpRequestMessage(HttpMethod.Post, _url)
             {
                 Content = new StringContent(reqBodyJson, Encoding.UTF8, "application/json-patch+json")
-            };
+            }; //I just want a string for a curl of this fucking thing
+            string curl = $"curl -X {reqMsg.Method.Method} {reqMsg.RequestUri} " + string.Join(" ", reqMsg.Headers.Select(h => $"-H \"{h.Key}: {string.Join(", ", h.Value)}\"")) + (reqMsg.Content != null ? $" -d \"{reqMsg.Content.ReadAsStringAsync().Result}\"" : "");
 
             try
             {
