@@ -204,6 +204,7 @@ public class CartsService : BaseService, ICartsService
 		var cart = await _context.GetById<Cart>(
 			actionForm.Id,
 			e => e
+				.Include(e=>e.PaymentLogs)
 				.Include(e => e.Customer)
 				.Include(e => e.Discount)
 				.Include(e => e.Items)
@@ -222,6 +223,8 @@ public class CartsService : BaseService, ICartsService
 			cart.State = CartState.INVOICE;
 			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
 			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
+			if (cart.PricePaid == 0)
+				cart.State = CartState.UNPAID;
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
 			cart.DateOfInvoice = DateTime.UtcNow;
@@ -240,7 +243,7 @@ public class CartsService : BaseService, ICartsService
 		else if (actionForm.Action == CartAction.PAY)
 		{
 			#region Pre-Pay
-			if (cart.State != CartState.INVOICE)
+			if (cart.State != CartState.INVOICE &&cart.State != CartState.UNPAID)
 				ErrResponseThrower.BadRequest("This cart is not an invoice yet");
 
 			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
