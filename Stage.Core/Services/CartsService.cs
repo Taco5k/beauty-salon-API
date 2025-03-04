@@ -27,6 +27,7 @@ public class CartsService : BaseService, ICartsService
 	private readonly ICustomersService _customersService;
 	private readonly IHelperNotifications _helperNotifications;
 	private readonly IHttpContextAccessor _httpContextAccessor;
+	
 	public CartsService(MasterDbContext context, IMapper mapper, ICustomersService customersService, IHelperNotifications helperNotifications, IHttpContextAccessor httpContextAccessor): base(context, mapper)
 	{
 		_customersService = customersService;
@@ -239,6 +240,19 @@ public class CartsService : BaseService, ICartsService
 			}
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
+			if(actionForm.SendWhatsAppNotificationForSetInvoice.GetValueOrDefault())
+				await TexaClient.Send(
+				cart.Customer.PhoneCountryCode + cart.Customer.Phone,
+				$"📢 *Invoice Created Successfully!* 🧾\n\n" +
+				$"👤 *Customer:* {cart.Customer.Name}\n" +
+				$"📅 *Date:* {cart.CreatedAt:yyyy-MM-dd HH:mm}\n" +
+				$"🛒 *Items Purchased:* {string.Join(", ", cart.Items.Select(e => e.Item.Name))}\n\n" +
+				$"💰 *Total Amount:* {cart.PriceTotal}\n\n" +
+				$"✅ Thank you for your purchase! If you have any questions, feel free to contact us."
+				);
+
+
+			
 		}
 		else if (actionForm.Action == CartAction.PAY)
 		{

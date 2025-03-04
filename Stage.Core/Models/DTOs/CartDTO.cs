@@ -145,6 +145,7 @@ public class CartActionForm
     [Range(0, (double)decimal.MaxValue)] public decimal? AmountToPayByWallet { get; set; } = 0;
 
     public DiscountUpdateDTO? Discount { get; set; }
+    public bool? SendWhatsAppNotificationForSetInvoice { get; set; } = false;
 }
 
 public class CartActionFormValidator : AbstractValidator<CartActionForm>
