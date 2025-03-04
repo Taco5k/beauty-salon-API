@@ -11,7 +11,7 @@ using Stage.Core.Services.Notifications;
 namespace Stage.Core.Services;
 public interface ICartsService
 {
-	Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter);
+	Task<CartsRespone<PagedList<CartDTO>>> GetAll(CartFilter filter);
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
 	Task<Response<CartDTO>> Create(CartFormDTO form);
@@ -35,9 +35,10 @@ public class CartsService : BaseService, ICartsService
 		_httpContextAccessor = httpContextAccessor;
 	}
 
-	public async Task<Response<PagedList<CartDTO>>> GetAll(CartFilter filter)
+	public async Task<CartsRespone<PagedList<CartDTO>>> GetAll(CartFilter filter)
 	{
-		var carts = await _context.Carts
+		
+		var query =  _context.Carts
 			.Include(e => e.Discount)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
@@ -82,13 +83,17 @@ public class CartsService : BaseService, ICartsService
 					(filter.IsEmpty == null) || 
 					(filter.IsEmpty == true && !e.Items.Any()) ||
 					(filter.IsEmpty == false && e.Items.Any())
-						)
+						);
+		decimal? totalPrice = await query.SumAsync(e => e.PriceTotal);
+		decimal? totalPaid = await query.SumAsync(e => e.PricePaid);
+		decimal? totalRemaining = totalPrice - totalPaid;
 			
+		var carts = await query
 			.OrderByCreationDate()
 			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
 
-		return new Response<PagedList<CartDTO>>(carts, null, 200);
+		return new CartsRespone<PagedList<CartDTO>>(carts, null, 200,totalPrice,totalPaid,totalRemaining);
 	}
 
 	public async Task<Response<CartDTO>> GetById(Guid id)
