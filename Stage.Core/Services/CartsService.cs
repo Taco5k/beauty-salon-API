@@ -88,10 +88,13 @@ public class CartsService : BaseService, ICartsService
 		decimal? totalPaid = await query.SumAsync(e => e.PricePaid);
 		decimal? totalRemaining = totalPrice - totalPaid;
 			
-		var carts = await query
-			.OrderByCreationDate()
-			.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
-			.Paginate(filter);
+		var carts = filter.SortByDateOfInvoice
+			? await query.OrderByDescending(cart => cart.DateOfInvoice ?? DateTime.MinValue) // Nulls go last
+				.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
+				.Paginate(filter)
+			: await query.OrderBy(cart => cart.CreatedAt) // Normal order
+				.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
+				.Paginate(filter);
 
 		return new CartsRespone<PagedList<CartDTO>>(carts, null, 200,totalPrice,totalPaid,totalRemaining);
 	}
