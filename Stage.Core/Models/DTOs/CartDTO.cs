@@ -129,6 +129,8 @@ public class CartFilter : BaseFilter
 
     public bool? IsEmpty { get; set; }
     public bool SortByDateOfInvoice { get; set; } = false;
+    
+    public List<ItemCategoryBelongsTo>? BelongsTo { get; set; }
 }
 
 public class CartActionForm
