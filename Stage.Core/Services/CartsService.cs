@@ -39,6 +39,9 @@ public class CartsService : BaseService, ICartsService
 	{
 		
 		var query =  _context.Carts
+			.Include(e=>e.Items)
+			.ThenInclude(e=>e.Item)
+			.ThenInclude(e=>e.Category)				// todo this probably affects performance
 			.Include(e => e.Discount)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
@@ -63,8 +66,8 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => filter.Serial == null || e.Serial == filter.Serial)
 			
 			.Where(e => filter.States == null || filter.States.Contains(e.State))
-	        
-			.Where(e => filter.MinPricePaid == null || e.PricePaid >= filter.MinPricePaid)
+			.Where(e=>filter.BelongsTo==null || (  e.Items.Any(ci => ci.Item.Category != null && 
+			                                                            filter.BelongsTo.Contains(ci.Item.Category.BelongsTo.Value))))
 			.Where(e => filter.MaxPricePaid == null || e.PricePaid <= filter.MaxPricePaid)
 	        
 			.Where(e => filter.MinPriceTotal == null || e.PriceTotal >= filter.MinPriceTotal)
