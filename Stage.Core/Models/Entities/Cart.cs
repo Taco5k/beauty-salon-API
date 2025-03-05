@@ -57,7 +57,7 @@ public class Cart : BaseEntity
 
         if (PricePaid == PriceTotal)
         {
-            State = CartState.COMPLETED;
+            State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;
         }
     }
@@ -138,9 +138,11 @@ public enum CartState
 {
     PENDING = 0,
     PROCESSING = 2,
+    UNPAID= 3,
+    
     
     INVOICE = 4,
-    
+    COMPLETED_BY_PARTIAL_PAYMENTS = 8,
     COMPLETED = 10,
     CANCELED = 12
 }
