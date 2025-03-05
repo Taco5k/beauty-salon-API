@@ -245,6 +245,7 @@ public class CartsService : BaseService, ICartsService
 			}
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
+			if(cart.Customer.PhoneCountryCode==null) cart.Customer.PhoneCountryCode = "+964";
 			if(actionForm.SendWhatsAppNotificationForSetInvoice.GetValueOrDefault())
 				await TexaClient.Send(
 				cart.Customer.PhoneCountryCode + cart.Customer.Phone,
