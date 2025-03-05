@@ -95,7 +95,7 @@ public class CartsService : BaseService, ICartsService
 			? await query.OrderByDescending(cart => cart.DateOfInvoice ?? DateTime.MinValue) // Nulls go last
 				.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
 				.Paginate(filter)
-			: await query.OrderBy(cart => cart.CreatedAt) // Normal order
+			: await query.OrderByDescending(cart => cart.CreatedAt) 
 				.ProjectTo<CartDTO>(_mapper.ConfigurationProvider)
 				.Paginate(filter);
 
