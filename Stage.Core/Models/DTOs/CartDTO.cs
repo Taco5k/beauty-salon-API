@@ -128,6 +128,7 @@ public class CartFilter : BaseFilter
     public DateTime? MaxDateOfInvoice { get; set; }
 
     public bool? IsEmpty { get; set; }
+    public bool SortByDateOfInvoice { get; set; } = false;
 }
 
 public class CartActionForm
