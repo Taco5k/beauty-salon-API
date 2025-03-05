@@ -60,6 +60,10 @@ public class Cart : BaseEntity
             State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;
         }
+        else
+        {
+            State = CartState.INVOICE;
+        }
     }
 
     public static async Task<Cart> GetCustomerCart(MasterDbContext _context, Guid customerId)

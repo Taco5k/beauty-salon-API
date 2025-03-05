@@ -229,10 +229,11 @@ public class CartsService : BaseService, ICartsService
 			cart.State = CartState.INVOICE;
 			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
 			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
-			if (cart.PricePaid == 0)
-				cart.State = CartState.UNPAID;
+			
 			cart.PriceTotal = cart.GetFinalPrice();
 			cart.EnsurePaidPriceIsValid();
+			if (cart.PricePaid == 0)
+				cart.State = CartState.UNPAID;
 			cart.DateOfInvoice = DateTime.UtcNow;
 			//TODO cart payment log
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
@@ -280,11 +281,13 @@ public class CartsService : BaseService, ICartsService
 			{
 				var paymentName = await FrappeClient.Sync(new PaymentEntryFrappeDTO(cart.Customer.FrappeId, amountToPay),
 					"Payment Entry");
+				
 			}
 			_context.Update(cart);
 			await _context.SaveChangesAsync();
+			
 			#endregion
-
+			
 			#region Post-Pay
 			await CartPaymentLog.Capture(_context, cart.Id);
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
