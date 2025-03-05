@@ -235,7 +235,10 @@ public class CartsService : BaseService, ICartsService
 			if (cart.PricePaid == 0)
 				cart.State = CartState.UNPAID;
 			cart.DateOfInvoice = DateTime.UtcNow;
+			_context.Update(cart);
+			await _context.SaveChangesAsync();
 			//TODO cart payment log
+			await CartPaymentLog.Capture(_context, cart.Id);
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
 
 			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
