@@ -17,6 +17,7 @@ public interface ICustomersService
 	Task<Response<CustomerDTO>> Create(CustomerFormDTO form);
 	Task Update(CustomerUpdateDTO update);
 	Task Delete(Guid id);
+	Task<bool> GenerateQrForCurrentCustomers();
 	#endregion
 
 	#region Wallet
@@ -204,4 +205,23 @@ public class CustomersService : BaseService, ICustomersService
 	}
 
 	#endregion
+	public async Task<bool> GenerateQrForCurrentCustomers()
+	{
+		var customers = await _context.Customers
+			.Where(c => c.Qr == null)
+			.ToListAsync();
+
+		foreach (var customer in customers)
+		{
+			customer.Qr = await QrGenerator.GenAndSaveQr(customer.Id.ToString());
+			_context.Update(customer);
+		}
+
+		await _context.SaveChangesAsync();
+
+		return true;
+
+
+
+	}
 }

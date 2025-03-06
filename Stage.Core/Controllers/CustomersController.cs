@@ -285,4 +285,10 @@ public class CustomersController : BaseController
 		return Ok(await _customersService.IsPhoneTaken(phone));
 	}
 	#endregion
-}
+	[HttpPost("generate-qr")]
+	public async Task<IActionResult> GenerateQrForCurrentCustomers()
+	{
+		await _customersService.GenerateQrForCurrentCustomers();
+		return Ok();
+	}
+} 
