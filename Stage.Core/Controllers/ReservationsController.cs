@@ -329,7 +329,12 @@ public class ReservationsController : BaseController
 
 	#endregion
 	[Authorize(Roles = "super-admin,admin,rec")]
-	[HttpGet("count")]
-	public async Task<ActionResult<Response<int>>> Count([FromQuery] ReservationCountFilter filter) =>
-		Ok(await _reservationsService.GetCount(filter));
+	[HttpGet("employes-reservation-count")]
+	public async Task<ActionResult<Response<List<EmployesReservationCountDTO>>>> GetEmployesReservationCount([FromQuery] ReservationCountFilter filter) =>
+		Ok(await _reservationsService.GetEmployeesReservationsCount(filter));
+	[Authorize(Roles = "super-admin,admin,rec")]
+	[HttpGet("categories-reservation-count")]
+	public async Task<ActionResult<Response<List<CategoriesReservationCountDTO>>>> GetCategoriesReservationCount([FromQuery] ReservationCountFilter filter) =>
+		Ok(await _reservationsService.GetCategoriesReservationsCount(filter));
+	
 }
