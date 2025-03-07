@@ -4,6 +4,7 @@ public class PhoneNumberNormalizer
 {
     public string Normalize(string phoneNumber)
     {
+        return phoneNumber;
         if (string.IsNullOrEmpty(phoneNumber))
             return null;
 
