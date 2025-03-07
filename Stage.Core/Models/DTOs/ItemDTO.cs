@@ -68,6 +68,7 @@ public class ItemDTOSimplified
     public string? ColorHex { get; set; }
 
     public string? CategoryName { get; set; }
+   
     public string? CategoryColorHex { get; set; }
     #endregion
     
@@ -75,6 +76,7 @@ public class ItemDTOSimplified
     public string? Serial { get; set; }
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
+    public List<string> ParentCategoryNames { get; set; }
     #endregion
 }
 

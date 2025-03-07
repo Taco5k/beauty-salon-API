@@ -215,7 +215,14 @@ public class ReservationFilter : BaseFilter
     public bool SortByEnd { get; set; }
     #endregion
 }
-
+public class ReservationCountFilter 
+{
+    public Guid? CategoryOFDepthZeroId { get; set; }
+    public Guid? EmployeeId { get; set; }
+    public DateTime? MinDate { get; set; }
+    public DateTime? MaxDate { get; set; }
+    
+}
 public class ReservationActionForm
 {
     [JsonIgnore]
@@ -228,6 +235,8 @@ public class ReservationActionForm
     
     public ReservationAction Action { get; set; }
 }
+
+
 public enum ReservationAction
 {
     CANCEL = 0,

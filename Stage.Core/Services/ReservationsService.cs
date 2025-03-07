@@ -26,6 +26,8 @@ public interface IReservationsService
 	Task Act(ReservationActionForm actionForm);
 
 	Task Excel(ReservationFilter filter);
+	
+	Task<int> GetCount(ReservationCountFilter filter);
 
 	#endregion
 }
@@ -258,4 +260,21 @@ public class ReservationsService : BaseService, IReservationsService
 		//using (var workbook = ne)
 	}
 	#endregion
+	
+	public async Task<int> GetCount(ReservationCountFilter filter)
+	{
+		var count = await _context.Reservations
+			.Where(e => (filter.MinDate == null || e.DateStart >= filter.MinDate) &&
+			            (filter.MaxDate == null || e.DateStart <= filter.MaxDate))
+			.Include(r=>r.Item)
+			.ThenInclude(i=>i.Category)
+			.ThenInclude(c=>c.Parents)
+			.ThenInclude(p=>p.Parent)
+		
+			.Where(e => (filter.EmployeeId== null || e.EmployeeId == filter.EmployeeId)&&
+				(filter.CategoryOFDepthZeroId == null || e.Item.Category.Parents.Any(p => p.Parent.Id == filter.CategoryOFDepthZeroId)))
+			
+			.CountAsync();
+		return count;
+	}
 }
