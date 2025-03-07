@@ -328,4 +328,8 @@ public class ReservationsController : BaseController
 	}
 
 	#endregion
+	[Authorize(Roles = "super-admin,admin,rec")]
+	[HttpGet("count")]
+	public async Task<ActionResult<Response<int>>> Count([FromQuery] ReservationCountFilter filter) =>
+		Ok(await _reservationsService.GetCount(filter));
 }
