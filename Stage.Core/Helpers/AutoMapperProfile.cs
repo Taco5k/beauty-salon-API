@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using AutoMapper;
+using DocumentFormat.OpenXml.Drawing.Diagrams;
 using Stage.Core.Data;
 using Stage.Core.Extensions;
 using Stage.Core.Models.DTOs;
@@ -30,6 +31,12 @@ public class AutoMapperProfile : Profile
         
         
         //{{INSERTION_POINT}}
+        CreateMap<Employee, EmployesReservationCountDTO>()
+            .ForMember(dest => dest.EmployeeName, opt => opt.MapFrom(src => src.Name))
+            .ForMember(dest => dest.EmployeeId, opt => opt.MapFrom(src => src.Id));
+        CreateMap<ItemCategory,CategoriesReservationCountDTO>()
+            .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Name))
+            .ForMember(dest => dest.CategoryId, opt => opt.MapFrom(src => src.Id));
         CreateMap<ItemCategoryRelationFormDTO, ItemCategoryRelation>();
         
         CreateMap<CustomerWalletLog,CustomerWalletLogDTO>();

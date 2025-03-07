@@ -27,7 +27,8 @@ public interface IReservationsService
 
 	Task Excel(ReservationFilter filter);
 	
-	Task<int> GetCount(ReservationCountFilter filter);
+	Task<List<EmployesReservationCountDTO>> GetEmployeesReservationsCount(ReservationCountFilter filter);
+	Task<List<CategoriesReservationCountDTO>> GetCategoriesReservationsCount(ReservationCountFilter filter);
 
 	#endregion
 }
@@ -260,8 +261,39 @@ public class ReservationsService : BaseService, IReservationsService
 		//using (var workbook = ne)
 	}
 	#endregion
+	public async Task<List<EmployesReservationCountDTO>> GetEmployeesReservationsCount(ReservationCountFilter filter)
+	{
+		var employees = await _context.Employees
+			.Where(e => e.IsDeleted == false)
+			.ProjectTo<EmployesReservationCountDTO>(_mapper.ConfigurationProvider)
+			.ToListAsync();
+
+		foreach (var employee in employees)
+		{
+			employee.Count = await GetCount(filter,employeeId:employee.EmployeeId);
+		}
+		
+
+		return employees.OrderByDescending(e => e.Count).ToList();
+	}
+	public async Task<List<CategoriesReservationCountDTO>> GetCategoriesReservationsCount(ReservationCountFilter filter)
+	{
+		var categories = await _context.ItemCategories
+			.Where(e => e.IsDeleted == false)
+			.Where(e=>e.Depth == 0)
+			.ProjectTo<CategoriesReservationCountDTO>(_mapper.ConfigurationProvider)
+			.ToListAsync();
+
+		foreach (var category in categories)
+		{
+			category.Count = await GetCount(filter,categoryId:category.CategoryId);
+		}
 	
-	public async Task<int> GetCount(ReservationCountFilter filter)
+
+		return categories.OrderByDescending(c => c.Count).ToList();
+	}
+	
+	private async Task<int> GetCount(ReservationCountFilter filter,Guid? employeeId = null,Guid? categoryId = null)
 	{
 		var count = await _context.Reservations
 			.Where(e => (filter.MinDate == null || e.DateStart >= filter.MinDate) &&
@@ -271,8 +303,8 @@ public class ReservationsService : BaseService, IReservationsService
 			.ThenInclude(c=>c.Parents)
 			.ThenInclude(p=>p.Parent)
 		
-			.Where(e => (filter.EmployeeId== null || e.EmployeeId == filter.EmployeeId)&&
-				(filter.CategoryOFDepthZeroId == null || e.Item.Category.Parents.Any(p => p.Parent.Id == filter.CategoryOFDepthZeroId)))
+			.Where(e => (employeeId== null || e.EmployeeId == employeeId)&&
+				(categoryId == null || e.Item.Category.Parents.Any(p => p.Parent.Id == categoryId)))
 			
 			.CountAsync();
 		return count;

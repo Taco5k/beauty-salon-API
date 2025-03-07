@@ -217,8 +217,6 @@ public class ReservationFilter : BaseFilter
 }
 public class ReservationCountFilter 
 {
-    public Guid? CategoryOFDepthZeroId { get; set; }
-    public Guid? EmployeeId { get; set; }
     public DateTime? MinDate { get; set; }
     public DateTime? MaxDate { get; set; }
     
@@ -234,6 +232,19 @@ public class ReservationActionForm
     public Guid ActorId { get; set; }
     
     public ReservationAction Action { get; set; }
+}
+
+public class EmployesReservationCountDTO
+{
+    public Guid EmployeeId { get; set; }
+    public string EmployeeName { get; set; }
+    public int Count { get; set; } = 0;
+}
+public class CategoriesReservationCountDTO
+{
+    public Guid CategoryId { get; set; }
+    public string CategoryName { get; set; }
+    public int Count { get; set; } = 0;
 }
 
 
