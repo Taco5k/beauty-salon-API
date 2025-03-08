@@ -21,6 +21,14 @@ public class ReservationDTO : BaseDTO
 
     public DateTime? DateStart { get; set; }
     public DateTime? DateEnd { get; set; }
+    public DateTime? DateWaiting { get; set; }
+    public DateTime? DateProcessing { get; set; }
+    public DateTime? DateDone { get; set; }
+    public DateTime? DateCanceled { get; set; }
+    public DateTime? DateConfirmed { get; set; }
+    public DateTime? DateReached { get; set; }
+    public DateTime? DateReachedLate { get; set; }
+    public DateTime? DateNotReached { get; set; }
     public long? Duration { get; set; }
     
     public List<string>? Notes { get; set; }

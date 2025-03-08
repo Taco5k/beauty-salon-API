@@ -199,6 +199,21 @@ public class ReservationsService : BaseService, IReservationsService
 	{
 		var reservation = await _context.GetByIdOrException<Reservation>(reservationid);
 		reservation.State = state;
+		switch (state)
+		{
+			case ReservationState.CONFIRMED:
+				reservation.DateConfirmed = DateTime.UtcNow;
+				break;
+			case ReservationState.NOT_REACHED:
+				reservation.DateNotReached = DateTime.UtcNow;
+				break;
+			case ReservationState.REACHED:
+				reservation.DateReached = DateTime.UtcNow;
+				break;
+			case ReservationState.REACHED_LATE:
+				reservation.DateReachedLate = DateTime.UtcNow;
+				break;
+		}
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
 		await ReservationLog.Capture(reservation.Id, actorId, _context);
@@ -215,18 +230,21 @@ public class ReservationsService : BaseService, IReservationsService
 		if (actionForm.Action == ReservationAction.CANCEL)
 		{
 			reservation.State = ReservationState.CANCELED;
+			reservation.DateCanceled = DateTime.UtcNow;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
 		else if (actionForm.Action == ReservationAction.SET_WAITING)
 		{
 			reservation.State = ReservationState.WAITING;
+			reservation.DateWaiting = DateTime.UtcNow;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}
 		else if (actionForm.Action == ReservationAction.SET_PROCESSING)
 		{
 			reservation.State = ReservationState.PROCESSING;
+			reservation.DateProcessing = DateTime.UtcNow;
 			
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
@@ -234,6 +252,7 @@ public class ReservationsService : BaseService, IReservationsService
 		else if (actionForm.Action == ReservationAction.SET_DONE)
 		{
 			reservation.State = ReservationState.DONE;
+			reservation.DateDone = DateTime.UtcNow;
 			_context.Update(reservation);
 			await _context.SaveChangesAsync();
 		}

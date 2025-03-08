@@ -895,13 +895,37 @@ namespace Stage.Core.Data.Migrations
                     b.Property<Guid?>("CustomerId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("DateCanceled")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateConfirmed")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateDone")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<DateTime?>("DateEnd")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateNotReached")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime?>("DateOfExit")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<DateTime?>("DateProcessing")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateReached")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateReachedLate")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<DateTime>("DateStart")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DateWaiting")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime?>("DeletedAt")
