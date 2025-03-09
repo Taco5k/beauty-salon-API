@@ -160,7 +160,7 @@ public class ReservationFormBulkSingleItemDTO
 
     public bool? IsWedding { get; set; }
 
-    public bool? SendSms { get; set; } = true;
+    public bool? SendSms { get; set; } = false;
 }
 
 public class ReservationUpdateDTO : BaseUpdateDTO
