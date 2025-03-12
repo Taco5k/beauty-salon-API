@@ -23,7 +23,7 @@ public interface IReservationsService
 	#endregion
 
 	#region Other
-	Task Act(ReservationActionForm actionForm);
+	
 
 	Task Excel(ReservationFilter filter);
 	
@@ -211,6 +211,19 @@ public class ReservationsService : BaseService, IReservationsService
 			case ReservationState.REACHED_LATE:
 				reservation.DateReachedLate = DateTime.UtcNow;
 				break;
+			case ReservationState.DONE:
+				reservation.DateDone = DateTime.UtcNow;
+				break;
+			case ReservationState.WAITING:
+				reservation.DateWaiting = DateTime.UtcNow;
+				break;
+			case ReservationState.CANCELED :
+				reservation.DateCanceled = DateTime.UtcNow;
+				break;
+			case ReservationState.PROCESSING:
+				reservation.DateProcessing = DateTime.UtcNow;
+				break;
+			
 		}
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
@@ -220,48 +233,48 @@ public class ReservationsService : BaseService, IReservationsService
 	#endregion
 
 	#region Other
-	public async Task Act(ReservationActionForm actionForm)
-	{
-		var reservation = await _context.GetByIdOrException<Reservation>(
-			actionForm.Id,
-			"RESERVATION_NOT_FOUND");
-		if (actionForm.Action == ReservationAction.CANCEL)
-		{
-			reservation.State = ReservationState.CANCELED;
-			reservation.DateCanceled = DateTime.UtcNow;
-			_context.Update(reservation);
-			await _context.SaveChangesAsync();
-		}
-		else if (actionForm.Action == ReservationAction.SET_WAITING)
-		{
-			reservation.State = ReservationState.WAITING;
-			reservation.DateWaiting = DateTime.UtcNow;
-			_context.Update(reservation);
-			await _context.SaveChangesAsync();
-		}
-		else if (actionForm.Action == ReservationAction.SET_PROCESSING)
-		{
-			reservation.State = ReservationState.PROCESSING;
-			reservation.DateProcessing = DateTime.UtcNow;
-			
-			_context.Update(reservation);
-			await _context.SaveChangesAsync();
-		}
-		else if (actionForm.Action == ReservationAction.SET_DONE)
-		{
-			reservation.State = ReservationState.DONE;
-			reservation.DateDone = DateTime.UtcNow;
-			_context.Update(reservation);
-			await _context.SaveChangesAsync();
-		}
-		else
-		{
-			ErrResponseThrower.InternalServerErr("This action is not implemented yet");
-		}
-		
-		await ReservationLog.Capture(reservation.Id, actionForm.ActorId, _context);
-		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
-	}
+	// public async Task Act(ReservationActionForm actionForm)
+	// {
+	// 	var reservation = await _context.GetByIdOrException<Reservation>(
+	// 		actionForm.Id,
+	// 		"RESERVATION_NOT_FOUND");
+	// 	if (actionForm.Action == ReservationAction.CANCEL)
+	// 	{
+	// 		reservation.State = ReservationState.CANCELED;
+	// 		reservation.DateCanceled = DateTime.UtcNow;
+	// 		_context.Update(reservation);
+	// 		await _context.SaveChangesAsync();
+	// 	}
+	// 	else if (actionForm.Action == ReservationAction.SET_WAITING)
+	// 	{
+	// 		reservation.State = ReservationState.WAITING;
+	// 		reservation.DateWaiting = DateTime.UtcNow;
+	// 		_context.Update(reservation);
+	// 		await _context.SaveChangesAsync();
+	// 	}
+	// 	else if (actionForm.Action == ReservationAction.SET_PROCESSING)
+	// 	{
+	// 		reservation.State = ReservationState.PROCESSING;
+	// 		reservation.DateProcessing = DateTime.UtcNow;
+	// 		
+	// 		_context.Update(reservation);
+	// 		await _context.SaveChangesAsync();
+	// 	}
+	// 	else if (actionForm.Action == ReservationAction.SET_DONE)
+	// 	{
+	// 		reservation.State = ReservationState.DONE;
+	// 		reservation.DateDone = DateTime.UtcNow;
+	// 		_context.Update(reservation);
+	// 		await _context.SaveChangesAsync();
+	// 	}
+	// 	else
+	// 	{
+	// 		ErrResponseThrower.InternalServerErr("This action is not implemented yet");
+	// 	}
+	// 	
+	// 	await ReservationLog.Capture(reservation.Id, actionForm.ActorId, _context);
+	// 	await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
+	// }
 
 	public async Task Excel(ReservationFilter filter)
 	{
