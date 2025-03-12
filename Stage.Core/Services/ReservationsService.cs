@@ -132,6 +132,9 @@ public class ReservationsService : BaseService, IReservationsService
 		
 		
 		var reservation = await _context.GetByIdOrException<Reservation>(update.Id);
+		if(update.DateStart!=null) reservation.DateStart = update.DateStart.Value;
+		if(update.Duration!=null && update.Duration!=reservation.Duration)
+			update.DateEnd = reservation.DateStart.AddMinutes(update.Duration.Value);
 		
 	
 		_mapper.Map(update, reservation, opts => opts.Items["DbContext"] = _context);

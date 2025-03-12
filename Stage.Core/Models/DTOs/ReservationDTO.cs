@@ -174,6 +174,9 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     [BindNever]
     public DateTime? DateOfEnd { get; set; }
     #endregion
+    [JsonIgnore]
+    [BindNever]
+    public DateTime? DateEnd { get; set; }
 
     #region External
     public Guid? ItemId { get; set; }
