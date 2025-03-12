@@ -114,7 +114,7 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.SaveChangesAsync();
 		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
 
-		reservation.Qr = await QrGenerator.GenAndSaveQr(reservation.Id.ToString());
+		reservation.Qr = await QrGenerator.GenAndSaveQr(reservation.CustomerId.ToString());
 		if (form.SendSms == true)
 		{
 			await _qrSenderService.SendReservationQr(reservation.Id);
