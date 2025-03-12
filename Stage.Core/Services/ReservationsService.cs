@@ -130,16 +130,11 @@ public class ReservationsService : BaseService, IReservationsService
 		await _context.EnsureEntityExists<Employee>(update.EmployeeId, "Employee not found");
 		await _context.EnsureEntityExists<Item>(update.ItemId, "Item not found");
 		
-		#region Stupid validation
+		
 		var reservation = await _context.GetByIdOrException<Reservation>(update.Id);
-		if (update.Duration != null)
-			update.DateOfEnd = update.DateStart != null
-				? update.DateStart.Value.AddMinutes(update.Duration.Value)
-				: reservation.DateStart;
+		
+	
 		_mapper.Map(update, reservation, opts => opts.Items["DbContext"] = _context);
-		if (reservation.DateEnd != null && reservation.DateEnd < reservation.DateStart)
-			ErrResponseThrower.BadRequest("Reservation end date must be greater or equal to its start date");
-		#endregion
 
 		_context.Update(reservation);
 		await _context.SaveChangesAsync();
