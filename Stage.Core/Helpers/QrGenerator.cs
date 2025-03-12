@@ -10,7 +10,7 @@ public static class QrGenerator
 {
     public static async Task<string> GenAndSaveQr(string data)
     {
-        string fileName = $"{Guid.NewGuid()}.png";
+        string fileName = $"{data}.png";
 
         string wwwrootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
 
@@ -20,6 +20,12 @@ public static class QrGenerator
         }
 
         string filePath = Path.Combine(wwwrootPath, fileName);
+
+        // Check if the file already exists
+        if (File.Exists(filePath))
+        {
+            return fileName; // Return existing QR code filename
+        }
 
         try
         {

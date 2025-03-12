@@ -40,7 +40,8 @@ public class QrSenderService : IQrSenderService
                 phone = e.Customer.PhoneCountryCode + e.Customer.Phone,
                 date = e.DateStart,
                 itemName = e.Item.Name,
-                employeeName = e.Employee.Name
+                employeeName = e.Employee.Name,
+                customerId = e.CustomerId
             })
             .FirstOrDefaultAsync();
 
@@ -51,7 +52,7 @@ public class QrSenderService : IQrSenderService
                   $"\nالمنتج\\الخدمة: {data.itemName}" +
                   $"\nمقدم الخدمة: {data.employeeName}";
         
-        var qrImgPath = await QrGenerator.GenAndSaveQr(id.ToString());
+        var qrImgPath = await QrGenerator.GenAndSaveQr(data.customerId.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
         await TexaClient.Send(data.phone, msg, path);
     }
