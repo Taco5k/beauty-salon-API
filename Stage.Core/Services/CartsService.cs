@@ -256,16 +256,16 @@ public class CartsService : BaseService, ICartsService
 			await _helperNotifications.Send_NewInvoice(actionForm.Id);
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
 			if(cart.Customer.PhoneCountryCode==null) cart.Customer.PhoneCountryCode = "+964";
-			if(actionForm.SendWhatsAppNotificationForSetInvoice.GetValueOrDefault())
+			if (actionForm.SendWhatsAppNotificationForSetInvoice.GetValueOrDefault())
 				await TexaClient.Send(
-				cart.Customer.PhoneCountryCode + cart.Customer.Phone,
-				$"📢 *Invoice Created Successfully!* 🧾\n\n" +
-				$"👤 *Customer:* {cart.Customer.Name}\n" +
-				$"📅 *Date:* {cart.CreatedAt:yyyy-MM-dd HH:mm}\n" +
-				$"🛒 *Items Purchased:* {string.Join(", ", cart.Items.Select(e => e.Item.Name))}\n\n" +
-				$"💰 *Total Amount:* {cart.PriceTotal}\n\n" +
-				$"✅ Thank you for your purchase! If you have any questions, feel free to contact us."
-				);
+					cart.Customer.PhoneCountryCode + cart.Customer.Phone,
+					$"📢 *تم إنشاء الفاتورة بنجاح!* 🧾\n\n" +
+					$"👤 *العميل:* {cart.Customer.Name}\n" +
+					$"📅 *التاريخ:* {cart.CreatedAt:yyyy-MM-dd HH:mm}\n" +
+					$"🛒 *العناصر المشتراة:* {string.Join(", ", cart.Items.Select(e => e.Item.Name))}\n\n" +
+					$"💰 *المبلغ الإجمالي:* {cart.PriceTotal}\n\n" +
+					$"✅ شكرًا لك على شرائك! إذا كان لديك أي استفسارات، لا تتردد في التواصل معنا."
+				); 
 
 
 			
