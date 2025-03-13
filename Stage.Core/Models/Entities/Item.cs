@@ -18,6 +18,7 @@ public class Item : BaseEntity
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public ItemCategory Category { get; set; }
     public Guid CategoryId { get; set; }
+    public  string? barcode { get; set; }
     #endregion
     
     #region Functional

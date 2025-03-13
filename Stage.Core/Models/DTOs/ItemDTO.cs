@@ -40,6 +40,7 @@ public class ItemDTO : BaseDTO
 
     public List<Guid>? EmployeesGroupsIds { get; set; }
     #endregion
+    public  string? barcode { get; set; }
 } 
 
 public class ItemDTOSimplified
@@ -103,6 +104,7 @@ public class ItemFormDTO : BaseFormDTO
     [JsonIgnore]
     [BindNever]
     public long Serial { get; set; }
+    public  string? barcode { get; set; }
     
     [JsonIgnore]
     [BindNever]
@@ -151,6 +153,7 @@ public class ItemFormDTO : BaseFormDTO
 public class ItemUpdateDTO : BaseUpdateDTO
 {
     [Range(1, (double)decimal.MaxValue)] public decimal? Price { get; set; }
+    public  string? barcode { get; set; }
 
     public Guid? CategoryId { get; set; }
     
