@@ -49,9 +49,10 @@ TexaClient.Init(
 builder.Services.AddDbContext<MasterDbContext>(opt =>
 {
     opt.AddInterceptors(new DateSetterInterceptor());
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Default"));
+    opt.UseNpgsql("Server=db.example.internal;Port=5432;Database=stage;User Id=stage_user;Password=REMOVED;trust server certificate=true;Include Error Detail=true");
 });
 
+ 
 builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("AllowAllOrigins",
