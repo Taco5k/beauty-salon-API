@@ -27,6 +27,8 @@ public class ItemCategory : BaseEntity
     public string? ColorHex { get; set; }
 
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
     
     #region Many-To-N

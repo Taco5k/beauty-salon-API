@@ -294,7 +294,7 @@ public class ReservationsService : BaseService, IReservationsService
 	public async Task<List<EmployesReservationCountDTO>> GetEmployeesReservationsCount(ReservationCountFilter filter)
 	{
 		var employees = await _context.Employees
-			.Where(e => e.IsDeleted == false)
+			.Where(e => e.IsDeleted == false && e.ShowInReservationsCountStats == true)
 			.ProjectTo<EmployesReservationCountDTO>(_mapper.ConfigurationProvider)
 			.ToListAsync();
 
@@ -309,7 +309,7 @@ public class ReservationsService : BaseService, IReservationsService
 	public async Task<List<CategoriesReservationCountDTO>> GetCategoriesReservationsCount(ReservationCountFilter filter)
 	{
 		var categories = await _context.ItemCategories
-			.Where(e => e.IsDeleted == false)
+			.Where(e => e.IsDeleted == false&& e.ShowInReservationsCountStats == true)
 			.Where(e=>e.Depth == 0)
 			.ProjectTo<CategoriesReservationCountDTO>(_mapper.ConfigurationProvider)
 			.ToListAsync();

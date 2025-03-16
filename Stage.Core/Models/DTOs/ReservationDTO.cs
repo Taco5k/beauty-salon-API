@@ -249,12 +249,14 @@ public class EmployesReservationCountDTO
 {
     public Guid EmployeeId { get; set; }
     public string EmployeeName { get; set; }
+    public string? EmployeeColorHex { get; set; }
     public int Count { get; set; } = 0;
 }
 public class CategoriesReservationCountDTO
 {
     public Guid CategoryId { get; set; }
     public string CategoryName { get; set; }
+    public string? CategoryColorHex { get; set; }
     public int Count { get; set; } = 0;
 }
 

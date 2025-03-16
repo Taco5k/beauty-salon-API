@@ -33,10 +33,12 @@ public class AutoMapperProfile : Profile
         //{{INSERTION_POINT}}
         CreateMap<Employee, EmployesReservationCountDTO>()
             .ForMember(dest => dest.EmployeeName, opt => opt.MapFrom(src => src.Name))
-            .ForMember(dest => dest.EmployeeId, opt => opt.MapFrom(src => src.Id));
+            .ForMember(dest => dest.EmployeeId, opt => opt.MapFrom(src => src.Id))
+            .ForMember(dest=>dest.EmployeeColorHex,opt=>opt.MapFrom(src=>src.ColorHex));
         CreateMap<ItemCategory,CategoriesReservationCountDTO>()
             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Name))
-            .ForMember(dest => dest.CategoryId, opt => opt.MapFrom(src => src.Id));
+            .ForMember(dest => dest.CategoryId, opt => opt.MapFrom(src => src.Id))
+            .ForMember(dest=>dest.CategoryColorHex,opt=>opt.MapFrom(src=>src.ColorHex));
         CreateMap<ItemCategoryRelationFormDTO, ItemCategoryRelation>();
         
         CreateMap<CustomerWalletLog,CustomerWalletLogDTO>();

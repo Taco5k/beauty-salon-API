@@ -21,6 +21,8 @@ public class Employee : BaseEntity
     public long Serial { get; set; }
     
     public CreationType CreationType { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
     
     #region Non-Functional
@@ -42,6 +44,7 @@ public class Employee : BaseEntity
 
     [MaxLength(7)]
     public string? ColorHex { get; set; }
+    
 
     public DateTime? DateOfBirth { get; set; }
     public DateTime? DateOfJoining { get; set; }
