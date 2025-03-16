@@ -60,6 +60,7 @@ public class ItemsService : BaseService, IItemsService
 			.Where(e => filter.CategoriesIds == null || 
 			            filter.CategoriesIds.Contains(e.CategoryId) || 
 			            e.Category.Parents.Any(p => filter.CategoriesIds.Contains(p.ParentId.Value)))
+			.Where(e => filter.barcode == null || e.barcode == filter.barcode)
 			
 			.OrderByCreationDate()
 			.ProjectTo<ItemDTO>(_mapper.ConfigurationProvider)

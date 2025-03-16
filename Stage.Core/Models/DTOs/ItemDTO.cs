@@ -200,4 +200,6 @@ public class ItemUpdateDTO : BaseUpdateDTO
 
     public List<Guid>? CategoriesIds { get; set; }
     
+    public  string? barcode { get; set; }
+    
 }
