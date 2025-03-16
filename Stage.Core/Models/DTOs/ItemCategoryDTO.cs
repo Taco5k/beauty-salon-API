@@ -22,6 +22,8 @@ public class ItemCategoryDTO : BaseDTO
     public string? ColorHex { get; set; }
 
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
     
     #region Manual
@@ -70,6 +72,8 @@ public class ItemCategoryFormDTO : BaseFormDTO
     public string? ColorHex { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
 }
 
@@ -95,6 +99,8 @@ public class ItemCategoryUpdateDTO : BaseUpdateDTO
     public string? ColorHex { get; set; }
     
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
 }
 

@@ -27,10 +27,13 @@ public class EmployeeDTO : BaseDTO
     public string? ColorHex { get; set; }
 
     public Gender Gender { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
     #endregion
 
     #region Manual
     public string? Serial { get; set; }
+    
 
     public List<Guid>? GroupsIds { get; set; }
     #endregion
@@ -112,6 +115,8 @@ public class EmployeeFormDTO : BaseFormDTO
 
     public List<Guid>? JobSpecificationsIds { get; set; }
     public List<Guid>? GroupsIds { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
 }
 
 public class EmployeeUpdateDTO : BaseUpdateDTO
@@ -142,6 +147,8 @@ public class EmployeeUpdateDTO : BaseUpdateDTO
     
     public List<Guid>? JobSpecificationsIds { get; set; }
     public List<Guid>? GroupsIds { get; set; }
+    public bool? ShowInReservationsCountStats { get; set; } = false;
+
 }
 
 public class EmployeeFilter : BaseFilter

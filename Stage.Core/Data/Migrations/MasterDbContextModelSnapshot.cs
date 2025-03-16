@@ -532,6 +532,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<long>("Serial")
                         .HasColumnType("bigint");
 
+                    b.Property<bool?>("ShowInReservationsCountStats")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 
@@ -778,6 +781,9 @@ namespace Stage.Core.Data.Migrations
 
                     b.Property<Guid?>("ParentId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool?>("ShowInReservationsCountStats")
+                        .HasColumnType("boolean");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
