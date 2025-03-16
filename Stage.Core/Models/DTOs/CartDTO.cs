@@ -21,15 +21,16 @@ public class CartDTO : BaseDTO
     public decimal? PriceTotal { get; set; }
 
     public List<CartItemDTO>? Items { get; set; }
+    
+    public DateTime? DateOfClosed { get; set; }
+    public DateTime? DateOfInvoice { get; set; }
+    public DateTime? DateOfCompleted { get; set; }
     #endregion
     
     #region Manual
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
 
-    public DateTime? DateOfClosed { get; set; }
-    public DateTime? DateOfInvoice { get; set; }
-    public DateTime? DateOfCompleted { get; set; }
     #endregion
 } 
 
@@ -46,10 +47,11 @@ public class CartDTOSimplified
     public decimal? PriceTotal { get; set; }
 
     public List<CartItemDTO>? Items { get; set; } = new List<CartItemDTO>();
+    public DateTime? DateOfInvoice { get; set; }
     #endregion
 
     #region Manual
-
+  
     #endregion
 }
 

@@ -180,3 +180,10 @@ public class CustomerFilter : BaseFilter
 
     public string? NameOrPhone { get; set; }
 }
+public class CheckCustomerDebtDTO
+{
+    public Guid CustomerId { get; set; }
+    public bool HasDebt { get; set; } = false;
+    public decimal DebtAmount { get; set; } = 0;
+    public List<CartDTOSimplified> Carts { get; set; } = new List<CartDTOSimplified>();
+}
