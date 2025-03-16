@@ -285,4 +285,9 @@ public class CustomersController : BaseController
 		return Ok(await _customersService.IsPhoneTaken(phone));
 	}
 	#endregion
+	[HttpGet("CheckCustomerDebt")]
+	public async Task<ActionResult<Response<CheckCustomerDebtDTO>>> CheckCustomerDebt(Guid customerId)
+	{
+		return Ok(await _customersService.CheckCustomerDebt(customerId));
+	}
 } 

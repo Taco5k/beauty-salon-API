@@ -31,6 +31,7 @@ public interface ICustomersService
 
 	#region Other
 	Task<Response<bool>> IsPhoneTaken(string phone);
+	Task<Response<CheckCustomerDebtDTO>> CheckCustomerDebt(Guid customerId);
 	#endregion
 }
 
@@ -222,6 +223,23 @@ public class CustomersService : BaseService, ICustomersService
 		return true;
 
 
+
+	}
+	public async Task<Response<CheckCustomerDebtDTO>> CheckCustomerDebt(Guid customerId)
+	{
+		await _context.EnsureEntityExists<Customer>(customerId, "Customer not found");
+		var customer = await _context.Customers
+			.Include(e => e.Carts)
+			.FirstOrDefaultAsync(e => e.Id == customerId);
+		CheckCustomerDebtDTO dto = new CheckCustomerDebtDTO{CustomerId = customerId};
+		var debtInvoices = customer.Carts
+			.Where(e => e.State == CartState.UNPAID || e.State == CartState.INVOICE).ToList();
+
+		if (debtInvoices.Count == 0)  return new Response<CheckCustomerDebtDTO>(dto, null, 200);
+		dto.HasDebt = true;
+		dto.DebtAmount = debtInvoices.Sum(e => e.PriceTotal.Value - e.PricePaid.Value);
+		dto.Carts=_mapper.Map<List<CartDTOSimplified>>(debtInvoices);
+		return new Response<CheckCustomerDebtDTO>(dto, null, 200);
 
 	}
 }
