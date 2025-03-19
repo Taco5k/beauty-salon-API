@@ -1153,7 +1153,6 @@ namespace Stage.Core.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
-                        .IsUnique()
                         .HasFilter("\"Email\" IS NOT NULL");
 
                     b.ToTable("Users");
