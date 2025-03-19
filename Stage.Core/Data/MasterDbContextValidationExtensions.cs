@@ -42,7 +42,7 @@ public static class MasterDbContextValidationExtensions
         string email,
         string errMsgKey = null)
     {
-        var emailIsTaken = await context.Set<User>().AnyAsync(e => e.Email == email);
+        var emailIsTaken = await context.Set<User>().AnyAsync(e => e.Email == email && !e.IsDeleted);
         if (emailIsTaken)
             ErrResponseThrower.BadRequest();
     }
