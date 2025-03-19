@@ -91,6 +91,7 @@ public class UserUpdateDTO : BaseUpdateDTO
     [MaxLength(128)] public string? Name { get; set; }
     
     [MaxLength(64)] public string? Img { get; set; }
+    public StaticRole? Role { get; set; }
 }
 
 public class UserFilterDTO : BaseFilter
