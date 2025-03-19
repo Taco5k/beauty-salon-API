@@ -37,7 +37,7 @@ public class CartPaymentLogsController : BaseController
     /// - COMPLETED = 10,
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize]
+//	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CartPaymentLogDTO>>>> GetAll([FromQuery] CartPaymentLogFilter filter) =>

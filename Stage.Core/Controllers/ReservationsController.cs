@@ -59,7 +59,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<ReservationDTO>>>> GetAll([FromQuery] ReservationFilter filter) =>
@@ -99,7 +99,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ReservationDTO>>> GetById(Guid id) =>
 		Ok(await _reservationsService.GetById(id));
@@ -142,7 +142,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ReservationDTO>>> Create([Required][FromBody] ReservationFormDTO form)
 	{
@@ -193,7 +193,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -250,7 +250,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost("bulk")]
 	public async Task<ActionResult<Response<CustomerDTO>>> CreateBulk([Required][FromBody] ReservationFormBulkDTO form)
 	{
@@ -301,7 +301,7 @@ public class ReservationsController : BaseController
     /// - PHONE_C = 14
     /// - DUMMY = 69
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPut("{id}/{state:int}")]
 	public async Task<IActionResult> Act(Guid id, ReservationState state)
 	{
@@ -319,7 +319,7 @@ public class ReservationsController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPost("{id}/send-sms")]
 	public async Task<IActionResult> SendQr(Guid id)
 	{
@@ -328,11 +328,11 @@ public class ReservationsController : BaseController
 	}
 
 	#endregion
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpGet("employes-reservation-count")]
 	public async Task<ActionResult<Response<List<EmployesReservationCountDTO>>>> GetEmployesReservationCount([FromQuery] ReservationCountFilter filter) =>
 		Ok(await _reservationsService.GetEmployeesReservationsCount(filter));
-	[Authorize(Roles = "super-admin,admin,rec")]
+	//[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpGet("categories-reservation-count")]
 	public async Task<ActionResult<Response<List<CategoriesReservationCountDTO>>>> GetCategoriesReservationCount([FromQuery] ReservationCountFilter filter) =>
 		Ok(await _reservationsService.GetCategoriesReservationsCount(filter));

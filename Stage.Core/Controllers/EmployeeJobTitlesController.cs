@@ -37,7 +37,7 @@ public class EmployeeJobTitlesController : BaseController
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<EmployeeJobTitleDTO>>>> GetAll([FromQuery] EmployeeJobTitleFilter filter) =>
@@ -56,7 +56,7 @@ public class EmployeeJobTitlesController : BaseController
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<EmployeeJobTitleDTO>>> GetById(Guid id) =>
 		Ok(await _employeeJobTitlesService.GetById(id));
@@ -74,7 +74,7 @@ public class EmployeeJobTitlesController : BaseController
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<EmployeeJobTitleDTO>>> Create([Required][FromBody] EmployeeJobTitleFormDTO form)
 	{
@@ -96,7 +96,7 @@ public class EmployeeJobTitlesController : BaseController
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -121,7 +121,7 @@ public class EmployeeJobTitlesController : BaseController
     /// - NORMAL_CRUD = 2
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

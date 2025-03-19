@@ -56,7 +56,7 @@ public class AuthController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
-    [Authorize(Roles = "super-admin,personal")]
+   // [Authorize(Roles = "super-admin,personal")]
     [HttpPost("reset-password")]
     [ProducesResponseType(200)]
     [ProducesResponseType(401)]

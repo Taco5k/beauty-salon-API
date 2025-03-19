@@ -44,7 +44,7 @@ public class ItemsController : BaseController
     /// - ACTIVE = 0
     /// - FROZEN = 2
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<ItemDTO>>>> GetAll([FromQuery] ItemFilter filter) =>
@@ -96,7 +96,7 @@ public class ItemsController : BaseController
     /// - ACTIVE = 0
     /// - FROZEN = 2
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ItemDTO>>> Create([FromBody] ItemFormDTO form)
 	{
@@ -126,7 +126,7 @@ public class ItemsController : BaseController
     /// - ACTIVE = 0
     /// - FROZEN = 2
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -159,7 +159,7 @@ public class ItemsController : BaseController
     /// - ACTIVE = 0
     /// - FROZEN = 2
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

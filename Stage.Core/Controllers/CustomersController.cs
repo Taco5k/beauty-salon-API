@@ -44,7 +44,7 @@ public class CustomersController : BaseController
     /// - BY_ANOTHER_FORM = 4
     /// </remarks>
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-	[Authorize]
+//	[Authorize]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerDTO>>>> GetAll([FromQuery] CustomerFilter filter) =>
 		Ok(await _customersService.GetAll(filter));
@@ -66,7 +66,7 @@ public class CustomersController : BaseController
     /// - MALE = 0
     /// - FEMALE = 1
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CustomerDTO>>> GetById(Guid id) =>
 		Ok(await _customersService.GetById(id));
@@ -88,7 +88,7 @@ public class CustomersController : BaseController
     /// - MALE = 0
     /// - FEMALE = 1
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPost]
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([FromBody] CustomerFormDTO form)
 	{
@@ -120,7 +120,7 @@ public class CustomersController : BaseController
     /// - MALE = 0
     /// - FEMALE = 1
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	public async Task<IActionResult> Update([Required][FromBody] CustomerUpdateDTO update, Guid id)
@@ -148,7 +148,7 @@ public class CustomersController : BaseController
     /// - MALE = 0
     /// - FEMALE = 1
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -167,7 +167,7 @@ public class CustomersController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPost("{id}/wallet/{amount}")]
 	public async Task<IActionResult> AddToWallet(Guid id, decimal amount)
 	{
@@ -187,7 +187,7 @@ public class CustomersController : BaseController
     /// - ADD = 0
     /// - PAY = 2
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}/wallet/logs")]
 	public async Task<ActionResult<CustomerWalletLogDTO>> GetWalletLogs(Guid id,
 		[FromQuery] CustomerWalletLogFilter filter)
@@ -214,7 +214,7 @@ public class CustomersController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}/cart")]
 	public async Task<ActionResult<Response<CartDTO>>> GetCustomerCart(Guid id) =>
 		Ok(await _cartsService.GetByCustomerId(id));
@@ -241,7 +241,7 @@ public class CustomersController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin,dep,rec")]
+	//[Authorize(Roles = "super-admin,admin,dep,rec")]
 	[HttpPut("{id}/cart")]
 	[ProducesResponseType(404)]
 	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
@@ -261,7 +261,7 @@ public class CustomersController : BaseController
 	/// Notes:
 	/// - This feature is just a placeholder for now
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPost("{id}/send-sms")]
 	public async Task<IActionResult> SendSms(Guid id)
 	{
@@ -277,7 +277,7 @@ public class CustomersController : BaseController
 	/// Is phone taken
 	/// </summary>
 	/// Required Roles: `Any`
-	[Authorize]
+	//[Authorize]
 	[HttpGet("is-phone-taken")]
 	public async Task<ActionResult<Response<bool>>> IsPhoneTaken(string phone)
 	{

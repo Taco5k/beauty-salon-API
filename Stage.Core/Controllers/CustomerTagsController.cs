@@ -29,7 +29,7 @@ public class CustomerTagsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CustomerTagDTO>>>> GetAll([FromQuery] CustomerTagFilter filter) =>
@@ -41,7 +41,7 @@ public class CustomerTagsController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CustomerTagDTO>>> GetById(Guid id) =>
 		Ok(await _customerTagsService.GetById(id));
@@ -52,7 +52,7 @@ public class CustomerTagsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<CustomerTagDTO>>> Create([Required][FromBody] CustomerTagFormDTO form) =>
 		Ok(await _customerTagsService.Create(form));
@@ -63,7 +63,7 @@ public class CustomerTagsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -81,7 +81,7 @@ public class CustomerTagsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

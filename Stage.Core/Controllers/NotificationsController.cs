@@ -65,7 +65,7 @@ public class NotificationsController : BaseController
     /// - helperIdType: `CART = 10`.
     /// - Invoked when: converting a cart to state `CLOSED`.
     /// </remarks>
-    [Authorize]
+   // [Authorize]
     [HttpGet]
     public async Task<ActionResult<Response<PagedList<NotificationDTO>>>> GetAll([FromQuery] NotificationsFilter filter)
     {
@@ -92,7 +92,7 @@ public class NotificationsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+   // [Authorize(Roles = "super-admin,admin")]
     [HttpPost]
     public async Task<IActionResult> Create([Required] [FromBody]NotificationForm form)
     {
@@ -109,7 +109,7 @@ public class NotificationsController : BaseController
     /// Notes:
     /// - If you tried to modify a notification that isn't yours you'd get a 400 even if you're an admin trying to modify external users notifications.
     /// </remarks>
-    [Authorize]
+  //  [Authorize]
     [HttpPut("{id}/switch-seen")]
     public async Task<IActionResult> SwitchSeen(Guid id)
     {
@@ -127,7 +127,7 @@ public class NotificationsController : BaseController
     /// Notes:
     /// - If you tried to modify a notification that isn't yours you'd get a 400 even if you're an admin trying to modify external users notifications.
     /// </remarks>
-    [Authorize]
+   // [Authorize]
     [HttpPut("{id}/switch-opened")]
     public async Task<IActionResult> SwitchOpened(Guid id)
     {
@@ -144,7 +144,7 @@ public class NotificationsController : BaseController
     /// <remarks>
     /// Required Roles: 'Super Admin'
     /// </remarks>
-    [Authorize(Roles = "super-admin")]
+   // [Authorize(Roles = "super-admin")]
     [HttpPost("dummy")]
     public async Task<IActionResult> Dummy()
     {

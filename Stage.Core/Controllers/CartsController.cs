@@ -40,7 +40,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize]
+//	[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<CartDTO>>>> GetAll([FromQuery] CartFilter filter) =>
@@ -62,7 +62,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize]
+//	[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<CartDTO>>> GetById(Guid id) =>
 		Ok(await _cartsService.GetById(id));
@@ -83,7 +83,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin,rec")]
+//	[Authorize(Roles = "super-admin,admin,rec")]
 	[HttpPost]
 	public async Task<ActionResult<Response<CustomerDTO>>> Create([Required][FromBody] CartFormDTO form)
 	{
@@ -117,7 +117,7 @@ public class CartsController : BaseController
     /// - COMPLETED = 10
     /// - CANCELED = 12
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin,dep,rec")]
+	//[Authorize(Roles = "super-admin,admin,dep,rec")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(404)]
 	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
@@ -175,7 +175,7 @@ public class CartsController : BaseController
     /// - SET_TO_INVOICE = 0 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// - PAY = 2 (Results in converting the cart from state `PENDING` to `INVOICE`, in which it won't be modifiable anymore and can only be paid)
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin,rec")]
+   // [Authorize(Roles = "super-admin,admin,rec")]
     [HttpPut("{id}/act")]
 	public async Task<ActionResult<CartDTO>> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{
@@ -193,7 +193,7 @@ public class CartsController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPut("items/{id}/set-discount")]
 	public async Task<IActionResult> SetDiscountToCartItem(Guid id, [FromBody] DiscountFormDTO form)
 	{
@@ -214,7 +214,7 @@ public class CartsController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpPost("{id}/send-sms")]
 	public async Task<IActionResult> SendSms(Guid id)
 	{
