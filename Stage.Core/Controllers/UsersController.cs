@@ -43,7 +43,7 @@ public class UsersController : BaseController
     /// - NORMAL_CRUD = 2
     /// </remarks>
     [TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
-    [Authorize]
+   // [Authorize]
     [HttpGet]
     public async Task<ActionResult<Response<PagedList<UserDTO>>>> GetAll([FromQuery] UserFilterDTO filter) =>
         Ok(await _usersService.GetAll(filter));
@@ -67,7 +67,7 @@ public class UsersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// </remarks>
-    [Authorize]
+  //  [Authorize]
     [HttpGet("{id}")]
     public async Task<ActionResult<Response<UserDTO>>> GetById(Guid id) =>
         Ok(await _usersService.GetById(id));
@@ -91,7 +91,7 @@ public class UsersController : BaseController
     /// - SEEDED = 0.
     /// - NORMAL_CRUD = 2.
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+    //[Authorize(Roles = "super-admin,admin")]
     [HttpPost]
     public async Task<ActionResult<Response<UserDTO>>> Create([Required][FromBody] UserFormDTO form)
     {
@@ -118,7 +118,7 @@ public class UsersController : BaseController
     /// - SEEDED = 0.
     /// - NORMAL_CRUD = 2.
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+   // [Authorize(Roles = "super-admin,admin")]
     [HttpPut("{id}")]
     public async Task<ActionResult<Response<UserDTO>>> Update(Guid id, [Required] [FromBody] UserUpdateDTO update)
     {
@@ -146,7 +146,7 @@ public class UsersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+  //  [Authorize(Roles = "super-admin,admin")]
     [HttpDelete("{id}")]
     [ProducesResponseType(200)]
     public async Task<IActionResult> Delete(Guid id)
@@ -176,7 +176,7 @@ public class UsersController : BaseController
     /// - SEEDED = 0
     /// - NORMAL_CRUD = 2
     /// </remarks>
-    [Authorize]
+   // [Authorize]
     [HttpGet("current")]
     public async Task<ActionResult<Response<UserDTO>>> GetCurrent() =>
         Ok(await _usersService.GetById(CurId));

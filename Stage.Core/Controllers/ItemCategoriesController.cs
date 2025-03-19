@@ -29,7 +29,7 @@ public class ItemCategoriesController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<ItemCategoryDTO>>>> GetAll([FromQuery] ItemCategoryFilter filter) =>
@@ -41,7 +41,7 @@ public class ItemCategoriesController : BaseController
     /// <remarks>
     /// Required Roles: `Any`
     /// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ItemCategoryDTO>>> GetById(Guid id) =>
 		Ok(await _itemCategoriesService.GetById(id));
@@ -55,7 +55,7 @@ public class ItemCategoriesController : BaseController
 	/// Notes:
 	/// - if `depth` equals 0, then `parentId` is enforced to be `null`.
 	/// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+//	[Authorize(Roles = "super-admin,admin")]
 	[HttpPost]
 	public async Task<ActionResult<Response<ItemCategoryDTO>>> Create([Required][FromBody] ItemCategoryFormDTO form)
 	{
@@ -69,7 +69,7 @@ public class ItemCategoriesController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpPut("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]
@@ -87,7 +87,7 @@ public class ItemCategoriesController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-	[Authorize(Roles = "super-admin,admin")]
+	//[Authorize(Roles = "super-admin,admin")]
 	[HttpDelete("{id}")]
 	[ProducesResponseType(204)]
 	[ProducesResponseType(404)]

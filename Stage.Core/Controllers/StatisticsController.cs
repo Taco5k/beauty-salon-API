@@ -12,7 +12,7 @@ namespace Stage.Core.Controllers;
 /// <summary>
 /// Statistics, graphs, counts of various tables
 /// </summary>
-[Authorize]
+//[Authorize]
 public class StatisticsController : BaseController
 {
     private readonly MasterDbContext _context;
@@ -28,7 +28,7 @@ public class StatisticsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+   // [Authorize(Roles = "super-admin,admin")]
     [HttpGet("users")]
     public async Task<ActionResult<Response<BaseStatisticsDTO<User>>>> Users([FromQuery] BaseStatisticsFilter filter)
     {
@@ -44,7 +44,7 @@ public class StatisticsController : BaseController
     /// <remarks>
     /// Required Roles: `Super Admin` `Admin`
     /// </remarks>
-    [Authorize(Roles = "super-admin,admin")]
+   // [Authorize(Roles = "super-admin,admin")]
     [HttpGet("reservations")]
     public async Task<ActionResult<Response<ReservationsStatisticsDTO>>> Reservations(
         [FromQuery] ReservationsStatisticsFilter filter)

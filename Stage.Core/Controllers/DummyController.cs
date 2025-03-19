@@ -84,7 +84,7 @@ public class DummyController : BaseController
         });
     }
 
-    [Authorize]
+  //  [Authorize]
     [HttpGet("notsent")]
     public async Task<IActionResult> GetNotSent()
     {

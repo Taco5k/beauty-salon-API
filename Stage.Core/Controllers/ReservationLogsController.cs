@@ -28,7 +28,7 @@ public class ReservationLogsController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[TypeFilter(typeof(SoftDeleteAccessFilterActionFilter))]
 	[HttpGet]
 	public async Task<ActionResult<Response<PagedList<ReservationLogDTO>>>> GetAll([FromQuery] ReservationLogFilter filter) =>
@@ -40,7 +40,7 @@ public class ReservationLogsController : BaseController
 	/// <remarks>
 	/// Required Roles: `Any`
 	/// </remarks>
-	[Authorize]
+	//[Authorize]
 	[HttpGet("{id}")]
 	public async Task<ActionResult<Response<ReservationLogDTO>>> GetById(Guid id) =>
 		Ok(await _reservationsService.GetById(id));
