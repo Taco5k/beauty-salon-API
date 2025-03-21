@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
@@ -9,6 +10,7 @@ public interface IQrSenderService
 {
     Task Test(string to, string? imgPath = null);
     Task SendReservationQr(Guid id);
+    Task SendBulkReservationQr(List<Guid> ids);
     Task SendInvoiceQr(Guid id);
     Task SendCustomerQr(Guid id);
 }
@@ -56,6 +58,60 @@ public class QrSenderService : IQrSenderService
         var path = $"{_baseUrl}/{qrImgPath}";
         await TexaClient.Send(data.phone, msg, path);
     }
+    public async Task SendBulkReservationQr(List<Guid> ids)
+    {
+        var data = await _context.Reservations
+            .Where(e => ids.Contains(e.Id))
+            .Include(e => e.Item)
+            .ThenInclude(e => e.Discount)
+            .Select(e => new
+            {
+                name = e.Customer.Name,
+                phone = e.Customer.PhoneCountryCode + e.Customer.Phone,
+                date = e.DateStart,
+                itemName = e.Item.Name,
+                Price = e.Item.GetFinalPrice(),
+                employeeName = e.Employee.Name,
+                customerId = e.CustomerId
+            })
+            .ToListAsync();
+
+        if (!data.Any()) return;
+
+        var customerName = data.First().name;
+        var customerPhone = data.First().phone;
+        var customerId = data.First().customerId;
+
+        var customerBalance = await _context.CustomerWallets
+            .Where(e => e.CustomerId == customerId)
+            .Select(e => e.Balance)
+            .FirstOrDefaultAsync();
+    
+        var totalReservationsPrice = data.Sum(e => e.Price);
+        var amountToPay = Math.Max(0, totalReservationsPrice - customerBalance);
+
+        var msg = $"تفاصيل حجز Stage Beauty Center\n" +
+                  $"الاسم: {customerName}\n" +
+                  $"رقم الهاتف: {customerPhone}\n";
+
+        foreach (var Reservation in data)
+        {
+            msg += $"\nالموعد: {Reservation.date:D}" +
+                   $"\nالمنتج\\الخدمة: {Reservation.itemName}" +
+                   $"\nالسعر: {Reservation.Price:C}" +
+                   $"\nمقدم الخدمة: {Reservation.employeeName}\n";
+        }
+
+        msg += $"\nالرصيد الحالي في المحفظة: {customerBalance:C}" +
+               $"\nإجمالي تكلفة الحجز: {totalReservationsPrice:C}" +
+               $"\nالمبلغ المطلوب دفعه: {amountToPay:C}";
+
+        var qrImgPath = await QrGenerator.GenAndSaveQr(customerId.ToString());
+        var path = $"{_baseUrl}/{qrImgPath}";
+        await TexaClient.Send(customerPhone, msg, path);
+    }
+
+
 
     public async Task SendInvoiceQr(Guid id)
     {

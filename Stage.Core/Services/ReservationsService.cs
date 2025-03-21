@@ -14,7 +14,7 @@ public interface IReservationsService
 	#region CRUDs
 	Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter);
 	Task<Response<ReservationDTO>> GetById(Guid id);
-	Task<Response<ReservationDTO>> Create(ReservationFormDTO form);
+	Task<Response<ReservationDTO>> Create(ReservationFormDTO form,bool isBulk = false);
 	Task Update(ReservationUpdateDTO update);
 	Task Delete(Guid id);
 	
@@ -96,7 +96,7 @@ public class ReservationsService : BaseService, IReservationsService
 		return new Response<ReservationDTO>(dto, null, 200);
 	}
 
-	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form)
+	public async Task<Response<ReservationDTO>> Create(ReservationFormDTO form,bool isBulk = false)
 	{
 		await _context.EnsureEntityExists<Item>(form.ItemId, "Item not found");
 		if (form.NewCustomer != null)
@@ -115,7 +115,7 @@ public class ReservationsService : BaseService, IReservationsService
 		await ReservationLog.Capture(reservation.Id, form.CreatorId, _context);
 
 		reservation.Qr = await QrGenerator.GenAndSaveQr(reservation.CustomerId.ToString());
-		if (form.SendSms == true)
+		if (form.SendSms == true && !isBulk)
 		{
 			await _qrSenderService.SendReservationQr(reservation.Id);
 			//await TexaClient
@@ -174,6 +174,7 @@ public class ReservationsService : BaseService, IReservationsService
 			SendSms = item.SendSms,
 			IsWedding = item.IsWedding
 		});
+		List<Guid> reservationsIds = new List<Guid>();
 
 		// Process each reservation
 		foreach (var reservationForm in reservations)
@@ -184,8 +185,12 @@ public class ReservationsService : BaseService, IReservationsService
 			}
 
 			// Reuse the single reservation creation logic
-			await Create(reservationForm);
+			var reservationsObject=await Create(reservationForm,true);
+			reservationsIds.Add(reservationsObject.Data.Id);
 		}
+
+		await _qrSenderService.SendBulkReservationQr(reservationsIds);
+		
 		
 		await _masterHubService.SendTableUpdate(TableUpdateType.RESERVATION);
 
