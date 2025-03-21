@@ -86,30 +86,33 @@ public class QrSenderService : IQrSenderService
             .Where(e => e.CustomerId == customerId)
             .Select(e => e.Balance)
             .FirstOrDefaultAsync();
-    
+
         var totalReservationsPrice = data.Sum(e => e.Price);
         var amountToPay = Math.Max(0, totalReservationsPrice - customerBalance);
 
+        var culture = new System.Globalization.CultureInfo("ar-IQ");
+    
         var msg = $"تفاصيل حجز Stage Beauty Center\n" +
                   $"الاسم: {customerName}\n" +
                   $"رقم الهاتف: {customerPhone}\n";
 
-        foreach (var Reservation in data)
+        foreach (var reservation in data)
         {
-            msg += $"\nالموعد: {Reservation.date:D}" +
-                   $"\nالمنتج\\الخدمة: {Reservation.itemName}" +
-                   $"\nالسعر: {Reservation.Price:C}" +
-                   $"\nمقدم الخدمة: {Reservation.employeeName}\n";
+            msg += $"\nالموعد: {reservation.date.ToString("dddd, dd MMMM yyyy", culture)}" +
+                   $"\nالمنتج\\الخدمة: {reservation.itemName}" +
+                   $"\nالسعر: {reservation.Price:N0} IQD" +
+                   $"\nمقدم الخدمة: {reservation.employeeName}\n";
         }
 
-        msg += $"\nالرصيد الحالي في المحفظة: {customerBalance:C}" +
-               $"\nإجمالي تكلفة الحجز: {totalReservationsPrice:C}" +
-               $"\nالمبلغ المطلوب دفعه: {amountToPay:C}";
+        msg += $"\nالرصيد الحالي في المحفظة: {customerBalance:N0} IQD" +
+               $"\nإجمالي تكلفة الحجز: {totalReservationsPrice:N0} IQD" +
+               $"\nالمبلغ المطلوب دفعه: {amountToPay:N0} IQD";
 
         var qrImgPath = await QrGenerator.GenAndSaveQr(customerId.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
         await TexaClient.Send(customerPhone, msg, path);
     }
+
 
 
 
