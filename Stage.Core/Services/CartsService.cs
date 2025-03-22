@@ -329,6 +329,9 @@ public class CartsService : BaseService, ICartsService
 	}
 	public async Task<Response<CartDTO>> Delete(Guid id)
 	{
+		var cart=await _context.Carts.Where(e => e.Id == id).FirstOrDefaultAsync();
+		if(cart.State!=CartState.PROCESSING)
+			ErrResponseThrower.BadRequest("You can only delete a cart of state Processing");
 		await _context.SoftDeleteOrException<Cart>(id);
 		return new Response<CartDTO>(null, null, 200);
 	}
