@@ -223,4 +223,10 @@ public class CartsController : BaseController
 	}
 
 	#endregion
+	[HttpDelete("{id}")]
+	public async Task<IActionResult> Delete(Guid id)
+	{
+		await _cartsService.Delete(id);
+		return Ok();
+	}
 }

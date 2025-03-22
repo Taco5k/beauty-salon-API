@@ -20,6 +20,8 @@ public interface ICartsService
 	Task<Response<CartDTO>> Act(CartActionForm actionForm);
 
 	Task SetDiscountToCartItem(CartItemDiscountForm form);
+	
+	Task<Response<CartDTO>> Delete(Guid id);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -324,5 +326,10 @@ public class CartsService : BaseService, ICartsService
 		_mapper.Map(form.Discount, cartItem.Discount);
 		_context.Update(cartItem);
 		await _context.SaveChangesAsync();
+	}
+	public async Task<Response<CartDTO>> Delete(Guid id)
+	{
+		await _context.SoftDeleteOrException<Cart>(id);
+		return new Response<CartDTO>(null, null, 200);
 	}
 }
