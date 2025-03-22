@@ -51,7 +51,7 @@ public class CartsService : BaseService, ICartsService
 	        
 			.WhereBaseFilter(filter)
 			
-			.Where(e => e.Items.Any())
+		//	.Where(e => e.Items.Any())
             
 			.Where(e => e.State != CartState.PENDING)
 			
