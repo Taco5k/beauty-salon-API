@@ -56,7 +56,7 @@ public class QrSenderService : IQrSenderService
         
         var qrImgPath = await QrGenerator.GenAndSaveQr(data.customerId.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
-        await TexaClient.Send(data.phone, msg, path);
+        _ = Task.Run(() => TexaClient.Send(data.phone, msg, path));
     }
     public async Task SendBulkReservationQr(List<Guid> ids)
     {
@@ -110,7 +110,7 @@ public class QrSenderService : IQrSenderService
 
         var qrImgPath = await QrGenerator.GenAndSaveQr(customerId.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
-        await TexaClient.Send(customerPhone, msg, path);
+        _ = Task.Run(() => TexaClient.Send(customerPhone, msg, path));
     }
 
 
@@ -154,7 +154,7 @@ public class QrSenderService : IQrSenderService
 
         msg += "\n---";
         
-        await TexaClient.Send(data.phone, msg);
+        _ = Task.Run(() => TexaClient.Send(data.phone, msg));
     }
 
     public async Task SendCustomerQr(Guid id)
@@ -178,6 +178,6 @@ public class QrSenderService : IQrSenderService
         
         var qrImgPath = await QrGenerator.GenAndSaveQr(id.ToString());
         var path = $"{_baseUrl}/{qrImgPath}";
-        await TexaClient.Send(data.phone, msg, path);
+        _ = Task.Run(() => TexaClient.Send(data.phone, msg, path));
     }
 }

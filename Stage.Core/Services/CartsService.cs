@@ -259,7 +259,7 @@ public class CartsService : BaseService, ICartsService
 			await _helperNotifications.Send_NewSuspiciousInvoice(actionForm.Id);
 			if(cart.Customer.PhoneCountryCode==null) cart.Customer.PhoneCountryCode = "+964";
 			if (actionForm.SendWhatsAppNotificationForSetInvoice.GetValueOrDefault())
-				await TexaClient.Send(
+				_ = Task.Run(() => TexaClient.Send(
 					cart.Customer.PhoneCountryCode + cart.Customer.Phone,
 					$"📢 *تم إنشاء الفاتورة بنجاح!* 🧾\n\n" +
 					$"👤 *العميل:* {cart.Customer.Name}\n" +
@@ -267,7 +267,7 @@ public class CartsService : BaseService, ICartsService
 					$"🛒 *العناصر المشتراة:* {string.Join(", ", cart.Items.Select(e => e.Item.Name))}\n\n" +
 					$"💰 *المبلغ الإجمالي:* {cart.PriceTotal}\n\n" +
 					$"✅ شكرًا لك على شرائك! إذا كان لديك أي استفسارات، لا تتردد في التواصل معنا."
-				); 
+				)); 
 
 
 			
