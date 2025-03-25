@@ -71,6 +71,7 @@ public class Cart : BaseEntity
         var cart = await _context.Carts
             .Where(e => e.CustomerId == customerId)
             .Where(e => e.State == CartState.PROCESSING)
+            .Where(e=>e.IsDeleted == false)
             .FirstOrDefaultAsync();
         if (cart == null)
         {
@@ -104,6 +105,7 @@ public class Cart : BaseEntity
         var cart = await _context.Carts
             .Where(e => e.CustomerId == customerId)
             .Where(e => e.State == CartState.PROCESSING)
+            .Where(e=>e.IsDeleted == false)
             .FirstOrDefaultAsync();
         if (cart == null)
         {
