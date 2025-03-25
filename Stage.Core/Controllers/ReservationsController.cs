@@ -337,4 +337,11 @@ public class ReservationsController : BaseController
 	public async Task<ActionResult<Response<List<CategoriesReservationCountDTO>>>> GetCategoriesReservationCount([FromQuery] ReservationCountFilter filter) =>
 		Ok(await _reservationsService.GetCategoriesReservationsCount(filter));
 	
+	[HttpDelete("{id}")]
+	public async Task<IActionResult> Delete(Guid id)
+	{
+		await _reservationsService.Delete(id);
+		return Ok();
+	}
+	
 }
