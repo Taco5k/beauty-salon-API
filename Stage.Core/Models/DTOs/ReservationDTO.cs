@@ -192,6 +192,7 @@ public class ReservationUpdateDTO : BaseUpdateDTO
     public bool? IsWedding { get; set; }
     
     public DateTime? DateOfExit { get; set; }
+    public Guid? CustomerId { get; set; }
     #endregion
 }
 
