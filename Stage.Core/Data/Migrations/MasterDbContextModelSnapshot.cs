@@ -327,7 +327,6 @@ namespace Stage.Core.Data.Migrations
                     b.HasIndex("GovernorateId");
 
                     b.HasIndex("Phone")
-                        .IsUnique()
                         .HasFilter("\"Phone\" IS NOT NULL");
 
                     b.ToTable("Customers");

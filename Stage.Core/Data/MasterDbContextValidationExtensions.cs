@@ -57,7 +57,7 @@ public static class MasterDbContextValidationExtensions
             return;
         
         var invalid = await dbContext.Customers
-            .AnyAsync(e => e.Phone == phone);
+            .AnyAsync(e => e.Phone == phone && !e.IsDeleted);
         if (invalid)
             ErrResponseThrower.BadRequest("Phone number is taken");
     }
