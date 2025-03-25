@@ -199,10 +199,12 @@ public class AutoMapperProfile : Profile
         CreateMap<Reservation, ReservationDTO>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))
-            .ForMember(dest => dest.BelongsTo, opt => opt.MapFrom(src => src.Item.Category.BelongsTo));
+            .ForMember(dest => dest.BelongsTo, opt => opt.MapFrom(src => src.Item.Category.BelongsTo))
+            .ForMember(dest => dest.DateEnd, opt => opt.MapFrom(src => src.DateStart.AddMinutes(src.Duration ?? 0)));
         CreateMap<Reservation, ReservationDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5, '0')));
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.DateEnd, opt => opt.MapFrom(src => src.DateStart.AddMinutes(src.Duration ?? 0)));
         CreateMap<ReservationFormDTO, Reservation>();
         CreateMap<ReservationUpdateDTO,Reservation>()
             .IgnoreNullAndEmptyGuids();

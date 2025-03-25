@@ -29,7 +29,7 @@ public class Reservation : BaseEntity
     public ReservationState State { get; set; }
 
     public DateTime DateStart { get; set; }
-    public DateTime? DateEnd { get; set; }
+    public DateTime? DateEnd { get; set; }     // this is useless cuz we can calculate it from DateStart and Duration so we can remove it
     
     public DateTime? DateWaiting { get; set; }
     public DateTime? DateProcessing { get; set; }

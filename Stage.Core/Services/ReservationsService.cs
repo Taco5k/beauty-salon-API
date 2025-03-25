@@ -73,15 +73,15 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.MinDateStart == null || e.DateStart >= filter.MinDateStart)
 			.Where(e => filter.MaxDateStart == null || e.DateStart <= filter.MaxDateStart)
 
-			.Where(e => filter.MinDateEnd == null || e.DateEnd >= filter.MinDateEnd)
-			.Where(e => filter.MaxDateEnd == null || e.DateEnd <= filter.MaxDateEnd)
+			.Where(e => filter.MinDateEnd == null || e.DateStart.AddMinutes(e.Duration.Value) >= filter.MinDateEnd)
+			.Where(e => filter.MaxDateEnd == null ||  e.DateStart.AddMinutes(e.Duration.Value) <= filter.MaxDateEnd)
 			
 			.Where(e => filter.IsWedding == null || e.IsWedding == filter.IsWedding)
 			
 			.Where(e => filter.Referral == null || e.Referral == filter.Referral)
 			
 			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
-			.ThenBy(e => filter.SortByEnd ? e.DateEnd : DateTime.MinValue)
+			.ThenBy(e => filter.SortByEnd ?  e.DateStart.AddMinutes(e.Duration.Value) : DateTime.MinValue)
 
 			.OrderByCreationDate()
 			.ProjectTo<ReservationDTO>(_mapper.ConfigurationProvider)
