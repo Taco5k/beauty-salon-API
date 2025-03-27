@@ -110,6 +110,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<Guid?>("DiscountId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool?>("HideInGetAllIfEmpty")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 

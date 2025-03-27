@@ -26,6 +26,7 @@ public class Cart : BaseEntity
 
     public decimal? PricePaid { get; set; }
     public decimal? PriceTotal { get; set; }
+    public bool? HideInGetAllIfEmpty { get; set; } = false;
     #endregion
     
     #region Non-Functional
