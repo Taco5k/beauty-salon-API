@@ -21,7 +21,7 @@ public interface ICartsService
 
 	Task SetDiscountToCartItem(CartItemDiscountForm form);
 	
-	Task<Response<CartDTO>> Delete(Guid id);
+	Task<Response<CartDTO>> EmptyAndHideCart(Guid id);
 }
 
 public class CartsService : BaseService, ICartsService
@@ -56,6 +56,7 @@ public class CartsService : BaseService, ICartsService
 		//	.Where(e => e.Items.Any())
             
 			.Where(e => e.State != CartState.PENDING)
+			.Where(e=>e.Items.Any() || e.HideInGetAllIfEmpty!=true)
 			
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
@@ -204,6 +205,7 @@ public class CartsService : BaseService, ICartsService
 		var newItems = _mapper.Map<List<CartItem>>(update.Items).ToList();
 		var items = oldItems.Concat(newItems).ToList();
 		cart.Items = items;
+		if(cart.Items.Any()) cart.HideInGetAllIfEmpty = false;
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
 
@@ -327,12 +329,19 @@ public class CartsService : BaseService, ICartsService
 		_context.Update(cartItem);
 		await _context.SaveChangesAsync();
 	}
-	public async Task<Response<CartDTO>> Delete(Guid id)
+	public async Task<Response<CartDTO>> EmptyAndHideCart(Guid id)
 	{
-		var cart=await _context.Carts.Where(e => e.Id == id).FirstOrDefaultAsync();
+		var cart=await _context.Carts
+			.Where(e => e.Id == id)
+			.Include(e=>e.Items)
+			.FirstOrDefaultAsync();
 		if(cart.State!=CartState.PROCESSING)
 			ErrResponseThrower.BadRequest("You can only delete a cart of state Processing");
-		await _context.SoftDeleteOrException<Cart>(id);
+		cart.Items.Clear();
+		cart.HideInGetAllIfEmpty = true;
+		_context.Update(cart);
+		await _context.SaveChangesAsync();
+		
 		return new Response<CartDTO>(null, null, 200);
 	}
 }
