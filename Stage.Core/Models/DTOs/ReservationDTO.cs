@@ -199,6 +199,7 @@ public class ReservationUpdateDTO : BaseUpdateDTO
 public class ReservationFilter : BaseFilter
 {
     public Guid? CreatorId { get; set; }
+    public string? ItemName { get; set; }
     
     public Guid? EmployeeId { get; set; }
     
