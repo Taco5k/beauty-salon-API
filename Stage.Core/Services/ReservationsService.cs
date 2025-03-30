@@ -80,7 +80,7 @@ public class ReservationsService : BaseService, IReservationsService
 			
 			.Where(e => filter.Referral == null || e.Referral == filter.Referral)
 			.Include(e=>e.Item)
-			.Where(e=>filter.ItemName==null||e.Item.Name==filter.ItemName)
+			.Where(e=>filter.ItemName==null||e.Item.Name.ToLower().Contains(filter.ItemName.ToLower()))
 			
 			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
 			.ThenBy(e => filter.SortByEnd ?  e.DateStart.AddMinutes(e.Duration.Value) : DateTime.MinValue)
