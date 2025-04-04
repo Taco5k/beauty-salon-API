@@ -64,6 +64,7 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.ItemCategoryDepth == null || 
 			            (filter.ItemCategoryDepth == 0 && !e.Item.Category.Parents.Any(p => !p.IsDeleted)) || 
 			            (filter.ItemCategoryDepth == 1 && e.Item.Category.Parents.Any(p => !p.IsDeleted)))
+			.Include(e=>e.Customer)
 			
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			
@@ -81,6 +82,8 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.Referral == null || e.Referral == filter.Referral)
 			.Include(e=>e.Item)
 			.Where(e=>filter.ItemName==null||e.Item.Name.ToLower().Contains(filter.ItemName.ToLower()))
+			.Include(e=>e.Employee) 
+			.Where(e=>filter.EmployeeName==null||e.Employee.Name.ToLower().Contains(filter.EmployeeName.ToLower()))
 			
 			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
 			.ThenBy(e => filter.SortByEnd ?  e.DateStart.AddMinutes(e.Duration.Value) : DateTime.MinValue)
