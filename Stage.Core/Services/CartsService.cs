@@ -244,7 +244,7 @@ public class CartsService : BaseService, ICartsService
 			cart.EnsurePaidPriceIsValid();
 			if (cart.PricePaid == 0)
 				cart.State = CartState.UNPAID;
-			cart.DateOfInvoice = DateTime.UtcNow;
+			cart.DateOfInvoice = actionForm.DateOfInvoice ?? DateTime.UtcNow;
 			_context.Update(cart);
 			await _context.SaveChangesAsync();
 			//TODO cart payment log
