@@ -151,6 +151,7 @@ public class CartActionForm
 
     public DiscountUpdateDTO? Discount { get; set; }
     public bool? SendWhatsAppNotificationForSetInvoice { get; set; } = false;
+    public DateTime? DateOfInvoice { get; set; }
 }
 
 public class CartActionFormValidator : AbstractValidator<CartActionForm>
