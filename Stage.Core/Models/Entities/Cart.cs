@@ -53,10 +53,10 @@ public class Cart : BaseEntity
 
     public void EnsurePaidPriceIsValid()
     {
-        if (PricePaid > PriceTotal+249)      //250 being the smallest currency unit
+        if (PricePaid > GetFinalPrice()+249)      //250 being the smallest currency unit
             ErrResponseThrower.BadRequest("Paid price is greater than total price");
 
-        if (PricePaid >= PriceTotal)
+        if (PricePaid >= GetFinalPrice())
         {
             State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;
