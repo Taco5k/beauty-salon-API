@@ -194,6 +194,7 @@ public class ReservationsService : BaseService, IReservationsService
 			reservationsIds.Add(reservationsObject.Data.Id);
 		}
 
+		if(form.Items.Select(i=>i.SendSms).Any(e=>e==true))
 		await _qrSenderService.SendBulkReservationQr(reservationsIds);
 		
 		
