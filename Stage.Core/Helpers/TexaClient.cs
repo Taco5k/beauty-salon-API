@@ -21,6 +21,11 @@ public static class TexaClient
         {
             to = "+964" + to[1..];
         }
+        // if the phonenumber starts with +9640 remove the 0
+        else if (to.StartsWith("+9640"))
+        {
+            to = "+964" + to[5..];
+        }
       
         using (HttpClient client = new HttpClient())
         {
