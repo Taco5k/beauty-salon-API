@@ -16,6 +16,12 @@ public static class TexaClient
 
     public static async Task Send(string to, string msg, string? imgUrl = null)
     {
+        // if the phoneNumber starts with 0 remove it and add +964 
+        if (to.StartsWith("0"))
+        {
+            to = "+964" + to[1..];
+        }
+      
         using (HttpClient client = new HttpClient())
         {
             var reqBody = new
