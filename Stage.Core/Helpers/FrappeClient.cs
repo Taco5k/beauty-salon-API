@@ -1,4 +1,4 @@
-#define SYNC_ON
+#define SYNC_OFF
 
 using System.Net.Http.Headers;
 using System.Text;
