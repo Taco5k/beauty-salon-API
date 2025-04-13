@@ -131,11 +131,16 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<Guid?>("UserWhoSetInovoicedId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
 
                     b.HasIndex("DiscountId");
+
+                    b.HasIndex("UserWhoSetInovoicedId");
 
                     b.ToTable("Carts");
                 });
@@ -1233,9 +1238,15 @@ namespace Stage.Core.Data.Migrations
                         .HasForeignKey("DiscountId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Stage.Core.Models.Entities.User", "UserWhoSetInovoiced")
+                        .WithMany("CartsSetToInvoice")
+                        .HasForeignKey("UserWhoSetInovoicedId");
+
                     b.Navigation("Customer");
 
                     b.Navigation("Discount");
+
+                    b.Navigation("UserWhoSetInovoiced");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.CartItem", b =>
@@ -1555,6 +1566,8 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.User", b =>
                 {
+                    b.Navigation("CartsSetToInvoice");
+
                     b.Navigation("NotificationsReceived");
 
                     b.Navigation("NotificationsSent");

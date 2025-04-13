@@ -141,6 +141,10 @@ public class CartActionForm
     [BindNever]
     public Guid Id { get; set; }
     
+    [JsonIgnore]
+    [BindNever]
+    public Guid? ActorId { get; set; }
+    
     [Required]
     public CartAction Action { get; set; }
 

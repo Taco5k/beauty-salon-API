@@ -237,6 +237,12 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			
 			cart.State = CartState.INVOICE;
+			if (actionForm.ActorId != null)
+			{
+				var user = await _context.GetByIdOrException<User>(actionForm.ActorId.Value);
+				cart.UserWhoSetInovoicedId = user.Id;
+				cart.UserWhoSetInovoiced = user;
+			}
 			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
 			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
 			

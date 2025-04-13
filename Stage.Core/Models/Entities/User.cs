@@ -31,6 +31,8 @@ public class User : BaseEntity
     #region Many-To-N
     public ICollection<Notification> NotificationsSent { get; set; } = new List<Notification>();
     public ICollection<Notification> NotificationsReceived { get; set; } = new List<Notification>();
+    
+    public ICollection<Cart>? CartsSetToInvoice { get; set; } = new List<Cart>();
     #endregion
 }
 
