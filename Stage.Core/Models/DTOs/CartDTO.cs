@@ -10,6 +10,7 @@ public class CartDTO : BaseDTO
 {
     #region Auto
     public CustomerDTOSimplified? Customer { get; set; }
+    public UserDTOSimplified? UserWhoSetInovoiced { get; set; }
 
     public DiscountDTO Discount { get; set; }
 
