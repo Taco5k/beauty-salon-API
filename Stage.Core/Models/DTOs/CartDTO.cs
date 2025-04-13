@@ -10,6 +10,7 @@ public class CartDTO : BaseDTO
 {
     #region Auto
     public CustomerDTOSimplified? Customer { get; set; }
+    public UserDTOSimplified? UserWhoSetInovoiced { get; set; }
 
     public DiscountDTO Discount { get; set; }
 
@@ -140,6 +141,10 @@ public class CartActionForm
     [JsonIgnore]
     [BindNever]
     public Guid Id { get; set; }
+    
+    [JsonIgnore]
+    [BindNever]
+    public Guid? ActorId { get; set; }
     
     [Required]
     public CartAction Action { get; set; }

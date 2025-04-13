@@ -180,6 +180,7 @@ public class CartsController : BaseController
 	public async Task<ActionResult<CartDTO>> Act([Required][FromBody] CartActionForm actionForm, Guid id)
 	{
 		actionForm.Id = id;
+		actionForm.ActorId = CurId;
 
 		return Ok(await _cartsService.Act(actionForm));
 	}
