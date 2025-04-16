@@ -256,6 +256,30 @@ public class CartsService : BaseService, ICartsService
 			//TODO cart payment log
 			await CartPaymentLog.Capture(_context, cart.Id);
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
+			if (actionForm.AmountToPayByWallet != 0 && actionForm.AmountToPayByWallet != null)
+			{
+				var transactionLog = new AllTransactionsLogs()
+				{
+					CartId = cart.Id,
+					CustomerId = cart.CustomerId,
+					Amount = actionForm.AmountToPayByWallet.Value,
+					Type = AllTransactionsLogType.PayWithWallet
+				};
+				_context.Add(transactionLog);
+				await _context.SaveChangesAsync();
+			}
+			if(actionForm.AmountToPay != 0 && actionForm.AmountToPay != null)
+			{
+				var transactionLog = new AllTransactionsLogs()
+				{
+					CartId = cart.Id,
+					CustomerId = cart.CustomerId,
+					Amount = actionForm.AmountToPay.Value,
+					Type = AllTransactionsLogType.PayWithCash
+				};
+				_context.Add(transactionLog);
+				await _context.SaveChangesAsync();
+			}
 
 			await FrappeClient.PostInvoice(_mapper.Map<CartDTOFrappeInvoice>(cart));
 			if (cart.PricePaid != 0)
@@ -310,6 +334,31 @@ public class CartsService : BaseService, ICartsService
 			#region Post-Pay
 			await CartPaymentLog.Capture(_context, cart.Id);
 			await CustomerWallet.CutPrice(_context, cart.CustomerId, actionForm.AmountToPayByWallet, _httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(), cart.Id);
+			
+			if (actionForm.AmountToPayByWallet != 0 && actionForm.AmountToPayByWallet != null)
+			{
+				var transactionLog = new AllTransactionsLogs()
+				{
+					CartId = cart.Id,
+					CustomerId = cart.CustomerId,
+					Amount = actionForm.AmountToPayByWallet.Value,
+					Type = AllTransactionsLogType.PayWithWallet
+				};
+				_context.Add(transactionLog);
+				await _context.SaveChangesAsync();
+			}
+			if(actionForm.AmountToPay != 0 && actionForm.AmountToPay != null)
+			{
+				var transactionLog = new AllTransactionsLogs()
+				{
+					CartId = cart.Id,
+					CustomerId = cart.CustomerId,
+					Amount = actionForm.AmountToPay.Value,
+					Type = AllTransactionsLogType.PayWithCash
+				};
+				_context.Add(transactionLog);
+				await _context.SaveChangesAsync();
+			}
 			#endregion
 			
 			return await GetById(actionForm.Id);

@@ -64,6 +64,7 @@ public class Customer : BaseEntity
     public ICollection<Cart> Carts { get; set; }
 
     public ICollection<CustomerTag> Tags { get; set; }
+    public ICollection<AllTransactionsLogs> AllTransactionsLogs { get; set; } = new List<AllTransactionsLogs>();
     #endregion
 }
 
