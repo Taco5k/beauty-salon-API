@@ -57,13 +57,15 @@ public class ReservationsService : BaseService, IReservationsService
 			.Where(e => filter.EmployeeId == null || e.EmployeeId == filter.EmployeeId)
 			.Where(e => filter.ItemId == null || e.ItemId == filter.ItemId)
 			
-			.Where(e => 
-				filter.ItemCategoryId == null || 
-				e.Item.CategoryId == filter.ItemCategoryId || 
-				e.Item.Category.Parents.Any(e => e.ParentId == filter.ItemCategoryId))
+			.Where(e =>
+				filter.ItemCategoryIds == null || !filter.ItemCategoryIds.Any() ||
+				filter.ItemCategoryIds.Contains(e.Item.CategoryId) ||
+				e.Item.Category.Parents.Any(p => filter.ItemCategoryIds.Contains(p.ParentId.Value)))
+
 			.Where(e => filter.ItemCategoryDepth == null || 
 			            (filter.ItemCategoryDepth == 0 && !e.Item.Category.Parents.Any(p => !p.IsDeleted)) || 
 			            (filter.ItemCategoryDepth == 1 && e.Item.Category.Parents.Any(p => !p.IsDeleted)))
+			.Include(e=>e.Customer)
 			
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			
@@ -80,12 +82,15 @@ public class ReservationsService : BaseService, IReservationsService
 			
 			.Where(e => filter.Referral == null || e.Referral == filter.Referral)
 			.Include(e=>e.Item)
-			.Where(e=>filter.ItemName==null||e.Item.Name==filter.ItemName)
-			
-			.OrderBy(e => filter.SortByStartDate ? e.DateStart : DateTime.MinValue)
-			.ThenBy(e => filter.SortByEnd ?  e.DateStart.AddMinutes(e.Duration.Value) : DateTime.MinValue)
+			.Where(e=>filter.ItemName==null||e.Item.Name.ToLower().Contains(filter.ItemName.ToLower()))
+			.Include(e=>e.Employee) 
+			.Where(e=>filter.EmployeeName==null||e.Employee.Name.ToLower().Contains(filter.EmployeeName.ToLower()))
+			.OrderByDescending(e => 
+				filter.SortByStartDate ? e.DateStart : 
+				filter.SortByEnd ? e.DateStart.AddMinutes(e.Duration ?? 0) : 
+				e.CreatedAt)
 
-			.OrderByCreationDate()
+
 			.ProjectTo<ReservationDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
 
@@ -191,6 +196,7 @@ public class ReservationsService : BaseService, IReservationsService
 			reservationsIds.Add(reservationsObject.Data.Id);
 		}
 
+		if(form.Items.Select(i=>i.SendSms).Any(e=>e==true))
 		await _qrSenderService.SendBulkReservationQr(reservationsIds);
 		
 		

@@ -14,6 +14,10 @@ public class Cart : BaseEntity
     public Customer Customer { get; set; }
     public Guid CustomerId { get; set; }
     
+    public User? UserWhoSetInovoiced { get; set; }
+    public Guid? UserWhoSetInovoicedId { get; set; }
+ 
+    
     [DeleteBehavior(DeleteBehavior.SetNull)]
     public Discount? Discount { get; set; }
     public Guid? DiscountId { get; set; }
@@ -53,10 +57,10 @@ public class Cart : BaseEntity
 
     public void EnsurePaidPriceIsValid()
     {
-        if (PricePaid > PriceTotal)
+        if (PricePaid > GetFinalPrice()+249)      //250 being the smallest currency unit
             ErrResponseThrower.BadRequest("Paid price is greater than total price");
 
-        if (PricePaid == PriceTotal)
+        if (PricePaid >= GetFinalPrice())
         {
             State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;

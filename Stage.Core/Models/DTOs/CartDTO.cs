@@ -10,6 +10,7 @@ public class CartDTO : BaseDTO
 {
     #region Auto
     public CustomerDTOSimplified? Customer { get; set; }
+    public UserDTOSimplified? UserWhoSetInovoiced { get; set; }
 
     public DiscountDTO Discount { get; set; }
 
@@ -141,6 +142,10 @@ public class CartActionForm
     [BindNever]
     public Guid Id { get; set; }
     
+    [JsonIgnore]
+    [BindNever]
+    public Guid? ActorId { get; set; }
+    
     [Required]
     public CartAction Action { get; set; }
 
@@ -151,6 +156,7 @@ public class CartActionForm
 
     public DiscountUpdateDTO? Discount { get; set; }
     public bool? SendWhatsAppNotificationForSetInvoice { get; set; } = false;
+    public DateTime? DateOfInvoice { get; set; }
 }
 
 public class CartActionFormValidator : AbstractValidator<CartActionForm>

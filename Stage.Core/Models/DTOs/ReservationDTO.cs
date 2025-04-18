@@ -202,12 +202,13 @@ public class ReservationFilter : BaseFilter
     public string? ItemName { get; set; }
     
     public Guid? EmployeeId { get; set; }
+    public string? EmployeeName { get; set; }
     
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
     
     public Guid? ItemId { get; set; }
-    public Guid? ItemCategoryId { get; set; }
+    public List<Guid>? ItemCategoryIds { get; set; }
     public int? ItemCategoryDepth { get; set; }
 
     public ItemCategoryBelongsTo? BelongsTo { get; set; }
@@ -226,6 +227,7 @@ public class ReservationFilter : BaseFilter
     #region Sorting
     public bool SortByStartDate { get; set; }
     public bool SortByEnd { get; set; }
+
     #endregion
 }
 public class ReservationCountFilter 

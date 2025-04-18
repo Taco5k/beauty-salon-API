@@ -240,6 +240,12 @@ public class CartsService : BaseService, ICartsService
 				ErrResponseThrower.BadRequest("This cart is not of state processing");
 			
 			cart.State = CartState.INVOICE;
+			if (actionForm.ActorId != null)
+			{
+				var user = await _context.GetByIdOrException<User>(actionForm.ActorId.Value);
+				cart.UserWhoSetInovoicedId = user.Id;
+				cart.UserWhoSetInovoiced = user;
+			}
 			await _context.EnsureAmountToPayByWalletIsValid(cart.CustomerId, actionForm.AmountToPayByWallet);
 			cart.PricePaid = actionForm.AmountToPay.GetValueOrDefault() + actionForm.AmountToPayByWallet.GetValueOrDefault();
 			
@@ -247,7 +253,7 @@ public class CartsService : BaseService, ICartsService
 			cart.EnsurePaidPriceIsValid();
 			if (cart.PricePaid == 0)
 				cart.State = CartState.UNPAID;
-			cart.DateOfInvoice = DateTime.UtcNow;
+			cart.DateOfInvoice = actionForm.DateOfInvoice ?? DateTime.UtcNow;
 			_context.Update(cart);
 			await _context.SaveChangesAsync();
 			//TODO cart payment log
