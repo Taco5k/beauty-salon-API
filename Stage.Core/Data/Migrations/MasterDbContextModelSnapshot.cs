@@ -83,6 +83,45 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("EmployeesGroupItem");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.AllTransactionsLogs", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("CartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CartId");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("AllTransactionsLogs");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1225,6 +1264,21 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.Entities.AllTransactionsLogs", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Cart", "Cart")
+                        .WithMany("AllTransactionsLogs")
+                        .HasForeignKey("CartId");
+
+                    b.HasOne("Stage.Core.Models.Entities.Customer", "Customer")
+                        .WithMany("AllTransactionsLogs")
+                        .HasForeignKey("CustomerId");
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.Customer", "Customer")
@@ -1526,6 +1580,8 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
                 {
+                    b.Navigation("AllTransactionsLogs");
+
                     b.Navigation("Items");
 
                     b.Navigation("PaymentLogs");
@@ -1533,6 +1589,8 @@ namespace Stage.Core.Data.Migrations
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Customer", b =>
                 {
+                    b.Navigation("AllTransactionsLogs");
+
                     b.Navigation("Carts");
 
                     b.Navigation("Reservations");

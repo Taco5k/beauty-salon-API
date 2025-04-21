@@ -79,6 +79,7 @@ public static class AppServicesExtensions
         services.AddScoped<ICustomersService, CustomersService>();
         services.AddScoped<IEmployeesService, EmployeesService>();
         services.AddScoped<IQrSenderService, QrSenderService>();
+        services.AddScoped<ITransactionsStatisticsService, TransactionsStatisticsService>();
         return services;
     }
 

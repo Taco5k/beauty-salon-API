@@ -46,6 +46,7 @@ public class Cart : BaseEntity
     public ICollection<CartItem> Items { get; set; } = new List<CartItem>();
 
     public ICollection<CartPaymentLog> PaymentLogs { get; set; }
+    public ICollection<AllTransactionsLogs> AllTransactionsLogs { get; set; } = new List<AllTransactionsLogs>();
     #endregion
 
     #region Helper Methods
@@ -57,10 +58,10 @@ public class Cart : BaseEntity
 
     public void EnsurePaidPriceIsValid()
     {
-        if (PricePaid > GetFinalPrice()+249)      //250 being the smallest currency unit
+        if (PricePaid > PriceTotal+249)      //250 being the smallest currency unit
             ErrResponseThrower.BadRequest("Paid price is greater than total price");
 
-        if (PricePaid >= GetFinalPrice())
+        if (PricePaid >= PriceTotal)
         {
             State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;

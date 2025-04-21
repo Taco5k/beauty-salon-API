@@ -162,6 +162,16 @@ public class CustomersService : BaseService, ICustomersService
 			amount,
 			CustomerWalletLogAction.ADD,
 			_context);
+		
+		var transactionLog = new AllTransactionsLogs()
+		{
+			Amount = amount,
+			CustomerId = customerId,
+			Type = AllTransactionsLogType.Deposit
+			
+		};
+		_context.AllTransactionsLogs.Add(transactionLog);
+		await _context.SaveChangesAsync();
 
 		#endregion
 	}

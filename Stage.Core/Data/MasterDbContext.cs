@@ -41,6 +41,7 @@ public class MasterDbContext : DbContext
     public DbSet<Customer> Customers { get; set; }
     public DbSet<SystemSettings> SystemSettings { get; set; }
     public DbSet<ItemCategoryRelation> ItemCategoryRelations { get; set; }
+    public DbSet<AllTransactionsLogs> AllTransactionsLogs { get; set; }
 
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
