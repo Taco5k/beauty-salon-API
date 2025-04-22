@@ -20,7 +20,11 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
     public async Task<Response<TransactionsStatisticsDto>> GetStatstics(TransactionsStatisticsFilter filter)
     {
         var logs= await _context.AllTransactionsLogs
-            .Where(x => x.CreatedAt >= filter.FromDate && x.CreatedAt <= filter.ToDate)
+            .Where(x =>
+                (filter.FromDate == null || x.CreatedAt >= filter.FromDate)&&
+                (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
+                (!x.IsDeleted))
+               
             .ToListAsync();
         
         var carts = await _context.Carts
