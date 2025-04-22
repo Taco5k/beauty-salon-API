@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Nest;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
@@ -14,11 +15,16 @@ public interface ITransactionsStatisticsService
 }
 public class TransactionsStatisticsService :BaseService, ITransactionsStatisticsService
 {
-    public TransactionsStatisticsService(MasterDbContext context, IMapper mapper) : base(context, mapper)
+    private readonly ICartsService _cartsService;
+    public TransactionsStatisticsService(MasterDbContext context, IMapper mapper,ICartsService cartsService) : base(context, mapper)
     {
+        _cartsService = cartsService;
     }
     public async Task<Response<TransactionsStatisticsDto>> GetStatstics(TransactionsStatisticsFilter filter)
     {
+        
+       
+        
         var logs= await _context.AllTransactionsLogs
             .Where(x =>
                 (filter.FromDate == null || x.CreatedAt >= filter.FromDate)&&
@@ -26,15 +32,49 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
                 (!x.IsDeleted))
                
             .ToListAsync();
+
+        var cartsResponse = _cartsService
+            .GetAll(filter.CartFilter);
+        List<CartWithPriceTotalDto> cartsWithPrice = new List<CartWithPriceTotalDto>();
+        if (filter.CartFilter != null)
+        {
+            if (filter.CartFilter.States == null)
+                filter.CartFilter.States = new List<CartState>
+                {
+                    CartState.UNPAID, CartState.INVOICE, CartState.COMPLETED, CartState.COMPLETED_BY_PARTIAL_PAYMENTS
+                };
+            filter.CartFilter.PageSize = 0;
+
+            var cartsDtos = cartsResponse.Result.Data.Items;
+            cartsWithPrice = cartsDtos.Select(x => new CartWithPriceTotalDto
+            {
+                Id = x.Id,
+                PriceTotal = x.PriceTotal
+            }).ToList();
+            
+        }
+        else
+        {
+            var carts = await _context.Carts
+                .Where(x =>
+                    (filter.FromDate == null || x.CreatedAt >= filter.FromDate) &&
+                    (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
+                    (x.State == CartState.UNPAID || x.State == CartState.INVOICE ||
+                     x.State == CartState.COMPLETED || x.State == CartState.COMPLETED_BY_PARTIAL_PAYMENTS) &&
+                    !x.IsDeleted)
+                .ToListAsync();
+            cartsWithPrice = carts.Select(x => new CartWithPriceTotalDto
+            {
+                Id = x.Id,
+                PriceTotal = x.PriceTotal
+            }).ToList();
+            
+        }
+
+      
+       
+       
         
-        var carts = await _context.Carts
-            .Where(x =>
-                (filter.FromDate == null || x.CreatedAt >= filter.FromDate)&&
-                (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
-                (x.State == CartState.UNPAID || x.State == CartState.INVOICE||
-                 x.State == CartState.COMPLETED || x.State==CartState.COMPLETED_BY_PARTIAL_PAYMENTS) &&
-                !x.IsDeleted)
-            .ToListAsync();
 
         var transactionsStatistics = new TransactionsStatisticsDto();
         transactionsStatistics.TotalDeposits = logs
@@ -50,7 +90,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
 
         decimal totalInvoiceAmount = 0;
 
-        foreach (var cart in carts)
+        foreach (var cart in cartsWithPrice)
         {
             // Sum of all wallet payment logs for this cart
             var totalLogAmount = logs
@@ -69,7 +109,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
 
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
         transactionsStatistics.OverAllTotal = transactionsStatistics.TotalDeposits +
-                                              carts.Sum(x => x.PriceTotal);
+                                              cartsWithPrice.Sum(x => x.PriceTotal);
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
 

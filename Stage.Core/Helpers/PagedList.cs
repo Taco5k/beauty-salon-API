@@ -22,7 +22,14 @@ public class PagedList<T>
 
     public static async Task<PagedList<T>> Create(IQueryable<T> query, int pageNumber, int pageSize)
     {
+        if (pageSize == 0)
+        {
+            var count = query.Count();
+            var AllItems = await query.ToListAsync();
+            return new PagedList<T>(AllItems, 1, count, count);
+        }
         pageSize = pageSize <= 300 ? pageSize : 300;
+        
 
         var totalCount = query.Count();
         var items = await query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
