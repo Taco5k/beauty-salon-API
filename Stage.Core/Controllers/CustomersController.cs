@@ -169,9 +169,9 @@ public class CustomersController : BaseController
 	/// </remarks>
 	//[Authorize]
 	[HttpPost("{id}/wallet/{amount}")]
-	public async Task<IActionResult> AddToWallet(Guid id, decimal amount)
+	public async Task<IActionResult> AddToWallet(Guid id, decimal amount,[FromQuery] bool? isAdvancePayment=false)
 	{
-		await _customersService.AddToWallet(id, amount);
+		await _customersService.AddToWallet(id, amount, isAdvancePayment);
 		return Ok();
 	}
 
@@ -289,5 +289,10 @@ public class CustomersController : BaseController
 	public async Task<ActionResult<Response<CheckCustomerDebtDTO>>> CheckCustomerDebt(Guid customerId)
 	{
 		return Ok(await _customersService.CheckCustomerDebt(customerId));
+	}
+	[HttpGet("Wallet/DepositLogs")]
+	public async Task<ActionResult<Response<PagedList<CustomerWalletLogDTO>>>> GetWalletDepositLogs([FromQuery] WalletDepositLogFilter filter)
+	{
+		return Ok(await _customersService.GetWalletDepositLogs(filter));
 	}
 } 

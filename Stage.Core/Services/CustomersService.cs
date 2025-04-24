@@ -21,8 +21,9 @@ public interface ICustomersService
 	#endregion
 
 	#region Wallet
-	Task AddToWallet(Guid customerId, decimal amount);
+	Task AddToWallet(Guid customerId, decimal amount,bool? isAdvancedPayment = false);
 	Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter);
+	Task<Response<PagedList<WalletDepositLogDto>>> GetWalletDepositLogs(WalletDepositLogFilter filter);
 	#endregion
 
 	#region Erp
@@ -143,7 +144,7 @@ public class CustomersService : BaseService, ICustomersService
 	#endregion
 
 	#region Wallet
-	public async Task AddToWallet(Guid customerId, decimal amount)
+	public async Task AddToWallet(Guid customerId, decimal amount, bool? isAdvancedPayment = false)
 	{
 		var wallet = await _context.GetOrException<CustomerWallet>(
 			e => e.CustomerId == customerId,
@@ -162,15 +163,29 @@ public class CustomersService : BaseService, ICustomersService
 			amount,
 			CustomerWalletLogAction.ADD,
 			_context);
-		
-		var transactionLog = new AllTransactionsLogs()
+		if(isAdvancedPayment == true)
 		{
-			Amount = amount,
-			CustomerId = customerId,
-			Type = AllTransactionsLogType.Deposit
+			var transactionLog = new AllTransactionsLogs()
+			{
+				Amount = amount,
+				CustomerId = customerId,
+				Type = AllTransactionsLogType.AdvancedPayment
+			};
+			_context.AllTransactionsLogs.Add(transactionLog);
 			
-		};
-		_context.AllTransactionsLogs.Add(transactionLog);
+		}
+		else
+		{
+			var transactionLog = new AllTransactionsLogs()
+			{
+				Amount = amount,
+				CustomerId = customerId,
+				Type = AllTransactionsLogType.Deposit
+			};
+			_context.AllTransactionsLogs.Add(transactionLog);
+		}
+
+		
 		await _context.SaveChangesAsync();
 
 		#endregion
@@ -251,5 +266,23 @@ public class CustomersService : BaseService, ICustomersService
 		dto.Carts=_mapper.Map<List<CartDTOSimplified>>(debtInvoices);
 		return new Response<CheckCustomerDebtDTO>(dto, null, 200);
 
+	}
+	public async Task<Response<PagedList<WalletDepositLogDto>>> GetWalletDepositLogs(WalletDepositLogFilter filter)
+	{
+		var dtos = await _context.AllTransactionsLogs
+			.WhereBaseFilter(filter)
+			
+			.Where(e=>filter.FromDate==null || e.CreatedAt >= filter.FromDate)
+			.Where(e=>filter.ToDate==null || e.CreatedAt <= filter.ToDate)
+			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
+			.Where(e=>e.Type == AllTransactionsLogType.AdvancedPayment || e.Type == AllTransactionsLogType.Deposit)
+			.Where(e => filter.IsAdvancedPayment == null  ||
+			            e.Type == (filter.IsAdvancedPayment == true ? AllTransactionsLogType.AdvancedPayment : AllTransactionsLogType.Deposit))
+			
+			.OrderByCreationDate()
+			.ProjectTo<WalletDepositLogDto>(_mapper.ConfigurationProvider)
+			.Paginate(filter);
+
+		return new Response<PagedList<WalletDepositLogDto>>(dtos, null, 200);
 	}
 }

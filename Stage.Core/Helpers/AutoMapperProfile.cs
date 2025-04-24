@@ -13,6 +13,10 @@ public class AutoMapperProfile : Profile
 {
     public AutoMapperProfile()
     {
+        CreateMap<AllTransactionsLogs, WalletDepositLogDto>()
+            .ForMember(dest => dest.IsAdvancedPayment, opt =>
+                opt.MapFrom(src => src.Type == AllTransactionsLogType.AdvancedPayment));
+            
         CreateMap<User, UserDTO>();
         CreateMap<User, UserDTOSimplified>();
         CreateMap<UserFormDTO, User>()
