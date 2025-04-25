@@ -109,7 +109,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
 
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
         transactionsStatistics.OverAllTotal = transactionsStatistics.TotalDeposits +
-                                              cartsWithPrice.Sum(x => x.PriceTotal);
+                                              totalInvoiceAmount;
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
 
