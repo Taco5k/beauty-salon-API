@@ -270,6 +270,7 @@ public class CustomersService : BaseService, ICustomersService
 	public async Task<Response<PagedList<WalletDepositLogDto>>> GetWalletDepositLogs(WalletDepositLogFilter filter)
 	{
 		var dtos = await _context.AllTransactionsLogs
+			.Include(e => e.Customer)
 			.WhereBaseFilter(filter)
 			
 			.Where(e=>filter.FromDate==null || e.CreatedAt >= filter.FromDate)
