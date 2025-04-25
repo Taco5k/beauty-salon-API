@@ -92,7 +92,10 @@ public class CartsService : BaseService, ICartsService
 						);
 		decimal? totalPrice =(decimal?) await query.SumAsync(e =>(double?) e.PriceTotal);
 		decimal? totalPaid = (decimal?)await query.SumAsync(e => (double?)e.PricePaid);
+
 		decimal? totalRemaining = totalPrice - totalPaid;
+		
+		
 			
 		var carts = filter.SortByDateOfInvoice
 			? await query.OrderByDescending(cart => cart.DateOfInvoice ?? DateTime.MinValue) // Nulls go last

@@ -71,7 +71,7 @@ public class Cart : BaseEntity
             State = CartState.INVOICE;
         }
     }
-
+ 
     public static async Task<Cart> GetCustomerCart(MasterDbContext _context, Guid customerId)
     {
         var cart = await _context.Carts
