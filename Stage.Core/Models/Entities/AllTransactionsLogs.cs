@@ -17,5 +17,6 @@ public enum AllTransactionsLogType
     Deposit = 0,
     PayWithWallet = 1,
     PayWithCash = 2,
+    AdvancedPayment = 3,
     
 }
