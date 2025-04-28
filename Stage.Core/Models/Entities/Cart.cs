@@ -56,12 +56,15 @@ public class Cart : BaseEntity
     public decimal GetFinalPrice() =>
         Discount.Calculate(Items.Sum(e => e.GetFinalPrice()));
 
-    public void EnsurePaidPriceIsValid()
+    public void EnsurePaidPriceIsValid()        
     {
         if (PricePaid > PriceTotal+249)      //250 being the smallest currency unit
             ErrResponseThrower.BadRequest("Paid price is greater than total price");
 
-        if (PricePaid >= PriceTotal)
+        var roundedPaid = Math.Round(PricePaid ?? 0m, MidpointRounding.AwayFromZero);
+        var roundedTotal = Math.Round(PriceTotal ?? 0m, MidpointRounding.AwayFromZero);
+
+        if (roundedPaid >= roundedTotal)
         {
             State = PaymentLogs.Count == 0 ? CartState.COMPLETED : CartState.COMPLETED_BY_PARTIAL_PAYMENTS;
             DateOfCompleted = DateTime.UtcNow;
