@@ -39,17 +39,23 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         if (filter.CartFilter != null)
         {
             if (filter.CartFilter.States == null)
+            {
                 filter.CartFilter.States = new List<CartState>
                 {
                     CartState.UNPAID, CartState.INVOICE, CartState.COMPLETED, CartState.COMPLETED_BY_PARTIAL_PAYMENTS
                 };
+                filter.CartFilter.MinDateOfInvoice = filter.FromDate;
+                filter.CartFilter.MaxDateOfInvoice = filter.ToDate;
+            }
+
             filter.CartFilter.PageSize = 0;
 
             var cartsDtos = cartsResponse.Result.Data.Items;
             cartsWithPrice = cartsDtos.Select(x => new CartWithPriceTotalDto
             {
                 Id = x.Id,
-                PriceTotal = x.PriceTotal
+                PriceTotal = x.PriceTotal,
+                RemainingPrice = x.PriceTotal - (x.PricePaid?? 0)
             }).ToList();
             
         }
@@ -57,8 +63,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         {
             var carts = await _context.Carts
                 .Where(x =>
-                    (filter.FromDate == null || x.CreatedAt >= filter.FromDate) &&
-                    (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
+                    (filter.FromDate == null || x.DateOfInvoice >= filter.FromDate) &&
+                    (filter.ToDate == null || x.DateOfInvoice <= filter.ToDate) &&
                     (x.State == CartState.UNPAID || x.State == CartState.INVOICE ||
                      x.State == CartState.COMPLETED || x.State == CartState.COMPLETED_BY_PARTIAL_PAYMENTS) &&
                     !x.IsDeleted)
@@ -66,7 +72,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             cartsWithPrice = carts.Select(x => new CartWithPriceTotalDto
             {
                 Id = x.Id,
-                PriceTotal = x.PriceTotal
+                PriceTotal = x.PriceTotal,
+                RemainingPrice = x.PriceTotal - (x.PricePaid?? 0)
             }).ToList();
             
         }
@@ -89,6 +96,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             .Sum(x => x.Amount);
 
         decimal totalInvoiceAmount = 0;
+        decimal totalRemainingPrice = 0;
 
         foreach (var cart in cartsWithPrice)
         {
@@ -99,6 +107,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
 
             // Subtract total log amount from the cart total price
             decimal finalAmount = cart.PriceTotal.Value - totalLogAmount;
+            totalRemainingPrice += cart.RemainingPrice.Value;
+            
 
             // Optional: Prevent negative values
             finalAmount = Math.Max(0, finalAmount);
@@ -108,8 +118,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         }
 
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
-        transactionsStatistics.OverAllTotal = transactionsStatistics.TotalDeposits +
-                                              totalInvoiceAmount;
+        transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
+                                              totalRemainingPrice;
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
 
