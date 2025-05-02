@@ -87,6 +87,9 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         transactionsStatistics.TotalDeposits = logs
             .Where(x => x.Type == AllTransactionsLogType.Deposit)
             .Sum(x => x.Amount);
+        transactionsStatistics.TotalAdvancedPayments = logs
+            .Where(x => x.Type == AllTransactionsLogType.AdvancedPayment)
+            .Sum(x => x.Amount);
         transactionsStatistics.TotalAmountPaidWithWallet = logs
             .Where(x => x.Type == AllTransactionsLogType.PayWithWallet)
             .Sum(x => x.Amount);
@@ -94,6 +97,22 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         transactionsStatistics.TotalCashIncome = logs
             .Where(x => x.Type == AllTransactionsLogType.PayWithCash || x.Type == AllTransactionsLogType.Deposit)
             .Sum(x => x.Amount);
+        
+        var matchingUserDatePairs = logs
+            .GroupBy(x => new { x.CustomerId, Date = x.CreatedAt.Value.Date })
+            .Where(g => g.Any(l => l.Type == AllTransactionsLogType.AdvancedPayment) &&
+                        g.Any(l => l.Type == AllTransactionsLogType.PayWithWallet))
+            .Select(g => new { g.Key.CustomerId, g.Key.Date });
+
+        var totalAdvancedPaymentInMatchingPairs = logs
+            .Where(x => x.Type == AllTransactionsLogType.AdvancedPayment)
+            .Where(x => matchingUserDatePairs
+                .Any(p => p.CustomerId == x.CustomerId && p.Date == x.CreatedAt.Value.Date))
+            .Sum(x => x.Amount);
+        
+        
+
+        
 
         decimal totalInvoiceAmount = 0;
         decimal totalRemainingPrice = 0;
@@ -120,6 +139,10 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
         transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
                                               totalRemainingPrice;
+        
+        transactionsStatistics.TotalAmountPaidWithWallet = transactionsStatistics.TotalAmountPaidWithWallet -
+                                              totalAdvancedPaymentInMatchingPairs;
+        
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
 
