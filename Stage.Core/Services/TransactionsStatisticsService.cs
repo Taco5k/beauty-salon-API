@@ -95,7 +95,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             .Sum(x => x.Amount);
         
         transactionsStatistics.TotalCashIncome = logs
-            .Where(x => x.Type == AllTransactionsLogType.PayWithCash || x.Type == AllTransactionsLogType.Deposit)
+            .Where(x => x.Type == AllTransactionsLogType.PayWithCash || x.Type == AllTransactionsLogType.Deposit || x.Type==AllTransactionsLogType.AdvancedPayment )
             .Sum(x => x.Amount);
         
         var matchingUserDatePairs = logs
@@ -142,6 +142,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         
         transactionsStatistics.TotalAmountPaidWithWallet = transactionsStatistics.TotalAmountPaidWithWallet -
                                               totalAdvancedPaymentInMatchingPairs;
+        
+       
         
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
