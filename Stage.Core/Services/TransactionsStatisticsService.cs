@@ -143,8 +143,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         transactionsStatistics.TotalAmountPaidWithWallet = transactionsStatistics.TotalAmountPaidWithWallet -
                                               totalAdvancedPaymentInMatchingPairs;
         
-        if(transactionsStatistics.TotalAmountPaidWithWallet < 0)
-            transactionsStatistics.TotalAmountPaidWithWallet = 0;
+       
         
 
         return new Response<TransactionsStatisticsDto>(transactionsStatistics, null, 200);
