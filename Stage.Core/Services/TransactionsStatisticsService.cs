@@ -22,6 +22,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
     }
     public async Task<Response<TransactionsStatisticsDto>> GetStatstics(TransactionsStatisticsFilter filter)
     {
+        var cartFilter = filter;
         
        
         
@@ -33,24 +34,25 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
                
             .ToListAsync();
 
-        var cartsResponse = _cartsService
-            .GetAll(filter.CartFilter);
+      
         List<CartWithPriceTotalDto> cartsWithPrice = new List<CartWithPriceTotalDto>();
-        if (filter.CartFilter != null)
+        if (filter.UseCartFilter)
         {
-            if (filter.CartFilter.States == null)
+            if (filter.States == null)
             {
-                filter.CartFilter.States = new List<CartState>
+                filter.States = new List<CartState>
                 {
                     CartState.UNPAID, CartState.INVOICE, CartState.COMPLETED, CartState.COMPLETED_BY_PARTIAL_PAYMENTS
                 };
-                filter.CartFilter.MinDateOfInvoice = filter.FromDate;
-                filter.CartFilter.MaxDateOfInvoice = filter.ToDate;
+                
             }
+            filter.MinDateOfInvoice = filter.FromDate;
+            filter.MaxDateOfInvoice = filter.ToDate;
+            filter.PageSize = 0;
+            var cartsResponse =await _cartsService
+                .GetAll(cartFilter);
 
-            filter.CartFilter.PageSize = 0;
-
-            var cartsDtos = cartsResponse.Result.Data.Items;
+            var cartsDtos = cartsResponse.Data.Items;
             cartsWithPrice = cartsDtos.Select(x => new CartWithPriceTotalDto
             {
                 Id = x.Id,

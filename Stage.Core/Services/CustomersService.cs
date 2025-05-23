@@ -99,7 +99,19 @@ public class CustomersService : BaseService, ICustomersService
 
 		customer.Qr = await QrGenerator.GenAndSaveQr(customer.Id.ToString());
 		_context.Update(customer);
+		
 		await _context.SaveChangesAsync();
+		if(form.Wallet.Balance!=0 && form.Wallet.Balance!=null)
+		{
+			var transactionLog = new AllTransactionsLogs()
+			{
+				CustomerId =customer.Id,
+				Amount = form.Wallet.Balance.Value,
+				Type = AllTransactionsLogType.Deposit
+			};
+			_context.Add(transactionLog);
+			await _context.SaveChangesAsync();
+		}
 
 		var dto = await _context.GetById<Customer, CustomerDTO>(customer.Id);
 
