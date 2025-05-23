@@ -110,8 +110,21 @@ public class CustomersService : BaseService, ICustomersService
 				Type = AllTransactionsLogType.Deposit
 			};
 			_context.Add(transactionLog);
-			await _context.SaveChangesAsync();
+			
+			
+			var ResaultCustomer= await _context.Customers
+				.Include(e => e.Wallet)
+				.FirstOrDefaultAsync(e => e.Id == customer.Id);
+			await CustomerWalletLog.CaptureWalletActionAddLog(
+				_httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(),
+				ResaultCustomer.Wallet.Id,
+				null,
+				form.Wallet.Balance.Value,
+				CustomerWalletLogAction.ADD,
+				_context);
+			
 		}
+		
 
 		var dto = await _context.GetById<Customer, CustomerDTO>(customer.Id);
 
@@ -168,13 +181,7 @@ public class CustomersService : BaseService, ICustomersService
 
 		#region Logs
 
-		await CustomerWalletLog.CaptureWalletActionAddLog(
-			_httpContextAccessor.HttpContext.GetCurUserId().GetValueOrDefault(),
-			wallet.Id,
-			null,
-			amount,
-			CustomerWalletLogAction.ADD,
-			_context);
+		
 		if(isAdvancedPayment == true)
 		{
 			var transactionLog = new AllTransactionsLogs()
