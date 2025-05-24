@@ -134,6 +134,31 @@ public class CartFilter : BaseFilter
     public bool SortByDateOfInvoice { get; set; } = false;
     
     public List<ItemCategoryBelongsTo>? BelongsTo { get; set; }
+    
+    public bool HasAnyParentPropertySet()
+    {
+        var parentType = typeof(CartFilter);
+        var properties = parentType.GetProperties();
+
+        string[] excludedProps = new[] { nameof(SortByDateOfInvoice),nameof(PageNumber),nameof(PageSize) };
+
+        foreach (var prop in properties)
+        {
+            if (excludedProps.Contains(prop.Name))
+                continue;
+
+            var value = prop.GetValue(this);
+            if (value != null)
+            {
+              
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 }
 
 public class CartActionForm

@@ -8,5 +8,5 @@ public class TransactionsStatisticsFilter  : CartFilter
     public DateTime? FromDate { get; set; }
     public DateTime? ToDate { get; set; }
     
-    public bool UseCartFilter { get; set; } = false;
+  
 }

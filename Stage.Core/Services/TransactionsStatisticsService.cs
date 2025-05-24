@@ -23,6 +23,8 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
     public async Task<Response<TransactionsStatisticsDto>> GetStatstics(TransactionsStatisticsFilter filter)
     {
         var cartFilter = filter;
+        bool UseCartFilter = filter.HasAnyParentPropertySet();
+        
         
        
         
@@ -36,7 +38,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
 
       
         List<CartWithPriceTotalDto> cartsWithPrice = new List<CartWithPriceTotalDto>();
-        if (filter.UseCartFilter)
+        if (UseCartFilter)
         {
             if (filter.States == null)
             {
