@@ -28,13 +28,7 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         
        
         
-        var logs= await _context.AllTransactionsLogs
-            .Where(x =>
-                (filter.FromDate == null || x.CreatedAt >= filter.FromDate)&&
-                (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
-                (!x.IsDeleted))
-               
-            .ToListAsync();
+       
 
       
         List<CartWithPriceTotalDto> cartsWithPrice = new List<CartWithPriceTotalDto>();
@@ -81,6 +75,16 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             }).ToList();
             
         }
+        // Extract the IDs from cartsWithPrice into a list
+        var cartIds = cartsWithPrice.Select(c => c.Id).ToList();
+
+        var logs = await _context.AllTransactionsLogs
+            .Where(x =>
+                (filter.FromDate == null || x.CreatedAt >= filter.FromDate) &&
+                (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
+                (!UseCartFilter || (cartIds.Contains(x.CartId)|| x.CartId==null)) && // Use Contains for cart ID filtering
+                !x.IsDeleted)
+            .ToListAsync();
 
       
        
