@@ -12,6 +12,8 @@ namespace Stage.Core.Services;
 public interface ICartsService
 {
 	Task<CartsRespone<PagedList<CartDTO>>> GetAll(CartFilter filter);
+	Task<CartItemResponse<PagedList<CartItemDTO>>> GetAllCartItems(CartItemFilter filter);
+	
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
 	Task<Response<CartDTO>> Create(CartFormDTO form);
@@ -402,5 +404,40 @@ public class CartsService : BaseService, ICartsService
 		await _context.SaveChangesAsync();
 		
 		return new Response<CartDTO>(null, null, 200);
+	}
+	public async Task<CartItemResponse<PagedList<CartItemDTO>>> GetAllCartItems(CartItemFilter filter)
+	{
+		var query = _context.CartItems
+			.Include(e => e.Item)
+			.Include(e => e.Employee)
+			.Include(e => e.Discount)
+			.Include(e => e.Cart)
+			.WhereBaseFilter(filter)
+			.Where(e => filter.CustomerId == null || e.Cart.CustomerId == filter.CustomerId)
+			.Where(e => filter.CustomerName == null || e.Cart.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
+			.Where(e => filter.EmployeeName == null || e.Employee.Name.ToLower().Contains(filter.EmployeeName.ToLower()))
+			.Where(e => filter.ItemName == null || e.Item.Name.ToLower().Contains(filter.ItemName.ToLower()))
+			.Where(e => filter.MinPrice == null || e.GetFinalPrice() >= filter.MinPrice)
+			.Where(e => filter.MaxPrice == null || e.GetFinalPrice() <= filter.MaxPrice)
+			.Where(e => filter.MinQuantity == null || e.Quantity >= filter.MinQuantity)
+			.Where(e => filter.MaxQuantity == null || e.Quantity <= filter.MaxQuantity)
+			.Where(e => filter.FromDate == null || e.CreatedAt >= filter.FromDate)
+			.Where(e => filter.ToDate == null || e.CreatedAt <= filter.ToDate);
+
+		
+		var items = await query
+			.OrderByDescending(cartItem => cartItem.CreatedAt)
+			.ProjectTo<CartItemDTO>(_mapper.ConfigurationProvider)
+			.Paginate(filter);
+		
+		var totalfinalPrice = items.Items.Sum(e => e.PriceFinal) ?? 0;
+		var totalOriginalPrice = items.Items.Sum(e => e.PriceOriginal) ?? 0;
+		var totalQuantity = items.Items.Sum(e => e.Quantity) ?? 0;
+
+
+		return new CartItemResponse<PagedList<CartItemDTO>>(items, null, 200,
+			totalQuantity,
+			totalfinalPrice,
+			totalOriginalPrice);
 	}
 }

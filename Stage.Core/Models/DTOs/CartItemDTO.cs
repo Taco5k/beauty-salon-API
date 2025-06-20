@@ -45,3 +45,18 @@ public class CartItemDiscountForm
     public Guid Id { get; set; }
     public DiscountFormDTO Discount { get; set; }
 }
+public class CartItemFilter : BaseFilter
+{
+    public Guid? CustomerId { get; set; }
+    public string? CustomerName { get; set; }
+    public string? EmployeeName { get; set; }
+    public string? ItemName { get; set; }
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }
+    public int? MinQuantity { get; set; }
+    public int? MaxQuantity { get; set; }
+    public DateTime? FromDate { get; set; }
+    public DateTime? ToDate { get; set; }
+    
+    
+}
