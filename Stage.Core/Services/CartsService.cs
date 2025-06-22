@@ -412,6 +412,9 @@ public class CartsService : BaseService, ICartsService
 			.Include(e => e.Employee)
 			.Include(e => e.Discount)
 			.Include(e => e.Cart)
+			.Where(e=>e.Cart.State == CartState.UNPAID || e.Cart.State == CartState.INVOICE ||
+			        e.Cart.State == CartState.COMPLETED || e.Cart.State == CartState.COMPLETED_BY_PARTIAL_PAYMENTS &&
+			       !e.Cart.IsDeleted)
 			.WhereBaseFilter(filter)
 			.Where(e => filter.CustomerId == null || e.Cart.CustomerId == filter.CustomerId)
 			.Where(e => filter.CustomerName == null || e.Cart.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
