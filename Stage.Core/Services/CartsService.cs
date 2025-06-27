@@ -435,10 +435,10 @@ public class CartsService : BaseService, ICartsService
 		.Select(e => new 
 		{
 			FinalPrice = e.GetFinalPrice(),
-			OriginalPrice = e.GetOriginalPrice(), // Make sure GetOriginalPrice() is queryable or inline it
+			OriginalPrice = e.GetOriginalPrice(), 
 			Quantity = e.Quantity
 		})
-		.ToListAsync();
+		.ToListAsync();			// if this effects performance, consider using a more efficient way to calculate totals
 
 	var totalFinalPrice = totals.Sum(x => x.FinalPrice);
 	var totalOriginalPrice = totals.Sum(x => x.OriginalPrice );
