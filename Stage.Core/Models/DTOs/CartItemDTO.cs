@@ -8,8 +8,14 @@ public class CartItemDTO : BaseDTO
 {
     #region Auto
     public ItemDTOSimplified? Item { get; set; }
+    public long? CartSerial { get; set; }
+    public Guid? CartId { get; set; }
+    
+    public CustomerDTOSimplified? Customer { get; set; }
 
     public EmployeeDTOSimplified? Employee { get; set; }
+    public string? ColorHexCategory { get; set; }
+    public string? ColorHexParentCategory { get; set; }
 
     public DiscountDTO? Discount { get; set; }
 

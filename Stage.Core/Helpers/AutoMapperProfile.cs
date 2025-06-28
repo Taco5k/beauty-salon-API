@@ -97,7 +97,18 @@ public class AutoMapperProfile : Profile
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
                 src => src.GetOriginalPrice()))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
-                src => src.GetFinalPrice()));
+                src => src.GetFinalPrice()))
+            .ForMember(dest => dest.CartSerial,
+                opt => opt.MapFrom(src => src.Cart.Serial))
+            .ForMember(dest => dest.CartId,
+                opt => opt.MapFrom(src => src.Cart.Id))
+            .ForMember(dest => dest.Customer,
+                opt => opt.MapFrom(src => src.Cart.Customer))
+            .ForMember(dest => dest.ColorHexCategory,
+                opt => opt.MapFrom(src => src.Item.Category.ColorHex))
+            .ForMember(dest => dest.ColorHexParentCategory,
+                opt => opt.MapFrom(src => src.Item.Category.Parent.ColorHex));
+         
         CreateMap<CartItemFormDTO,CartItem>()
             .IgnoreNullAndEmptyGuids();
 

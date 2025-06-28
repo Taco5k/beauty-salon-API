@@ -409,6 +409,8 @@ public class CartsService : BaseService, ICartsService
 {
 	var query = _context.CartItems
 		.Include(e => e.Item)
+		.ThenInclude(e => e.Category)
+		.ThenInclude(e=> e.Parent)
 		.Include(e => e.Employee)
 		.Include(e => e.Discount)
 		.Include(e => e.Cart)
