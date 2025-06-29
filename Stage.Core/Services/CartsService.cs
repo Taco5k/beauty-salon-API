@@ -12,6 +12,8 @@ namespace Stage.Core.Services;
 public interface ICartsService
 {
 	Task<CartsRespone<PagedList<CartDTO>>> GetAll(CartFilter filter);
+	Task<CartItemResponse<PagedList<CartItemDTO>>> GetAllCartItems(CartItemFilter filter);
+	
 	Task<Response<CartDTO>> GetById(Guid id);
 	Task<Response<CartDTO>> GetByCustomerId(Guid customerId);
 	Task<Response<CartDTO>> Create(CartFormDTO form);
@@ -403,4 +405,57 @@ public class CartsService : BaseService, ICartsService
 		
 		return new Response<CartDTO>(null, null, 200);
 	}
+	public async Task<CartItemResponse<PagedList<CartItemDTO>>> GetAllCartItems(CartItemFilter filter)
+{
+	var query = _context.CartItems
+		.Include(e => e.Item)
+		.ThenInclude(e => e.Category)
+		.ThenInclude(e=> e.Parent)
+		.Include(e => e.Employee)
+		.Include(e => e.Discount)
+		.Include(e => e.Cart)
+		.Where(e => 
+			(e.Cart.State == CartState.UNPAID || 
+			 e.Cart.State == CartState.INVOICE || 
+			 e.Cart.State == CartState.COMPLETED || 
+			 e.Cart.State == CartState.COMPLETED_BY_PARTIAL_PAYMENTS)
+			&& !e.Cart.IsDeleted)
+		.WhereBaseFilter(filter)
+		.Where(e => filter.CustomerId == null || e.Cart.CustomerId == filter.CustomerId)
+		.Where(e => filter.CustomerName == null || e.Cart.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
+		.Where(e => filter.EmployeeName == null || e.Employee.Name.ToLower().Contains(filter.EmployeeName.ToLower()))
+		.Where(e => filter.ItemName == null || e.Item.Name.ToLower().Contains(filter.ItemName.ToLower()))
+		.Where(e => filter.MinPrice == null || e.GetFinalPrice() >= filter.MinPrice)
+		.Where(e => filter.MaxPrice == null || e.GetFinalPrice() <= filter.MaxPrice)
+		.Where(e => filter.MinQuantity == null || e.Quantity >= filter.MinQuantity)
+		.Where(e => filter.MaxQuantity == null || e.Quantity <= filter.MaxQuantity)
+		.Where(e => filter.FromDate == null || e.CreatedAt >= filter.FromDate)
+		.Where(e => filter.ToDate == null || e.CreatedAt <= filter.ToDate);
+
+	// Perform totals before pagination
+	var totals = await query
+		.Select(e => new 
+		{
+			FinalPrice = e.GetFinalPrice(),
+			OriginalPrice = e.GetOriginalPrice(), 
+			Quantity = e.Quantity
+		})
+		.ToListAsync();			// if this effects performance, consider using a more efficient way to calculate totals
+
+	var totalFinalPrice = totals.Sum(x => x.FinalPrice);
+	var totalOriginalPrice = totals.Sum(x => x.OriginalPrice );
+	var totalQuantity = totals.Sum(x => x.Quantity);
+
+	// Apply projection and pagination
+	var items = await query
+		.OrderByDescending(cartItem => cartItem.CreatedAt)
+		.ProjectTo<CartItemDTO>(_mapper.ConfigurationProvider)
+		.Paginate(filter);
+
+	return new CartItemResponse<PagedList<CartItemDTO>>(items, null, 200,
+		totalQuantity,
+		totalFinalPrice,
+		totalOriginalPrice);
+}
+
 }

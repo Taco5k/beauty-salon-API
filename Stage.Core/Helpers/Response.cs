@@ -36,3 +36,25 @@ public class CartsRespone<T>
     }
     
 }
+public class CartItemResponse<T>
+{
+    public T Data { get; set; }
+    public string Msg { get; set; }
+    public int StatusCode { get; set; }
+    
+    public int TotalQuantity { get; set; }
+    public decimal TotalFinalPrice { get; set; }
+    public decimal TotalOriginalPrice { get; set; }
+    
+
+    public CartItemResponse(T data, string msg, int statusCode, int totalQuantity, decimal totalFinalPrice, decimal totalOriginalPrice)
+    {
+        Data = data;
+        Msg = msg;
+        StatusCode = statusCode;
+        TotalQuantity = totalQuantity;
+        TotalFinalPrice = totalFinalPrice;
+        TotalOriginalPrice = totalOriginalPrice;
+        
+    }
+}
