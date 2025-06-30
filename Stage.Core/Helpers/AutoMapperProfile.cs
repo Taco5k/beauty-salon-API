@@ -106,8 +106,10 @@ public class AutoMapperProfile : Profile
                 opt => opt.MapFrom(src => src.Cart.Customer))
             .ForMember(dest => dest.ColorHexCategory,
                 opt => opt.MapFrom(src => src.Item.Category.ColorHex))
-            .ForMember(dest => dest.ColorHexParentCategory,
-                opt => opt.MapFrom(src => src.Item.Category.Parent.ColorHex));
+            .ForMember(dest => dest.ColorHexParentCategorys,
+                opt => opt.MapFrom(src => src.Item.Category.Parents.Select(p => p.Parent.ColorHex).ToList()))
+            .ForMember(dest => dest.BelongsTo,
+                opt => opt.MapFrom(src => src.Item.Category.BelongsTo));
          
         CreateMap<CartItemFormDTO,CartItem>()
             .IgnoreNullAndEmptyGuids();
@@ -228,9 +230,11 @@ public class AutoMapperProfile : Profile
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.GroupsIds, opt => opt.MapFrom(src => src.Groups.Select(e => e.Id).ToList()));
-        CreateMap<Employee,EmployeeDTOSimplified>()
+        CreateMap<Employee, EmployeeDTOSimplified>()
             .ForMember(dest => dest.Serial, opt => opt.MapFrom(src =>
-                src.Serial.ToString().PadLeft(5, '0')));
+                src.Serial.ToString().PadLeft(5, '0')))
+            .ForMember(dest => dest.ItemCategoryName, opt => opt.MapFrom(src => src.ItemCategory.Name))
+            .ForMember(dest => dest.ItemCategoryColorHex, opt => opt.MapFrom(src => src.ItemCategory.ColorHex));
         CreateMap<Employee, EmployeeDTOFrappe>()
             .ForMember(dest => dest.FirstName, opt => opt.MapFrom(src => src.Name))
             .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToGenderName()))
