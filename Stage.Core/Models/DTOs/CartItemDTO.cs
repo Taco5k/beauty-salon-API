@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Newtonsoft.Json;
+using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Models.DTOs;
 
@@ -15,7 +16,7 @@ public class CartItemDTO : BaseDTO
 
     public EmployeeDTOSimplified? Employee { get; set; }
     public string? ColorHexCategory { get; set; }
-    public string? ColorHexParentCategory { get; set; }
+    public List<string>? ColorHexParentCategorys { get; set; }
 
     public DiscountDTO? Discount { get; set; }
 
@@ -25,6 +26,7 @@ public class CartItemDTO : BaseDTO
     #region Manual
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
+    public ItemCategoryBelongsTo BelongsTo { get; set; }
     #endregion
 }
 
@@ -55,6 +57,8 @@ public class CartItemFilter : BaseFilter
 {
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
+    public string? CategoryName { get; set; }
+    public string? ParentCategoryName { get; set; }
     public string? EmployeeName { get; set; }
     public string? ItemName { get; set; }
     public decimal? MinPrice { get; set; }
@@ -63,6 +67,7 @@ public class CartItemFilter : BaseFilter
     public int? MaxQuantity { get; set; }
     public DateTime? FromDate { get; set; }
     public DateTime? ToDate { get; set; }
+    public ItemCategoryBelongsTo? BelongsTo { get; set; }
     
     
 }

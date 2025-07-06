@@ -11,7 +11,7 @@ public class ItemCategory : BaseEntity
     public Guid? CreatorId { get; set; }
 
     [DeleteBehavior(DeleteBehavior.Cascade)]
-    public ItemCategory? Parent { get; set; }
+    public ItemCategory? Parent { get; set; }  // not sure what is the purpose of this since i think it always  null
     public Guid? ParentId { get; set; }
     #endregion
     
@@ -34,7 +34,7 @@ public class ItemCategory : BaseEntity
     #region Many-To-N
 
     public ICollection<Item> Items { get; set; }
-    public ICollection<ItemCategoryRelation> Parents { get; set; } = new List<ItemCategoryRelation>();
+    public ICollection<ItemCategoryRelation> Parents { get; set; } = new List<ItemCategoryRelation>(); // use this one
     public ICollection<ItemCategoryRelation> Children { get; set; } = new List<ItemCategoryRelation>();
 
     #endregion

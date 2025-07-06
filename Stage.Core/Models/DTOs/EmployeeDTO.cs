@@ -58,6 +58,8 @@ public class EmployeeDTOSimplified
     public string? ColorHex { get; set; }
 
     public Gender? Gender { get; set; }
+    public string? ItemCategoryName { get; set; }
+    public string? ItemCategoryColorHex { get; set; }
     #endregion
 
     #region Manual
