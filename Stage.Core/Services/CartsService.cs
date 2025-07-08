@@ -58,7 +58,7 @@ public class CartsService : BaseService, ICartsService
 		//	.Where(e => e.Items.Any())
             
 			.Where(e => e.State != CartState.PENDING)
-			.Where(e=>e.Items.Any() || e.HideInGetAllIfEmpty!=true)
+			//.Where(e=>e.Items.Any() || e.HideInGetAllIfEmpty!=true)
 			
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
