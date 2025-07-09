@@ -143,10 +143,11 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             // Add to total
             totalInvoiceAmount += finalAmount;
         }
+        transactionsStatistics.TotalRemainingPrice = totalRemainingPrice;
 
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
-        transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
-                                              totalRemainingPrice;
+        // transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
+        //                                       totalRemainingPrice;
         
         transactionsStatistics.TotalAmountPaidWithWallet = transactionsStatistics.TotalAmountPaidWithWallet -
                                               totalAdvancedPaymentInMatchingPairs;
