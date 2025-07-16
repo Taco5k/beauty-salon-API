@@ -128,7 +128,7 @@ builder.Services.AddTmpStuff();
 
 #region App
 var app = builder.Build();
-
+app.UseMiddleware<BasicAuthMiddleware>(builder.Configuration);
 app.UseCustomSwagger();
 app.UseHttpsRedirection();
 app.UseHsts();
