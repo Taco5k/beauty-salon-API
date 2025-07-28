@@ -248,7 +248,7 @@ public class CartsController : BaseController
 		return Ok(await _cartsService.GetAllCartItems(filter));
 	}
 
-	[HttpGet("InvoicesExcel")]
+	[HttpGet("Invoices-Excel")]
 	public async Task<ActionResult<string>> GetInvoicesExcel([FromQuery] InvoiceExcelFilter filter)
 	{
 		var excel= await _invoiceExcelService.ExportInvoicesToExcel(null,filter);

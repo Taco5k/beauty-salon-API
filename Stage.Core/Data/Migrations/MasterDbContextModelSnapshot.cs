@@ -92,6 +92,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("numeric");
 
+                    b.Property<int?>("BelongsTo")
+                        .HasColumnType("integer");
+
                     b.Property<Guid?>("CartId")
                         .HasColumnType("uuid");
 

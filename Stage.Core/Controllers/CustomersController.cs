@@ -169,9 +169,9 @@ public class CustomersController : BaseController
 	/// </remarks>
 	//[Authorize]
 	[HttpPost("{id}/wallet/{amount}")]
-	public async Task<IActionResult> AddToWallet(Guid id, decimal amount,[FromQuery] bool? isAdvancePayment=false)
+	public async Task<IActionResult> AddToWallet(Guid id, decimal amount,ItemCategoryBelongsTo belongsTo=ItemCategoryBelongsTo.SALON,[FromQuery] bool? isAdvancePayment=false)
 	{
-		await _customersService.AddToWallet(id, amount, isAdvancePayment);
+		await _customersService.AddToWallet(id, amount,belongsTo, isAdvancePayment);
 		return Ok();
 	}
 
