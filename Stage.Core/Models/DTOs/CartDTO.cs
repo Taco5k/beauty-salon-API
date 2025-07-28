@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -193,6 +194,13 @@ public class CartActionFormValidator : AbstractValidator<CartActionForm>
             .When(e => e.Action == CartAction.PAY);
     }
 }
+
+public class InvoiceExcelFilter 
+{
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
+}
+
 
 public enum CartAction
 {

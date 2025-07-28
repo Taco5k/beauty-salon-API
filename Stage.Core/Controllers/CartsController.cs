@@ -6,6 +6,8 @@ using Stage.Core.ActionFilters;
 using Stage.Core.Helpers;
 using Stage.Core.Models.Entities;
 using Stage.Core.Services;
+using YourNamespace.Services;
+using Task = DocumentFormat.OpenXml.Office2021.DocumentTasks.Task;
 
 namespace Stage.Core.Controllers;
 
@@ -16,11 +18,13 @@ public class CartsController : BaseController
 {
 	private readonly ICartsService _cartsService;
 	private readonly IQrSenderService _qrSenderService;
+	private readonly IInvoiceExcelService _invoiceExcelService;
 
-	public CartsController(ICartsService cartsService, IQrSenderService qrSenderService)
+	public CartsController(ICartsService cartsService, IQrSenderService qrSenderService, IInvoiceExcelService invoiceExcelService)
 	{
 		_cartsService = cartsService;
 		_qrSenderService = qrSenderService;
+		_invoiceExcelService = invoiceExcelService;
 	}
 
 	#region CRUDs
@@ -243,4 +247,18 @@ public class CartsController : BaseController
 	{
 		return Ok(await _cartsService.GetAllCartItems(filter));
 	}
+
+	[HttpGet("InvoicesExcel")]
+	public async Task<ActionResult<string>> GetInvoicesExcel([FromQuery] InvoiceExcelFilter filter)
+	{
+		var excel= await _invoiceExcelService.ExportInvoicesToExcel(null,filter);
+		if(excel.error != null)
+		{
+			return excel.error;
+		}
+
+		return excel.file;
+	}
+	
+	
 }
