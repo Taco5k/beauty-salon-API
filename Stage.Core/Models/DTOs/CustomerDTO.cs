@@ -85,6 +85,7 @@ public class CustomerDTOFrappe
 public class CustomerFormDTO : BaseFormDTO
 {
     public CustomerWalletDTO? Wallet { get; set; } = new CustomerWalletDTO();
+    public ItemCategoryBelongsTo DepositBelongsTo { get; set; } = ItemCategoryBelongsTo.SALON;
     
     [JsonIgnore]
     [BindNever]

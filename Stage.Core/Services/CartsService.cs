@@ -265,6 +265,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var transactionLog = new AllTransactionsLogs()
 				{
+					CreatedAt =actionForm.DateOfInvoice ?? DateTime.UtcNow,
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPayByWallet.Value,
@@ -277,6 +278,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var transactionLog = new AllTransactionsLogs()
 				{
+					CreatedAt =actionForm.DateOfInvoice ?? DateTime.UtcNow,
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPay.Value,
@@ -345,6 +347,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var transactionLog = new AllTransactionsLogs()
 				{
+					CreatedAt =actionForm.DateOfInvoice ?? DateTime.UtcNow,
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPayByWallet.Value,
@@ -357,6 +360,7 @@ public class CartsService : BaseService, ICartsService
 			{
 				var transactionLog = new AllTransactionsLogs()
 				{
+					CreatedAt =actionForm.DateOfInvoice ?? DateTime.UtcNow,
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPay.Value,

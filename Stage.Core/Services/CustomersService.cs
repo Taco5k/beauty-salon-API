@@ -21,7 +21,7 @@ public interface ICustomersService
 	#endregion
 
 	#region Wallet
-	Task AddToWallet(Guid customerId, decimal amount,bool? isAdvancedPayment = false);
+	Task AddToWallet(Guid customerId, decimal amount,ItemCategoryBelongsTo belongsTo=ItemCategoryBelongsTo.SALON,bool? isAdvancedPayment = false);
 	Task<Response<PagedList<CustomerWalletLogDTO>>> GetCustomerWalletLogs(CustomerWalletLogFilter filter);
 	Task<Response<PagedList<WalletDepositLogDto>>> GetWalletDepositLogs(WalletDepositLogFilter filter);
 	#endregion
@@ -107,7 +107,8 @@ public class CustomersService : BaseService, ICustomersService
 			{
 				CustomerId =customer.Id,
 				Amount = form.Wallet.Balance.Value,
-				Type = AllTransactionsLogType.Deposit
+				Type = AllTransactionsLogType.Deposit,
+				BelongsTo = form.DepositBelongsTo
 			};
 			_context.Add(transactionLog);
 			
@@ -169,7 +170,7 @@ public class CustomersService : BaseService, ICustomersService
 	#endregion
 
 	#region Wallet
-	public async Task AddToWallet(Guid customerId, decimal amount, bool? isAdvancedPayment = false)
+	public async Task AddToWallet(Guid customerId, decimal amount,ItemCategoryBelongsTo belongsTo=ItemCategoryBelongsTo.SALON, bool? isAdvancedPayment = false)
 	{
 		var wallet = await _context.GetOrException<CustomerWallet>(
 			e => e.CustomerId == customerId,
@@ -199,7 +200,8 @@ public class CustomersService : BaseService, ICustomersService
 			{
 				Amount = amount,
 				CustomerId = customerId,
-				Type = AllTransactionsLogType.Deposit
+				Type = AllTransactionsLogType.Deposit,
+				BelongsTo = belongsTo
 			};
 			_context.AllTransactionsLogs.Add(transactionLog);
 		}

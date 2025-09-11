@@ -15,8 +15,9 @@ public class DateSetterInterceptor : SaveChangesInterceptor
         {
 
             if (entry is { State: EntityState.Added, Entity: BaseEntity createdEntity })
-            {
-                createdEntity.CreatedAt = DateTime.UtcNow;
+            { 
+                if (!createdEntity.CreatedAt.HasValue)
+                    createdEntity.CreatedAt = DateTime.UtcNow;
                 createdEntity.UpdatedAt = DateTime.UtcNow;
             }
             else if (entry is { State: EntityState.Modified, Entity: BaseEntity updatedEntity })

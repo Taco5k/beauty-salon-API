@@ -8,6 +8,7 @@ public class AllTransactionsLogs : BaseEntity
     public Guid? CartId { get; set; }
     public Cart? Cart { get; set; }
     public AllTransactionsLogType Type { get; set; }
+    public  ItemCategoryBelongsTo? BelongsTo { get; set; }
     
     
 }

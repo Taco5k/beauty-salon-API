@@ -82,7 +82,11 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             .Where(x =>
                 (filter.FromDate == null || x.CreatedAt >= filter.FromDate) &&
                 (filter.ToDate == null || x.CreatedAt <= filter.ToDate) &&
-                (!UseCartFilter || (cartIds.Contains(x.CartId)|| x.CartId==null)) && // Use Contains for cart ID filtering
+                (!UseCartFilter || (cartIds.Contains(x.CartId)|| x.CartId==null)) &&
+                (x.Type!= AllTransactionsLogType.Deposit ||
+                 (filter.BelongsTo==null ||x.BelongsTo==null || filter.BelongsTo.Contains(x.BelongsTo.Value)))  // if the type is deposit filter on belongs to and dont apply filters on null
+                &&
+                // Use Contains for cart ID filtering
                 !x.IsDeleted)
             .ToListAsync();
 
@@ -143,10 +147,11 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
             // Add to total
             totalInvoiceAmount += finalAmount;
         }
+        transactionsStatistics.TotalRemainingPrice = totalRemainingPrice;
 
         transactionsStatistics.TotalInvoiceAmount = totalInvoiceAmount;
-        transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
-                                              totalRemainingPrice;
+        // transactionsStatistics.OverAllTotal = transactionsStatistics.TotalCashIncome +
+        //                                       totalRemainingPrice;
         
         transactionsStatistics.TotalAmountPaidWithWallet = transactionsStatistics.TotalAmountPaidWithWallet -
                                               totalAdvancedPaymentInMatchingPairs;

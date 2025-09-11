@@ -16,6 +16,7 @@ using Stage.Core.Services;
 using Stage.Core.Services.Notifications;
 using Stage.Core.Swagger;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using YourNamespace.Services;
 
 namespace Stage.Core.Extensions;
 
@@ -80,6 +81,7 @@ public static class AppServicesExtensions
         services.AddScoped<IEmployeesService, EmployeesService>();
         services.AddScoped<IQrSenderService, QrSenderService>();
         services.AddScoped<ITransactionsStatisticsService, TransactionsStatisticsService>();
+        services.AddScoped<IInvoiceExcelService, InvoiceExcelService>();
         return services;
     }
 
