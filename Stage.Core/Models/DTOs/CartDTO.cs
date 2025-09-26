@@ -32,6 +32,8 @@ public class CartDTO : BaseDTO
     #region Manual
     public decimal? PriceOriginal { get; set; }
     public decimal? PriceFinal { get; set; }
+    
+    public bool HasItemsBelongsToBoth { get; set; }
 
     #endregion
 } 

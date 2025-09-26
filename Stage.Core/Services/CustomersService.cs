@@ -293,7 +293,7 @@ public class CustomersService : BaseService, ICustomersService
 		var dtos = await _context.AllTransactionsLogs
 			.Include(e => e.Customer)
 			.WhereBaseFilter(filter)
-			.Where(e=>filter.BelongsTo==null || e.BelongsTo==filter.BelongsTo)
+			.Where(e=>filter.BelongsTo==null|| filter.BelongsTo.Contains(e.BelongsTo.Value))
 			.Where(e=>filter.FromDate==null || e.CreatedAt >= filter.FromDate)
 			.Where(e=>filter.ToDate==null || e.CreatedAt <= filter.ToDate)
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
