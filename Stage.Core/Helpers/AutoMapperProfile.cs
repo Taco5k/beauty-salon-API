@@ -120,6 +120,8 @@ public class AutoMapperProfile : Profile
                 src.Serial.ToString().PadLeft(5, '0')))
             .ForMember(dest => dest.PriceOriginal, opt => opt.MapFrom(
                 src => src.GetOriginalPrice()))
+            .ForMember(dest => dest.HasItemsBelongsToBoth, opt => opt.MapFrom(
+                src => src.Items.Select(i => i.Item.Category.BelongsTo).Distinct().Count() > 1))
             .ForMember(dest => dest.PriceFinal, opt => opt.MapFrom(
                 src => src.GetFinalPrice()));
         CreateMap<CartItem, CartDTOFrappeInvoiceItem>()
