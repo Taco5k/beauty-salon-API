@@ -19,6 +19,8 @@ public static class RoleTypeExtensions
                 return "dep";
             case StaticRole.DUMMY:
                 return "dummy";
+            case StaticRole.DOC:
+                return "doc";
             default:
                 ErrResponseThrower.BadRequest("");
                 throw new NotImplementedException();
