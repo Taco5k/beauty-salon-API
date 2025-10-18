@@ -351,7 +351,10 @@ public class CartsService : BaseService, ICartsService
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPayByWallet.Value,
-					Type = AllTransactionsLogType.PayWithWallet
+					Type = AllTransactionsLogType.PayWithWallet,
+					IsDelayedPayment = cart.DateOfInvoice.HasValue &&
+                                       DateTime.UtcNow.Date > cart.DateOfInvoice.Value.Date
+
 				};
 				_context.Add(transactionLog);
 				await _context.SaveChangesAsync();
@@ -364,7 +367,11 @@ public class CartsService : BaseService, ICartsService
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPay.Value,
-					Type = AllTransactionsLogType.PayWithCash
+					Type = AllTransactionsLogType.PayWithCash,
+					IsDelayedPayment = cart.DateOfInvoice.HasValue &&
+					                   DateTime.UtcNow.Date > cart.DateOfInvoice.Value.Date
+
+
 				};
 				_context.Add(transactionLog);
 				await _context.SaveChangesAsync();

@@ -24,13 +24,6 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
     {
         var cartFilter = filter;
         bool UseCartFilter = filter.HasAnyParentPropertySet();
-        
-        
-       
-        
-       
-
-      
         List<CartWithPriceTotalDto> cartsWithPrice = new List<CartWithPriceTotalDto>();
         if (UseCartFilter)
         {
@@ -108,6 +101,9 @@ public class TransactionsStatisticsService :BaseService, ITransactionsStatistics
         
         transactionsStatistics.TotalCashIncome = logs
             .Where(x => x.Type == AllTransactionsLogType.PayWithCash || x.Type == AllTransactionsLogType.Deposit || x.Type==AllTransactionsLogType.AdvancedPayment )
+            .Sum(x => x.Amount);
+        transactionsStatistics.TotalDelayedPayments = logs
+            .Where(x => x.IsDelayedPayment)
             .Sum(x => x.Amount);
         
         var matchingUserDatePairs = logs
