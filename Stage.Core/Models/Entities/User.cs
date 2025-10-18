@@ -33,6 +33,7 @@ public class User : BaseEntity
     public ICollection<Notification> NotificationsReceived { get; set; } = new List<Notification>();
     
     public ICollection<Cart>? CartsSetToInvoice { get; set; } = new List<Cart>();
+    public ICollection<Cart>? CartsItemsModified { get; set; } = new List<Cart>();
     #endregion
 }
 
@@ -43,6 +44,7 @@ public enum StaticRole
     ADMIN = 10,
     REC = 12,
     DEP = 14,
+    DOC = 16,  // doctor
     
     DUMMY = 69,
 }

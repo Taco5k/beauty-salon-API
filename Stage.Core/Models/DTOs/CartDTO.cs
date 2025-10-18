@@ -86,6 +86,10 @@ public class CartFormDTO : BaseFormDTO
 }
 public class CartUpdateDTO : BaseUpdateDTO
 {
+  
+    [JsonIgnore]
+    [BindNever]
+    public Guid? ActorId { get; set; }
     [JsonIgnore]
     [BindNever]
     public Guid? CustomerId { get; set; }
@@ -108,7 +112,7 @@ public class CartFilter : BaseFilter
     public Guid? ItemId { get; set; }
     
     public Guid? EmployeeId { get; set; }
-    
+    public Guid? DoctorId { get; set; }
     public Guid? CustomerId { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerPhone { get; set; }

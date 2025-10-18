@@ -129,6 +129,7 @@ public class CartsController : BaseController
 	public async Task<ActionResult<Response<CartDTO>>> Update([Required] [FromBody] CartUpdateDTO update, Guid id)
 	{
 		update.Id = id;
+		update.ActorId = CurId;
 		return Ok(await _cartsService.Update(update));
 	}
 

@@ -63,6 +63,15 @@ public class MasterDbContext : DbContext
             .HasOne(e => e.Child)
             .WithMany(e => e.Parents)
             .HasForeignKey(e => e.ChildId);
+        modelBuilder.Entity<Cart>()
+            .HasOne(c => c.UserWhoSetInovoiced)
+            .WithMany(u => u.CartsSetToInvoice)
+            .HasForeignKey(c => c.UserWhoSetInovoicedId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Cart>()
+            .HasMany(c => c.UsersWhoModifiedItems)
+            .WithMany(u => u.CartsItemsModified)
+            .UsingEntity(j => j.ToTable("UserModifiedCarts"));
         
         base.OnModelCreating(modelBuilder);
 
