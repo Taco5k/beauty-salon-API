@@ -23,6 +23,21 @@ namespace Stage.Core.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CartUser", b =>
+                {
+                    b.Property<Guid>("CartsItemsModifiedId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UsersWhoModifiedItemsId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("CartsItemsModifiedId", "UsersWhoModifiedItemsId");
+
+                    b.HasIndex("UsersWhoModifiedItemsId");
+
+                    b.ToTable("UserModifiedCarts", (string)null);
+                });
+
             modelBuilder.Entity("CustomerCustomerTag", b =>
                 {
                     b.Property<Guid>("CustomersId")
@@ -106,6 +121,9 @@ namespace Stage.Core.Data.Migrations
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDelayedPayment")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -1207,6 +1225,21 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("CartUser", b =>
+                {
+                    b.HasOne("Stage.Core.Models.Entities.Cart", null)
+                        .WithMany()
+                        .HasForeignKey("CartsItemsModifiedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Stage.Core.Models.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UsersWhoModifiedItemsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CustomerCustomerTag", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.Customer", null)
@@ -1297,7 +1330,8 @@ namespace Stage.Core.Data.Migrations
 
                     b.HasOne("Stage.Core.Models.Entities.User", "UserWhoSetInovoiced")
                         .WithMany("CartsSetToInvoice")
-                        .HasForeignKey("UserWhoSetInovoicedId");
+                        .HasForeignKey("UserWhoSetInovoicedId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Customer");
 

@@ -9,4 +9,5 @@ public class TransactionsStatisticsDto
     public decimal? TotalCashIncome { get; set; }      // includes deposits and cash payments
     public decimal? TotalInvoiceAmount { get; set; }
     public decimal? TotalRemainingPrice { get; set; } // remaining price of all carts
+    public decimal? TotalDelayedPayments { get; set; } // payments that were delayed and got paid now
 }

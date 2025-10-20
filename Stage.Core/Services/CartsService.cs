@@ -47,6 +47,7 @@ public class CartsService : BaseService, ICartsService
 			.ThenInclude(e=>e.Item)
 			.ThenInclude(e=>e.Category)				// todo this probably affects performance
 			.Include(e => e.Discount)
+			.Include(e=>e.UsersWhoModifiedItems)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
 	        .ThenInclude(e => e.Discount)
@@ -58,8 +59,9 @@ public class CartsService : BaseService, ICartsService
 		//	.Where(e => e.Items.Any())
             
 			.Where(e => e.State != CartState.PENDING)
-			//.Where(e=>e.Items.Any() || e.HideInGetAllIfEmpty!=true)
 			
+			//.Where(e=>e.Items.Any() || e.HideInGetAllIfEmpty!=true)
+			.Where(e=> filter.DoctorId==null||e.UsersWhoModifiedItems.Any(e=>e.Id==filter.DoctorId))
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			.Where(e => filter.CustomerPhone == null || e.Customer.Phone.ToLower().Contains(filter.CustomerPhone.ToLower()))
@@ -152,6 +154,8 @@ public class CartsService : BaseService, ICartsService
 
 	public async Task<Response<CartDTO>> Update(CartUpdateDTO update)
 	{
+		var actor= await _context.GetByIdOrException<User>(update.ActorId.GetValueOrDefault(),
+			"Actor user not found");
 		await _context.EnsureEntityExists<Customer>(update.CustomerId, "Customer not found");
 		
 		var oldItemsIds = update.Items
@@ -167,6 +171,7 @@ public class CartsService : BaseService, ICartsService
 		var cart = await _context.GetByIdOrException<Cart>(update.Id,
 			includes: e => e
 				.Include(e => e.Discount)
+				.Include(e=>e.UsersWhoModifiedItems)
 				.Include(e => e.Items)
 				.ThenInclude(e => e.Discount),
 			"Cart not found");
@@ -211,6 +216,9 @@ public class CartsService : BaseService, ICartsService
 		var items = oldItems.Concat(newItems).ToList();
 		cart.Items = items;
 		if(cart.Items.Any()) cart.HideInGetAllIfEmpty = false;
+		// check if users who modified the cart are null then create a list if not just add
+		cart.UsersWhoModifiedItems ??= new List<User>();
+		cart.UsersWhoModifiedItems.Add(actor);
 		_context.Update(cart);
 		await _context.SaveChangesAsync();
 
@@ -351,7 +359,10 @@ public class CartsService : BaseService, ICartsService
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPayByWallet.Value,
-					Type = AllTransactionsLogType.PayWithWallet
+					Type = AllTransactionsLogType.PayWithWallet,
+					IsDelayedPayment = cart.DateOfInvoice.HasValue &&
+                                       DateTime.UtcNow.Date > cart.DateOfInvoice.Value.Date
+
 				};
 				_context.Add(transactionLog);
 				await _context.SaveChangesAsync();
@@ -364,7 +375,11 @@ public class CartsService : BaseService, ICartsService
 					CartId = cart.Id,
 					CustomerId = cart.CustomerId,
 					Amount = actionForm.AmountToPay.Value,
-					Type = AllTransactionsLogType.PayWithCash
+					Type = AllTransactionsLogType.PayWithCash,
+					IsDelayedPayment = cart.DateOfInvoice.HasValue &&
+					                   DateTime.UtcNow.Date > cart.DateOfInvoice.Value.Date
+
+
 				};
 				_context.Add(transactionLog);
 				await _context.SaveChangesAsync();

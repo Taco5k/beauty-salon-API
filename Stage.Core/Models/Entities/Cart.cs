@@ -1,6 +1,7 @@
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
+using SixLabors.ImageSharp.Metadata.Profiles.Icc;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs;
@@ -16,6 +17,8 @@ public class Cart : BaseEntity
     
     public User? UserWhoSetInovoiced { get; set; }
     public Guid? UserWhoSetInovoicedId { get; set; }
+    
+    public ICollection<User>? UsersWhoModifiedItems { get; set; }= new List<User>();
  
     
     [DeleteBehavior(DeleteBehavior.SetNull)]

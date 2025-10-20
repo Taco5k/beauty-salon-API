@@ -9,6 +9,7 @@ public class AllTransactionsLogs : BaseEntity
     public Cart? Cart { get; set; }
     public AllTransactionsLogType Type { get; set; }
     public  ItemCategoryBelongsTo? BelongsTo { get; set; }
+    public bool IsDelayedPayment { get; set; } = false;
     
     
 }

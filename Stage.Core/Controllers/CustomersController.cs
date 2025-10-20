@@ -247,6 +247,7 @@ public class CustomersController : BaseController
 	public async Task<ActionResult<Response<CartDTO>>> Update([Required][FromBody] CartUpdateDTO update, Guid id)
 	{
 		update.CustomerId = id;
+		update.ActorId = CurId;
 		return Ok(await _cartsService.Update(update));
 	}
 	#endregion
