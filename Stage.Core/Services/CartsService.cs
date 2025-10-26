@@ -47,7 +47,7 @@ public class CartsService : BaseService, ICartsService
 			.ThenInclude(e=>e.Item)
 			.ThenInclude(e=>e.Category)				// todo this probably affects performance
 			.Include(e => e.Discount)
-			.Include(e=>e.UsersWhoModifiedItems)
+			//.Include(e=>e.UsersWhoModifiedItems)
 	        .Include(e => e.Items)
 	        .ThenInclude(e => e.Item)
 	        .ThenInclude(e => e.Discount)
