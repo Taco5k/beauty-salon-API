@@ -12,7 +12,7 @@ namespace Stage.Core.Services;
 public interface IReservationsService
 {
 	#region CRUDs
-	Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter);
+	Task<ReservationResponse<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter);
 	Task<Response<ReservationDTO>> GetById(Guid id);
 	Task<Response<ReservationDTO>> Create(ReservationFormDTO form,bool isBulk = false);
 	Task Update(ReservationUpdateDTO update);
@@ -47,9 +47,9 @@ public class ReservationsService : BaseService, IReservationsService
 
 	#region CRUDs
 
-	public async Task<Response<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter)
+	public async Task<ReservationResponse<PagedList<ReservationDTO>>> GetAll(ReservationFilter filter)
 	{
-		var reservations = await _context.Reservations
+		var query = _context.Reservations
 			.WhereBaseFilter(filter)
 			
 			.Where(e => filter.CreatorId == null || e.CreatorId == filter.CreatorId)
@@ -88,13 +88,16 @@ public class ReservationsService : BaseService, IReservationsService
 			.OrderByDescending(e => 
 				filter.SortByStartDate ? e.DateStart : 
 				filter.SortByEnd ? e.DateStart.AddMinutes(e.Duration ?? 0) : 
-				e.CreatedAt)
+				e.CreatedAt);
+			
+			var totalPrice=query.Sum(e=>e.Item!=null?e.Item.Price:0);
 
-
-			.ProjectTo<ReservationDTO>(_mapper.ConfigurationProvider)
+			 var reservations= await query.ProjectTo<ReservationDTO>(_mapper.ConfigurationProvider)
 			.Paginate(filter);
+		
+		
 
-		return new Response<PagedList<ReservationDTO>>(reservations, null, 200);
+		return new ReservationResponse<PagedList<ReservationDTO>>(reservations, null, 200,totalPrice);
 	}
 
 	public async Task<Response<ReservationDTO>> GetById(Guid id)

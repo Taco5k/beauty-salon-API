@@ -56,7 +56,9 @@ public class Customer : BaseEntity
     public DateTime? Birthdate { get; set; }
 
     public Gender? Gender { get; set; }
+    public CustomerType Type { get; set; }= CustomerType.REGULAR;
     #endregion
+    
     
     #region Many-To-N
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
@@ -72,4 +74,10 @@ public enum Gender
 {
     MALE = 0,
     FEMALE = 1
+}
+public enum CustomerType
+{
+    REGULAR = 0,
+    VIP = 1,
+    EMPLOYEE = 2
 }

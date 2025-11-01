@@ -383,6 +383,9 @@ namespace Stage.Core.Data.Migrations
                     b.Property<long>("Serial")
                         .HasColumnType("bigint");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 

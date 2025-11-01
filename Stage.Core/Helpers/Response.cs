@@ -16,6 +16,26 @@ public class Response<T>
     }
 }
 
+public class ReservationResponse<T>
+{
+    public T Data { get; set; }
+    public string Msg { get; set; }
+    public int StatusCode { get; set; }
+    
+    public decimal TotalPrice { get; set; }
+   
+
+    public ReservationResponse(T data, string msg, int statusCode, decimal? totalPrice)
+    {
+        Data = data;
+        Msg = msg;
+        StatusCode = statusCode;
+        TotalPrice = totalPrice ?? 0;
+
+    }
+    
+}
+
 public class CartsRespone<T>
 {
     public T Data { get; set; }

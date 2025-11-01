@@ -31,10 +31,12 @@ public class CustomerDTO : BaseDTO
     public string? Notes { get; set; }
 
     public Gender? Gender { get; set; }
+    public CustomerType? Type { get; set; }
     
     public DateTime? Birthdate { get; set; }
 
     public List<CustomerTagDTOSimplified> Tags { get; set; }
+    
     #endregion
     
     #region Manual
@@ -122,6 +124,7 @@ public class CustomerFormDTO : BaseFormDTO
     public string? Img { get; set; }
 
     public Gender? Gender { get; set; }
+    public CustomerType? Type { get; set; }= CustomerType.REGULAR;
     
     public DateTime? Birthdate { get; set; }
 
@@ -153,6 +156,7 @@ public class CustomerUpdateDTO : BaseUpdateDTO
     public string Img { get; set; }
 
     public Gender? Gender { get; set; }
+    public CustomerType? Type { get; set; }
     
     public DateTime? Birthdate { get; set; }
     
@@ -175,6 +179,7 @@ public class CustomerFilter : BaseFilter
     public string? Email { get; set; }
 
     public Gender? Gender { get; set; }
+    public CustomerType? Type { get; set; }
     
     public DateTime? MinBirthdate { get; set; }
     public DateTime? MaxBirthdate { get; set; }

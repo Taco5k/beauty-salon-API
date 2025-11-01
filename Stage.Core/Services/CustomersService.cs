@@ -67,7 +67,7 @@ public class CustomersService : BaseService, ICustomersService
 			
 			.Where(e => filter.MinBirthdate == null || e.Birthdate >= filter.MinBirthdate)
 			.Where(e => filter.MaxBirthdate == null || e.Birthdate <= filter.MaxBirthdate)
-			
+			.Where(e => filter.Type == null || e.Type == filter.Type)
 			.Where(e => filter.NameOrPhone == null || e.Name.ToLower().Contains(filter.NameOrPhone) || e.Phone.ToLower().Contains(filter.NameOrPhone))
 			
 			.OrderByCreationDate()
