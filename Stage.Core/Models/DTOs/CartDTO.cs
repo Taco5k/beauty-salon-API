@@ -117,6 +117,8 @@ public class CartFilter : BaseFilter
     public string? CustomerName { get; set; }
     public string? CustomerPhone { get; set; }
     
+    public List<CustomerType>? CustomerTypes { get; set; }
+    
     public long? Serial { get; set; }
     
     public List<CartState>? States { get; set; }

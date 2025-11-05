@@ -65,6 +65,7 @@ public class CartsService : BaseService, ICartsService
 			.Where(e => filter.CustomerId == null || e.CustomerId == filter.CustomerId)
 			.Where(e => filter.CustomerName == null || e.Customer.Name.ToLower().Contains(filter.CustomerName.ToLower()))
 			.Where(e => filter.CustomerPhone == null || e.Customer.Phone.ToLower().Contains(filter.CustomerPhone.ToLower()))
+			.Where(e=>filter.CustomerTypes==null || filter.CustomerTypes.Contains(e.Customer.Type))
 			
 			.Where(e => filter.ItemId == null || e.Items.Any(e => e.Id == filter.ItemId))
 			
