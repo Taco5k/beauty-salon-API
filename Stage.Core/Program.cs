@@ -128,7 +128,7 @@ builder.Services.AddTmpStuff();
 
 #region App
 var app = builder.Build();
-
+app.UseMiddleware<BasicAuthMiddleware>(builder.Configuration);
 app.UseCustomSwagger();
 app.UseHttpsRedirection();
 app.UseHsts();
@@ -151,10 +151,10 @@ using (var scope = app.Services.CreateScope())
     var seeder = new Seeder(dataContext);
 
     #region Users
-    await seeder.SeedSuperAdmin("sa@example.com");
-    await seeder.SeedAdmin("a@example.com");
-    await seeder.SeedRec("rec@example.com");
-    await seeder.SeedDep("dep@example.com");
+    //await seeder.SeedSuperAdmin("sa@example.com");
+    //await seeder.SeedAdmin("a@example.com");
+    //await seeder.SeedRec("rec@example.com");
+    //await seeder.SeedDep("dep@example.com");
     #endregion
 
     //await seeder.SeedDummyCustomers();
