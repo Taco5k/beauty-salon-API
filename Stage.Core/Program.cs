@@ -36,11 +36,11 @@ FirebaseApp.Create(new AppOptions()
 #region App Builder
 var builder = WebApplication.CreateBuilder(args);
 ConfigProvider.config = builder.Configuration;
-FrappeClient.Init(
-    builder.Configuration.GetSection("Frappe:BaseUrl").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Key").Get<string>(),
-    builder.Configuration.GetSection("Frappe:Secret").Get<string>()
-    );
+// FrappeClient.Init(
+//     builder.Configuration.GetSection("Frappe:BaseUrl").Get<string>(),
+//     builder.Configuration.GetSection("Frappe:Key").Get<string>(),
+//     builder.Configuration.GetSection("Frappe:Secret").Get<string>()
+//     );
 TexaClient.Init(
     builder.Configuration.GetSection("Texa:Url").Get<string>(),
     builder.Configuration.GetSection("Texa:Code").Get<string>()

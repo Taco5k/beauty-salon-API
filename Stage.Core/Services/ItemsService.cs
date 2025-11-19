@@ -91,8 +91,8 @@ public class ItemsService : BaseService, IItemsService
 	    await item.EnsureFinalPriceIsValid();
 	    
 	    await _context.Items.AddAsync(item);
-	    item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
-	    await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
+	    //item.FrappeId = await FrappeClient.Sync(_mapper.Map<ItemDTOFrappe>(item), "Item");
+	    //await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
 	    await _context.SaveChangesAsync();
 
 	    var dto = await _context.GetById<Item, ItemDTO>(item.Id);
@@ -115,11 +115,11 @@ public class ItemsService : BaseService, IItemsService
 		item.Price = update.Price ?? tmp;
 		await item.EnsureFinalPriceIsValid();
 	    _context.Update(item);
-	    item.FrappeId = await FrappeClient.Sync(
-		    _mapper.Map<ItemDTOFrappe>(item),
-		    "Item",
-		    item.FrappeId
-	    );
+	    // item.FrappeId = await FrappeClient.Sync(
+		   //  _mapper.Map<ItemDTOFrappe>(item),
+		   //  "Item",
+		   //  item.FrappeId
+	    // );
 	    await _context.SaveChangesAsync();
 	}
 	
@@ -144,10 +144,10 @@ public class ItemsService : BaseService, IItemsService
 			.ToListAsync();
 		foreach (var item in itemsToSync)
 		{
-			item.FrappeId = await FrappeClient.Sync(
-				_mapper.Map<ItemDTOFrappe>(item),
-				"Item",
-				item.FrappeId);
+			// item.FrappeId = await FrappeClient.Sync(
+			// 	_mapper.Map<ItemDTOFrappe>(item),
+			// 	"Item",
+			// 	item.FrappeId);
 			//await FrappeClient.Sync(_mapper.Map<ItemPriceDTOFrappe>(item), "Item Price");
 			_context.Update(item);
 			await _context.SaveChangesAsync();

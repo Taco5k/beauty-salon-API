@@ -21,7 +21,7 @@ public interface IEmployeesService
 	#endregion
 
 	#region ERP
-	Task SyncAll();
+	//Task SyncAll();
 	#endregion
 }
 
@@ -74,7 +74,7 @@ public class EmployeesService : BaseService, IEmployeesService
 
 		var employee = _mapper.Map<Employee>(form, opts: opts => opts.Items["DbContext"] = _context);
 		await _context.AddAsync(employee);
-		employee.FrappeId = await FrappeClient.Sync(_mapper.Map<EmployeeDTOFrappe>(employee), "Employee");
+		//employee.FrappeId = await FrappeClient.Sync(_mapper.Map<EmployeeDTOFrappe>(employee), "Employee");
 		await _context.SaveChangesAsync();
 
 		var dto = await _context.GetById<Employee, EmployeeDTO>(employee.Id);
@@ -96,11 +96,11 @@ public class EmployeesService : BaseService, IEmployeesService
 		_mapper.Map(update, employee, opts => opts.Items["DbContext"] = _context);
 
 		_context.Update(employee);
-		employee.FrappeId = await FrappeClient.Sync(
-			_mapper.Map<EmployeeDTOFrappe>(employee),
-			"Employee",
-			employee.FrappeId
-			);
+		// //employee.FrappeId = await FrappeClient.Sync(
+		// 	_mapper.Map<EmployeeDTOFrappe>(employee),
+		// 	"Employee",
+		// 	employee.FrappeId
+		// 	);
 		_context.Update(employee);
 		await _context.SaveChangesAsync();
 	}
@@ -108,22 +108,22 @@ public class EmployeesService : BaseService, IEmployeesService
 	public async Task Delete(Guid id) => await _context.SoftDeleteOrException<Employee>(id);
 	#endregion
 
-	#region ERP
-	public async Task SyncAll()
-	{
-		var employeesToSync = await _context.Employees
-			.Where(e => !e.IsDeleted)
-			.ToListAsync();
-		foreach (var employee in employeesToSync)
-		{
-			employee.FrappeId = await FrappeClient.Sync(
-				_mapper.Map<EmployeeDTOFrappe>(employee),
-				"Employee",
-				employee.FrappeId
-			);
-			_context.Update(employee);
-			await _context.SaveChangesAsync();
-		}
-	}
-	#endregion
+	// #region ERP
+	// public async Task SyncAll()
+	// {
+	// 	var employeesToSync = await _context.Employees
+	// 		.Where(e => !e.IsDeleted)
+	// 		.ToListAsync();
+	// 	foreach (var employee in employeesToSync)
+	// 	{
+	// 		employee.FrappeId = await FrappeClient.Sync(
+	// 			_mapper.Map<EmployeeDTOFrappe>(employee),
+	// 			"Employee",
+	// 			employee.FrappeId
+	// 		);
+	// 		_context.Update(employee);
+	// 		await _context.SaveChangesAsync();
+	// 	}
+	// }
+	// #endregion
 }

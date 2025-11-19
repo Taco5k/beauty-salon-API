@@ -50,19 +50,19 @@ public class DummyController : BaseController
         return Ok();
     }
     
-    [HttpPost("sync-employees")]
-    public async Task<IActionResult> SyncEmployees()
-    {
-        await _employeesService.SyncAll();
-        return Ok();
-    }
-
-    [HttpPost("test-erp-token")]
-    public async Task<IActionResult> Test()
-    {
-        await FrappeClient.TestToken();
-        return Ok();
-    }
+    // [HttpPost("sync-employees")]
+    // public async Task<IActionResult> SyncEmployees()
+    // {
+    //     await _employeesService.SyncAll();
+    //     return Ok();
+    // }
+    //
+    // [HttpPost("test-erp-token")]
+    // public async Task<IActionResult> Test()
+    // {
+    //     await FrappeClient.TestToken();
+    //     return Ok();
+    // }
 
     [HttpKhalid]
     [ApiExplorerSettings(IgnoreApi = true)]

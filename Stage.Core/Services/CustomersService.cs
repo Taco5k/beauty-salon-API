@@ -94,7 +94,7 @@ public class CustomersService : BaseService, ICustomersService
 
 		var customer = _mapper.Map<Customer>(form, opt => opt.Items["DbContext"] = _context);
 		await _context.AddAsync(customer);
-		customer.FrappeId = await FrappeClient.Sync(_mapper.Map<CustomerDTOFrappe>(customer), "Customer");
+		//customer.FrappeId = await FrappeClient.Sync(_mapper.Map<CustomerDTOFrappe>(customer), "Customer");
 		await _context.SaveChangesAsync();
 
 		customer.Qr = await QrGenerator.GenAndSaveQr(customer.Id.ToString());
@@ -156,11 +156,11 @@ public class CustomersService : BaseService, ICustomersService
 		_mapper.Map(update, customer, opts: opts => opts.Items["DbContext"] = _context);
 
 		_context.Update(customer);
-		customer.FrappeId = await FrappeClient.Sync(
-			_mapper.Map<CustomerDTOFrappe>(customer),
-			"Customer",
-			customer.FrappeId
-			);
+		// customer.FrappeId = await FrappeClient.Sync(
+		// 	_mapper.Map<CustomerDTOFrappe>(customer),
+		// 	"Customer",
+		// 	customer.FrappeId
+		// 	);
 		_context.Update(customer);
 		await _context.SaveChangesAsync();
 	}
@@ -234,11 +234,11 @@ public class CustomersService : BaseService, ICustomersService
 			.ToListAsync();
 		foreach (var customer in customersToSync)
 		{
-			customer.FrappeId = await FrappeClient.Sync(
-				_mapper.Map<CustomerDTOFrappe>(customer),
-				"Customer",
-				customer.FrappeId
-			);
+			// customer.FrappeId = await FrappeClient.Sync(
+			// 	_mapper.Map<CustomerDTOFrappe>(customer),
+			// 	"Customer",
+			// 	customer.FrappeId
+			// );
 			_context.Update(customer);
 			await _context.SaveChangesAsync();
 		}
