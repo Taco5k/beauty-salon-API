@@ -1,7 +1,11 @@
 ﻿using System.Data;
 using System.Text.Json;
-using Stage.Core.Helpers;
-using Stage.Core.Models.DTOs.ChatBot;
+using Stage.Core.Helpers; // Assuming these are your utility classes
+using Stage.Core.Models.DTOs.ChatBot; // Assuming your DTOs are here
+using Microsoft.Extensions.Configuration; // Already used for DI
+
+
+
 
 public class DataChatService(
     IGeminiClient geminiClient, 
@@ -125,7 +129,8 @@ public class DataChatService(
             var row = new Dictionary<string, object>();
             for (int i = 0; i < reader.FieldCount; i++)
             {
-                row.Add(reader.GetName(i), reader.GetValue(i)); 
+                // Ensure null values are handled for JSON serialization
+                row.Add(reader.GetName(i), reader.IsDBNull(i) ? (object)"NULL" : reader.GetValue(i)); 
             }
             results.Add(row);
         }
