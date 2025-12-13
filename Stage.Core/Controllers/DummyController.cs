@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Null;
 using Stage.Core.Services;
 
@@ -19,14 +20,29 @@ public class DummyController : BaseController
     private readonly IItemsService _itemsService;
     private readonly IEmployeesService _employeesService;
     private readonly IQrSenderService _qrSenderService;
+    private readonly DataChatService _chatService;
 
-    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService)
+    
+    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService,DataChatService chatService)
     {
         _context = context;
         _customersService = customersService;
         _itemsService = itemsService;
         _employeesService = employeesService;
         _qrSenderService = qrSenderService;
+        _chatService = chatService;
+    }
+    [HttpPost("Prompt")]
+    public async Task<ActionResult> Ask(UserRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.UserQuery))
+        {
+            return BadRequest("User query cannot be empty.");
+        }
+
+        var response = await _chatService.GetStatisticsResponse(request.UserQuery);
+        
+        return Ok(response);
     }
 
     [HttpPost("test-sms")]
@@ -35,6 +51,7 @@ public class DummyController : BaseController
         await _qrSenderService.Test(to, path);
         return Ok();
     }
+    
 
     [HttpPost("sync-customers")]
     public async Task<IActionResult> SyncCustomers()

@@ -63,6 +63,10 @@ public static class AppServicesExtensions
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUsersService, UsersService>();
         services.AddScoped<ISystemSettingsService, SystemSettingsService>();
+        services.AddHttpClient<IGeminiClient, GeminiApiClient>();
+        services.AddSingleton<IGeminiClient, GeminiApiClient>();
+       
+        services.AddScoped<DataChatService>();
         
         //{{INSERTION_POINT}}
         services.AddScoped<ICitiesService, CitiesService>();
