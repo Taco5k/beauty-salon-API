@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Models.Entities;
 using Stage.Core.Models.Statistics;
 
@@ -16,10 +17,12 @@ namespace Stage.Core.Controllers;
 public class StatisticsController : BaseController
 {
     private readonly MasterDbContext _context;
+    private readonly DataChatService _chatService;
 
-    public StatisticsController(MasterDbContext context)
+    public StatisticsController(MasterDbContext context, DataChatService chatService)
     {
         _context = context;
+        _chatService = chatService;
     }
     
     /// <summary>
@@ -66,6 +69,18 @@ public class StatisticsController : BaseController
         }
 
         return Ok(new Response<ReservationsStatisticsDTO>(dto, null, 200));
+    }
+    [HttpPost("Prompt")]
+    public async Task<ActionResult> Ask(UserRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.UserQuery))
+        {
+            return BadRequest("User query cannot be empty.");
+        }
+
+        var response = await _chatService.GetStatisticsResponse(request.UserQuery);
+        
+        return Ok(response);
     }
 
 }

@@ -46,10 +46,17 @@ TexaClient.Init(
     builder.Configuration.GetSection("Texa:Code").Get<string>()
     );
 
+var connectionString =
+    "Server=db.example.internal;Port=5432;Database=stage;User Id=stage_user;Password=REMOVED;trust server certificate=true;Include Error Detail=true";
+if (string.IsNullOrEmpty(connectionString))
+{
+    // Ensure the application cannot start if the critical connection string is missing
+    throw new InvalidOperationException("Connection string 'Default' not found or empty in configuration.");
+}
 builder.Services.AddDbContext<MasterDbContext>(opt =>
 {
     opt.AddInterceptors(new DateSetterInterceptor());
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Default"));
+    opt.UseNpgsql(connectionString);
 });
 
 builder.Services.AddCors(opt =>
@@ -107,7 +114,10 @@ builder.Services.AddCors(opt =>
             .WithExposedHeaders("status", "Content-Disposition", "Access-Control-Allow-Origin")
     );
 });
-
+builder.Services.AddSingleton<ISchemaExtractor>(
+    _ => new PostgresSchemaExtractor(connectionString)); 
+builder.Services.AddScoped<IDbExecutor>(
+    _ => new PostgresDbExecutor(connectionString));
 builder.Services.AddAuthConfig();
 builder.Services.AddAutoMapperConfig();
 builder.Services.AddSignalRConfig();

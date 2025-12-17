@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
 using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Null;
 using Stage.Core.Services;
 
@@ -19,7 +20,9 @@ public class DummyController : BaseController
     private readonly IItemsService _itemsService;
     private readonly IEmployeesService _employeesService;
     private readonly IQrSenderService _qrSenderService;
+   
 
+    
     public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService)
     {
         _context = context;
@@ -27,7 +30,9 @@ public class DummyController : BaseController
         _itemsService = itemsService;
         _employeesService = employeesService;
         _qrSenderService = qrSenderService;
+     
     }
+  
 
     [HttpPost("test-sms")]
     public async Task<IActionResult> TestSms(string to, string path)
@@ -35,6 +40,7 @@ public class DummyController : BaseController
         await _qrSenderService.Test(to, path);
         return Ok();
     }
+    
 
     [HttpPost("sync-customers")]
     public async Task<IActionResult> SyncCustomers()
