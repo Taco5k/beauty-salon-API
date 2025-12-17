@@ -20,30 +20,19 @@ public class DummyController : BaseController
     private readonly IItemsService _itemsService;
     private readonly IEmployeesService _employeesService;
     private readonly IQrSenderService _qrSenderService;
-    private readonly DataChatService _chatService;
+   
 
     
-    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService,DataChatService chatService)
+    public DummyController(MasterDbContext context, ICustomersService customersService, IItemsService itemsService, IEmployeesService employeesService, IQrSenderService qrSenderService)
     {
         _context = context;
         _customersService = customersService;
         _itemsService = itemsService;
         _employeesService = employeesService;
         _qrSenderService = qrSenderService;
-        _chatService = chatService;
+     
     }
-    [HttpPost("Prompt")]
-    public async Task<ActionResult> Ask(UserRequest request)
-    {
-        if (string.IsNullOrWhiteSpace(request.UserQuery))
-        {
-            return BadRequest("User query cannot be empty.");
-        }
-
-        var response = await _chatService.GetStatisticsResponse(request.UserQuery);
-        
-        return Ok(response);
-    }
+  
 
     [HttpPost("test-sms")]
     public async Task<IActionResult> TestSms(string to, string path)

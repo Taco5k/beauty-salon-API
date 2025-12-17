@@ -84,20 +84,55 @@ public class DataChatService(
         return await _dbExecutor.ExecuteReaderAsync(sqlQuery);
     }
     
-    private async Task<ChatResponse> SummarizeData(string userQuery, IDataReader dataReader)
+  private async Task<ChatResponse> SummarizeData(string userQuery, IDataReader dataReader)
+{
+    var dataJson = ConvertDataReaderToJson(dataReader);
+    
+    // Check if we have any data
+    if (dataJson == "[]" || string.IsNullOrWhiteSpace(dataJson))
     {
-        var dataJson = ConvertDataReaderToJson(dataReader);
-        
-        var systemPrompt = @"
-            You are a statistician and clear communicator. 
-            Analyze the user's original query and the provided raw JSON data.
-            Create a concise, human-readable conclusion.
-            Extract the primary data point and label if available.
-            Return ONLY a valid JSON object matching the SummaryModel structure: {{ ""Conclusion"": """", ""DataPoint"": 0.0, ""DataLabel"": """" }}.
-        ";
-        
-        var prompt = $"Original Request: '{userQuery}'. Raw Data: '{dataJson}'";
-        
+        return new ChatResponse 
+        { 
+            ResponseText = "No data found matching your query.",
+            DataForChart = null 
+        };
+    }
+    
+    var systemPrompt = @"
+You are a data analyst who summarizes query results clearly and concisely.
+
+**YOUR TASK:**
+1. Analyze the user's question and the raw JSON data provided
+2. Write a human-readable conclusion (1-2 sentences)
+3. Extract the most important numeric value if one exists
+4. Provide a clear label for that value
+
+**IMPORTANT RULES FOR DATA POINT:**
+- If the data contains a COUNT, SUM, or single numeric value, extract it
+- If the data is a list of records, extract the count of records
+- If NO meaningful number exists, use the string ""N/A"" for dataPoint
+- The dataPoint field must be a STRING (not a number type)
+- Always include the dataLabel to explain what the number represents
+
+**EXAMPLES:**
+User Query: ""How many customers?""
+Data: [{""count"": 150}]
+Response: {""conclusion"": ""There are 150 customers in the database."", ""dataPoint"": ""150"", ""dataLabel"": ""Total Customers""}
+
+User Query: ""List all users""
+Data: [{""Id"": 1, ""Name"": ""John""}, {""Id"": 2, ""Name"": ""Jane""}]
+Response: {""conclusion"": ""Found 2 users in the system."", ""dataPoint"": ""2"", ""dataLabel"": ""Total Users""}
+
+User Query: ""Show customer names""
+Data: [{""Name"": ""ABC Corp""}, {""Name"": ""XYZ Inc""}]
+Response: {""conclusion"": ""Retrieved 2 customer names."", ""dataPoint"": ""2"", ""dataLabel"": ""Customers Found""}
+
+Return ONLY valid JSON matching: {""conclusion"": """", ""dataPoint"": """", ""dataLabel"": """"}";
+    
+    var prompt = $"User Question: '{userQuery}'\n\nQuery Results (JSON): {dataJson}";
+    
+    try
+    {
         var summaryModel = await _geminiClient.GenerateStructuredOutputAsync<SummaryModel>(
             model: "gemini-2.5-flash", 
             prompt: prompt,
@@ -106,20 +141,47 @@ public class DataChatService(
         
         if (summaryModel == null)
         {
-            return new ChatResponse { ResponseText = "Sorry, I could not generate a clear summary from the data.", DataForChart = null };
+            return new ChatResponse 
+            { 
+                ResponseText = "I found some data but couldn't generate a summary. Please try rephrasing your question.",
+                DataForChart = null 
+            };
         }
 
-        var data = new ChatResponse
+        // Convert DataPoint string to decimal for chart
+        var numericDataPoint = summaryModel.GetDataPointAsDecimal();
+
+        var response = new ChatResponse
         {
             ResponseText = summaryModel.Conclusion
         };
-        data.DataForChart = new 
-        { 
-            summaryModel.DataPoint, 
-            summaryModel.DataLabel 
-        };
-        return data;
+
+        // Only include chart data if we have a valid numeric value
+        if (numericDataPoint.HasValue && !string.IsNullOrWhiteSpace(summaryModel.DataLabel))
+        {
+            response.DataForChart = new 
+            { 
+                dataPoint = numericDataPoint.Value,
+                dataLabel = summaryModel.DataLabel 
+            };
+        }
+        else
+        {
+            response.DataForChart = null;
+        }
+
+        return response;
     }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error in SummarizeData: {ex.Message}");
+        return new ChatResponse 
+        { 
+            ResponseText = $"I retrieved the data but had trouble summarizing it. Raw result: {dataJson}",
+            DataForChart = null 
+        };
+    }
+}
 
     private static string ConvertDataReaderToJson(IDataReader reader)
     {

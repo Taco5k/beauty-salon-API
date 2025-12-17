@@ -1,8 +1,12 @@
-﻿namespace Stage.Core.Models.DTOs.ChatBot;
+﻿using System.Text.Json.Serialization;
+
+namespace Stage.Core.Models.DTOs.ChatBot;
 
 public class SqlQueryModel
 {
-    // The property names must now exactly match the keys instructed to Gemini
+    [JsonPropertyName("sqlQuery")]
     public string SqlQuery { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty; 
+        
+    [JsonPropertyName("description")]
+    public string Description { get; set; } = string.Empty;
 }

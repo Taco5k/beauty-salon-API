@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using System.Text.Json;
-using Microsoft.Extensions.Configuration; // Necessary for IConfiguration
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.Configuration;
 
 /// <summary>
 /// Defines the contract for communicating with the Gemini API to request structured JSON output.
@@ -18,40 +19,39 @@ public class GeminiApiClient : IGeminiClient
     private readonly HttpClient _httpClient;
     private readonly string _apiKey;
 
+    // Constructor with IConfiguration support
     public GeminiApiClient(HttpClient httpClient, IConfiguration configuration)
     {
         _httpClient = httpClient;
-        _apiKey = configuration.GetValue<string>("Gemini:ApiKey")
-                  ?? throw new InvalidOperationException(
-                      "Gemini API key is missing. Set 'Gemini:ApiKey' in configuration.");
+        
+        // Try configuration first, then fall back to environment variable
+        _apiKey = configuration["Gemini:ApiKey"] 
+            ?? Environment.GetEnvironmentVariable("GEMINI_API_KEY") 
+            ?? throw new InvalidOperationException(
+                "GEMINI_API_KEY not found. Set it in appsettings.json under 'Gemini:ApiKey' or as an environment variable.");
     }
-
 
     public async Task<T?> GenerateStructuredOutputAsync<T>(string model, string prompt, string systemInstruction) where T : class
     {
         var schema = CreateSchemaForType<T>();
         
-        // --- FIX: The request structure is updated here ---
         var requestPayload = new 
         {
+            systemInstruction = new 
+            { 
+                parts = new[] { new { text = systemInstruction } } 
+            },
             contents = new[]
             {
-                // 1. Add System Instruction as a separate role="system" part
-                new { role = "system", parts = new[] { new { text = systemInstruction } } },
-                
-                // 2. Add the User Prompt
                 new { role = "user", parts = new[] { new { text = prompt } } }
             },
-            
-            // 3. Configuration must be under 'generationConfig' (not 'config')
-            generationConfig = new // <--- FIX: Renamed from 'config'
+            generationConfig = new
             {
                 temperature = 0.0,
                 responseMimeType = "application/json",
                 responseSchema = schema
             }
         };
-        // -----------------------------------------------------
 
         var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={_apiKey}";
         var jsonRequest = JsonSerializer.Serialize(requestPayload);
@@ -68,8 +68,6 @@ public class GeminiApiClient : IGeminiClient
         }
 
         var jsonResponse = await response.Content.ReadAsStringAsync();
-        
-        // --- FIX: Use System.Text.Json to properly parse the JSON string response (text field) ---
         var apiResponse = JsonSerializer.Deserialize<JsonDocument>(jsonResponse);
         
         var rawJsonText = apiResponse?
@@ -80,27 +78,31 @@ public class GeminiApiClient : IGeminiClient
 
         if (string.IsNullOrWhiteSpace(rawJsonText))
         {
-            // If the model returns valid JSON, it's wrapped in a text property. 
-            // If it returns an empty part, handle it gracefully.
             return null; 
         }
 
-        // The text property contains the raw JSON structure matching the schema.
         return JsonSerializer.Deserialize<T>(rawJsonText, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
     }
     
     // --- Utility to Create JSON Schema (Internal Helper) ---
-    // (Classes and method logic remain the same, as they are correct)
     private class JsonSchemaProperty
     {
+        [JsonPropertyName("type")]
         public string Type { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
+        
+        [JsonPropertyName("description")]
+        public string? Description { get; set; }
     }
     
     private class JsonSchema
     {
+        [JsonPropertyName("type")]
         public string Type { get; set; } = "object";
+        
+        [JsonPropertyName("properties")]
         public Dictionary<string, JsonSchemaProperty> Properties { get; set; } = new();
+        
+        [JsonPropertyName("required")]
         public List<string> Required { get; set; } = new();
     }
 
@@ -113,16 +115,25 @@ public class GeminiApiClient : IGeminiClient
         var type = typeof(T);
         foreach (var prop in type.GetProperties())
         {
-            var jsonKey = prop.Name; 
-            var jsonType = prop.PropertyType.Name.ToLower() switch
+            var jsonKey = char.ToLowerInvariant(prop.Name[0]) + prop.Name.Substring(1);
+        
+            // Handle Nullable types
+            var propType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
+        
+            var jsonType = propType.Name.ToLower() switch
             {
                 "string" => "string",
-                "int32" or "int64" or "decimal" => "number",
+                "int32" or "int64" or "decimal" or "double" or "float" => "string", // Changed numeric to string for flexibility
                 "boolean" => "boolean",
-                _ => "string" // Default to string if type is unrecognized (e.g. DateTime)
+                _ => "string"
             };
 
-            properties.Add(jsonKey, new JsonSchemaProperty { Type = jsonType, Description = $"Value for {jsonKey}" });
+            properties.Add(jsonKey, new JsonSchemaProperty 
+            { 
+                Type = jsonType, 
+                Description = $"Value for {jsonKey}" 
+            });
+        
             required.Add(jsonKey); 
         }
 
