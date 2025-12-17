@@ -70,7 +70,7 @@ public class StatisticsController : BaseController
 
         return Ok(new Response<ReservationsStatisticsDTO>(dto, null, 200));
     }
-    [HttpPost("Prompt")]
+    [HttpPost("prompt")]
     public async Task<ActionResult> Ask(UserRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.UserQuery))
