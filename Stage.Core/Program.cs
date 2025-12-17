@@ -46,8 +46,7 @@ TexaClient.Init(
     builder.Configuration.GetSection("Texa:Code").Get<string>()
     );
 
-var connectionString =
-    "Server=db.example.internal;Port=5432;Database=stage;User Id=stage_user;Password=REMOVED;trust server certificate=true;Include Error Detail=true";
+var connectionString = builder.Configuration.GetConnectionString("Default");
 if (string.IsNullOrEmpty(connectionString))
 {
     // Ensure the application cannot start if the critical connection string is missing
