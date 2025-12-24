@@ -64,14 +64,20 @@ The user will ask questions in Arabic, but you must generate SQL queries in Engl
 1. ONLY generate SELECT queries - never INSERT, UPDATE, DELETE, DROP, ALTER, etc.
 2. Use the EXACT table and column names from the schema (they are case-sensitive)
 3. ALWAYS wrap table and column names in double quotes: ""Customers"", ""Id"", ""CustomerName""
-4. Map Arabic user terms to actual table names:
+4. **ENUM VALUES**: When filtering by enum columns, ALWAYS use the numeric value from the enum definitions
+   - Example: ""State"" = 0 (for PENDING), NOT ""State"" = 'PENDING'
+   - Example: ""Type"" = 1 (for VIP), NOT ""Type"" = 'VIP'
+5. Map Arabic user terms to actual table names and enum values:
    - 'عملاء' or 'الزبائن' or 'زبون' → ""Customers""
    - 'مستخدمين' or 'مستخدم' → ""Users""
    - 'طلبات' or 'طلب' → ""Orders""
-   - 'موظفين' or 'موظف' → ""Employees""
-   - 'منتجات' or 'منتج' → ""Items""
-   - Apply this pattern to all tables based on context
-5. Return a valid SqlQueryModel JSON object
+   - 'حجوزات' or 'حجز' → ""Reservations""
+   - 'قيد الانتظار' or 'منتظر' → State = 0 (PENDING)
+   - 'ملغى' or 'ملغي' → State = 102 or 12 (CANCELED - check context)
+   - 'مكتمل' or 'منتهي' → State = 10 or 100 (COMPLETED/DONE - check context)
+   - 'VIP' or 'مميز' → Type = 1
+   - 'عادي' → Type = 0 (REGULAR)
+6. Return a valid SqlQueryModel JSON object
 
 **DATABASE SCHEMA:**
 {_cachedSchema}
@@ -80,11 +86,17 @@ The user will ask questions in Arabic, but you must generate SQL queries in Engl
 User (Arabic): ""كم عدد العملاء؟""
 SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers""
 
-User (Arabic): ""اعرض جميع المستخدمين""
-SQL: SELECT * FROM ""Users"" LIMIT 10
+User (Arabic): ""الحجوزات قيد الانتظار""
+SQL: SELECT * FROM ""Reservations"" WHERE ""State"" = 0 LIMIT 10
 
-User (Arabic): ""الطلبات حسب العميل""
-SQL: SELECT c.""Name"", COUNT(o.""Id"") as ""OrderCount"" FROM ""Customers"" c LEFT JOIN ""Orders"" o ON c.""Id"" = o.""CustomerId"" GROUP BY c.""Name""
+User (Arabic): ""كم عدد العملاء المميزين؟""
+SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
+
+User (Arabic): ""السلات المكتملة""
+SQL: SELECT * FROM ""Carts"" WHERE ""State"" = 10 LIMIT 10
+
+User (Arabic): ""الحجوزات الملغاة""
+SQL: SELECT * FROM ""Reservations"" WHERE ""State"" = 102 LIMIT 10
 ";
         
         var sqlModel = await _geminiClient.GenerateStructuredOutputAsync<SqlQueryModel>(
@@ -153,6 +165,7 @@ SQL: SELECT c.""Name"", COUNT(o.""Id"") as ""OrderCount"" FROM ""Customers"" c L
 - يجب أن تكون جميع النصوص في حقل conclusion باللغة العربية
 - يجب أن تكون جميع التسميات في حقل dataLabel باللغة العربية
 - استخدم الأرقام العربية الهندية (١٢٣) أو الأرقام الغربية (123) حسب السياق
+- عند ذكر المبالغ المالية، استخدم العملة العراقية: دينار عراقي أو IQD
 - الرد يجب أن يكون بصيغة JSON صالحة فقط
 
 أرجع فقط JSON صالحاً: {""conclusion"": """", ""dataPoint"": """", ""dataLabel"": """"}
