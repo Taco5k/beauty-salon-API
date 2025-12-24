@@ -13,7 +13,7 @@ public static class RoleTypeExtensions
                 return "super-admin";
             case StaticRole.ADMIN:
                 return "admin";
-            case StaticRole.REC:
+            case StaticRole.REC: 
                 return "rec";
             case StaticRole.DEP:
                 return "dep";

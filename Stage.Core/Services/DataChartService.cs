@@ -1,24 +1,26 @@
 ﻿using System.Data;
 using System.Text.Json;
-using Stage.Core.Helpers; // Assuming these are your utility classes
-using Stage.Core.Models.DTOs.ChatBot; // Assuming your DTOs are here
-using Microsoft.Extensions.Configuration; // Already used for DI
+using Stage.Core.Helpers;
+using Stage.Core.Models.DTOs.ChatBot;
 
-
-
-
-public class DataChatService(
-    IGeminiClient geminiClient, 
-    IDbExecutor dbExecutor, 
-    ISchemaExtractor schemaExtractor)
+public class DataChatService
 {
-    private readonly IGeminiClient _geminiClient = geminiClient;
-    private readonly IDbExecutor _dbExecutor = dbExecutor;
-    private readonly ISchemaExtractor _schemaExtractor = schemaExtractor;
+    private readonly IGeminiClient _geminiClient;
+    private readonly IDbExecutor _dbExecutor;
+    private readonly ISchemaExtractor _schemaExtractor;
     
     private string? _cachedSchema = null;
     
-    // --- FULL ENDPOINT LOGIC ---
+    public DataChatService(
+        IGeminiClient geminiClient, 
+        IDbExecutor dbExecutor, 
+        ISchemaExtractor schemaExtractor)
+    {
+        _geminiClient = geminiClient;
+        _dbExecutor = dbExecutor;
+        _schemaExtractor = schemaExtractor;
+    }
+    
     public async Task<ChatResponse> GetStatisticsResponse(string userQuery)
     {
         try
@@ -38,7 +40,7 @@ public class DataChatService(
             // 2. Execute SQL
             using var reader = await ExecuteSql(sqlQuery);
             
-            // 3. Summarize Data
+            // 3. Summarize Data in Arabic
             return await SummarizeData(userQuery, reader);
         }
         catch (Exception ex)
@@ -46,7 +48,7 @@ public class DataChatService(
             Console.WriteLine($"Error processing request: {ex.Message}");
             return new ChatResponse 
             {
-                ResponseText = "Sorry, I encountered an error and cannot process that request right now.",
+                ResponseText = "عذراً، حدث خطأ ولا يمكنني معالجة هذا الطلب الآن.",
                 DataForChart = null
             };
         }
@@ -55,27 +57,48 @@ public class DataChatService(
     private async Task<string> GenerateSql(string userQuery)
     {
         var systemPrompt = $@"
-            You are a secure, read-only SQL generator for a data dashboard. 
-            Your only goal is to convert the user's question into a single, valid SQL SELECT query based on the schema provided. 
-            Do NOT include any commands other than SELECT. 
-            
-            **Database Schema:** {_cachedSchema}
-            
-            Return ONLY a valid JSON object matching the SqlQueryModel structure: {{ ""SqlQuery"": """", ""Description"": """" }}.
-        ";
+You are a PostgreSQL SQL query generator for a data dashboard.
+The user will ask questions in Arabic, but you must generate SQL queries in English.
+
+**CRITICAL RULES:**
+1. ONLY generate SELECT queries - never INSERT, UPDATE, DELETE, DROP, ALTER, etc.
+2. Use the EXACT table and column names from the schema (they are case-sensitive)
+3. ALWAYS wrap table and column names in double quotes: ""Customers"", ""Id"", ""CustomerName""
+4. Map Arabic user terms to actual table names:
+   - 'عملاء' or 'الزبائن' or 'زبون' → ""Customers""
+   - 'مستخدمين' or 'مستخدم' → ""Users""
+   - 'طلبات' or 'طلب' → ""Orders""
+   - 'موظفين' or 'موظف' → ""Employees""
+   - 'منتجات' or 'منتج' → ""Items""
+   - Apply this pattern to all tables based on context
+5. Return a valid SqlQueryModel JSON object
+
+**DATABASE SCHEMA:**
+{_cachedSchema}
+
+**EXAMPLE QUERIES:**
+User (Arabic): ""كم عدد العملاء؟""
+SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers""
+
+User (Arabic): ""اعرض جميع المستخدمين""
+SQL: SELECT * FROM ""Users"" LIMIT 10
+
+User (Arabic): ""الطلبات حسب العميل""
+SQL: SELECT c.""Name"", COUNT(o.""Id"") as ""OrderCount"" FROM ""Customers"" c LEFT JOIN ""Orders"" o ON c.""Id"" = o.""CustomerId"" GROUP BY c.""Name""
+";
         
         var sqlModel = await _geminiClient.GenerateStructuredOutputAsync<SqlQueryModel>(
             model: "gemini-2.5-flash", 
-            prompt: $"Generate SQL for this request: '{userQuery}'",
+            prompt: $"سؤال المستخدم: '{userQuery}'",
             systemInstruction: systemPrompt
         );
         
-        // Validation: Must be a SELECT query
         if (sqlModel == null || !sqlModel.SqlQuery.Trim().StartsWith("SELECT", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException("LLM generated an invalid or unsafe SQL query.");
+            throw new InvalidOperationException("Generated query must be a SELECT statement.");
         }
         
+        Console.WriteLine($"Generated SQL: {sqlModel.SqlQuery}");
         return sqlModel.SqlQuery;
     }
     
@@ -84,104 +107,108 @@ public class DataChatService(
         return await _dbExecutor.ExecuteReaderAsync(sqlQuery);
     }
     
-  private async Task<ChatResponse> SummarizeData(string userQuery, IDataReader dataReader)
-{
-    var dataJson = ConvertDataReaderToJson(dataReader);
-    
-    // Check if we have any data
-    if (dataJson == "[]" || string.IsNullOrWhiteSpace(dataJson))
+    private async Task<ChatResponse> SummarizeData(string userQuery, IDataReader dataReader)
     {
-        return new ChatResponse 
-        { 
-            ResponseText = "No data found matching your query.",
-            DataForChart = null 
-        };
-    }
-    
-    var systemPrompt = @"
-You are a data analyst who summarizes query results clearly and concisely.
-
-**YOUR TASK:**
-1. Analyze the user's question and the raw JSON data provided
-2. Write a human-readable conclusion (1-2 sentences)
-3. Extract the most important numeric value if one exists
-4. Provide a clear label for that value
-
-**IMPORTANT RULES FOR DATA POINT:**
-- If the data contains a COUNT, SUM, or single numeric value, extract it
-- If the data is a list of records, extract the count of records
-- If NO meaningful number exists, use the string ""N/A"" for dataPoint
-- The dataPoint field must be a STRING (not a number type)
-- Always include the dataLabel to explain what the number represents
-
-**EXAMPLES:**
-User Query: ""How many customers?""
-Data: [{""count"": 150}]
-Response: {""conclusion"": ""There are 150 customers in the database."", ""dataPoint"": ""150"", ""dataLabel"": ""Total Customers""}
-
-User Query: ""List all users""
-Data: [{""Id"": 1, ""Name"": ""John""}, {""Id"": 2, ""Name"": ""Jane""}]
-Response: {""conclusion"": ""Found 2 users in the system."", ""dataPoint"": ""2"", ""dataLabel"": ""Total Users""}
-
-User Query: ""Show customer names""
-Data: [{""Name"": ""ABC Corp""}, {""Name"": ""XYZ Inc""}]
-Response: {""conclusion"": ""Retrieved 2 customer names."", ""dataPoint"": ""2"", ""dataLabel"": ""Customers Found""}
-
-Return ONLY valid JSON matching: {""conclusion"": """", ""dataPoint"": """", ""dataLabel"": """"}";
-    
-    var prompt = $"User Question: '{userQuery}'\n\nQuery Results (JSON): {dataJson}";
-    
-    try
-    {
-        var summaryModel = await _geminiClient.GenerateStructuredOutputAsync<SummaryModel>(
-            model: "gemini-2.5-flash", 
-            prompt: prompt,
-            systemInstruction: systemPrompt
-        );
+        var dataJson = ConvertDataReaderToJson(dataReader);
         
-        if (summaryModel == null)
+        if (dataJson == "[]" || string.IsNullOrWhiteSpace(dataJson))
         {
             return new ChatResponse 
             { 
-                ResponseText = "I found some data but couldn't generate a summary. Please try rephrasing your question.",
+                ResponseText = "لم يتم العثور على بيانات تطابق استفسارك.",
                 DataForChart = null 
             };
         }
+        
+        var systemPrompt = @"
+أنت محلل بيانات يلخص نتائج الاستعلامات بوضوح وإيجاز باللغة العربية.
 
-        // Convert DataPoint string to decimal for chart
-        var numericDataPoint = summaryModel.GetDataPointAsDecimal();
+**مهمتك:**
+1. تحليل سؤال المستخدم والبيانات الخام المقدمة بصيغة JSON
+2. كتابة استنتاج مفهوم للإنسان باللغة العربية (جملة أو جملتين)
+3. استخراج القيمة الرقمية الأهم إن وجدت
+4. تقديم تسمية واضحة لتلك القيمة باللغة العربية
 
-        var response = new ChatResponse
+**قواعد مهمة لحقل dataPoint:**
+- إذا كانت البيانات تحتوي على COUNT أو SUM أو قيمة رقمية واحدة، قم باستخراجها
+- إذا كانت البيانات عبارة عن قائمة سجلات، قم باستخراج عدد السجلات
+- إذا لم يوجد رقم ذو معنى، استخدم النص ""N/A"" لحقل dataPoint
+- يجب أن يكون حقل dataPoint نصاً (STRING) وليس رقماً
+- قم دائماً بتضمين dataLabel لشرح ما يمثله الرقم
+
+**أمثلة:**
+سؤال المستخدم: ""كم عدد العملاء؟""
+البيانات: [{""count"": 150}]
+الرد: {""conclusion"": ""يوجد 150 عميل في قاعدة البيانات."", ""dataPoint"": ""150"", ""dataLabel"": ""إجمالي العملاء""}
+
+سؤال المستخدم: ""اعرض جميع المستخدمين""
+البيانات: [{""Id"": 1, ""Name"": ""أحمد""}, {""Id"": 2, ""Name"": ""سارة""}]
+الرد: {""conclusion"": ""تم العثور على 2 مستخدم في النظام."", ""dataPoint"": ""2"", ""dataLabel"": ""إجمالي المستخدمين""}
+
+سؤال المستخدم: ""أسماء العملاء""
+البيانات: [{""Name"": ""شركة ABC""}, {""Name"": ""شركة XYZ""}]
+الرد: {""conclusion"": ""تم استرجاع أسماء عميلين."", ""dataPoint"": ""2"", ""dataLabel"": ""العملاء المعثور عليهم""}
+
+**مهم جداً:**
+- يجب أن تكون جميع النصوص في حقل conclusion باللغة العربية
+- يجب أن تكون جميع التسميات في حقل dataLabel باللغة العربية
+- استخدم الأرقام العربية الهندية (١٢٣) أو الأرقام الغربية (123) حسب السياق
+- الرد يجب أن يكون بصيغة JSON صالحة فقط
+
+أرجع فقط JSON صالحاً: {""conclusion"": """", ""dataPoint"": """", ""dataLabel"": """"}
+";
+        
+        var prompt = $"سؤال المستخدم الأصلي: '{userQuery}'\n\nنتائج الاستعلام (JSON): {dataJson}";
+        
+        try
         {
-            ResponseText = summaryModel.Conclusion
-        };
+            var summaryModel = await _geminiClient.GenerateStructuredOutputAsync<SummaryModel>(
+                model: "gemini-2.5-flash", 
+                prompt: prompt,
+                systemInstruction: systemPrompt
+            );
+            
+            if (summaryModel == null)
+            {
+                return new ChatResponse 
+                { 
+                    ResponseText = "وجدت بعض البيانات لكن لم أتمكن من إنشاء ملخص. يرجى إعادة صياغة سؤالك.",
+                    DataForChart = null 
+                };
+            }
 
-        // Only include chart data if we have a valid numeric value
-        if (numericDataPoint.HasValue && !string.IsNullOrWhiteSpace(summaryModel.DataLabel))
+            var numericDataPoint = summaryModel.GetDataPointAsDecimal();
+
+            var response = new ChatResponse
+            {
+                ResponseText = summaryModel.Conclusion
+            };
+
+            if (numericDataPoint.HasValue && !string.IsNullOrWhiteSpace(summaryModel.DataLabel))
+            {
+                response.DataForChart = new 
+                { 
+                    dataPoint = numericDataPoint.Value,
+                    dataLabel = summaryModel.DataLabel 
+                };
+            }
+            else
+            {
+                response.DataForChart = null;
+            }
+
+            return response;
+        }
+        catch (Exception ex)
         {
-            response.DataForChart = new 
+            Console.WriteLine($"Error in SummarizeData: {ex.Message}");
+            return new ChatResponse 
             { 
-                dataPoint = numericDataPoint.Value,
-                dataLabel = summaryModel.DataLabel 
+                ResponseText = $"استرجعت البيانات لكن واجهت مشكلة في تلخيصها. النتيجة الخام: {dataJson}",
+                DataForChart = null 
             };
         }
-        else
-        {
-            response.DataForChart = null;
-        }
-
-        return response;
     }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Error in SummarizeData: {ex.Message}");
-        return new ChatResponse 
-        { 
-            ResponseText = $"I retrieved the data but had trouble summarizing it. Raw result: {dataJson}",
-            DataForChart = null 
-        };
-    }
-}
 
     private static string ConvertDataReaderToJson(IDataReader reader)
     {
@@ -191,12 +218,10 @@ Return ONLY valid JSON matching: {""conclusion"": """", ""dataPoint"": """", ""d
             var row = new Dictionary<string, object>();
             for (int i = 0; i < reader.FieldCount; i++)
             {
-                // Ensure null values are handled for JSON serialization
                 row.Add(reader.GetName(i), reader.IsDBNull(i) ? (object)"NULL" : reader.GetValue(i)); 
             }
             results.Add(row);
         }
-        // Limit to 5 rows to save tokens for the LLM context
         return JsonSerializer.Serialize(results.Take(5).ToList()); 
     }
 }
