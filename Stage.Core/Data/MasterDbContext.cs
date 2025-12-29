@@ -3,6 +3,7 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Stage.Core.Data.Interceptors;
+using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Models.Entities;
 using Stage.Core.Services;
 
@@ -42,6 +43,8 @@ public class MasterDbContext : DbContext
     public DbSet<SystemSettings> SystemSettings { get; set; }
     public DbSet<ItemCategoryRelation> ItemCategoryRelations { get; set; }
     public DbSet<AllTransactionsLogs> AllTransactionsLogs { get; set; }
+    public DbSet<Conversation> Conversations { get; set; }
+    public DbSet<ConversationMessage> ConversationMessages { get; set; }
 
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)

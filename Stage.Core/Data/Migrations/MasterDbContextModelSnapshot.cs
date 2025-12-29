@@ -98,6 +98,81 @@ namespace Stage.Core.Data.Migrations
                     b.ToTable("EmployeesGroupItem");
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.DTOs.ChatBot.Conversation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("LastMessageAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("MessageCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Conversations");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.DTOs.ChatBot.ConversationMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("ConversationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("ExecutedQuery")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.ToTable("ConversationMessages");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.AllTransactionsLogs", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1303,6 +1378,17 @@ namespace Stage.Core.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Stage.Core.Models.DTOs.ChatBot.ConversationMessage", b =>
+                {
+                    b.HasOne("Stage.Core.Models.DTOs.ChatBot.Conversation", "Conversation")
+                        .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Conversation");
+                });
+
             modelBuilder.Entity("Stage.Core.Models.Entities.AllTransactionsLogs", b =>
                 {
                     b.HasOne("Stage.Core.Models.Entities.Cart", "Cart")
@@ -1616,6 +1702,11 @@ namespace Stage.Core.Data.Migrations
                     b.Navigation("Employee");
 
                     b.Navigation("Reservation");
+                });
+
+            modelBuilder.Entity("Stage.Core.Models.DTOs.ChatBot.Conversation", b =>
+                {
+                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("Stage.Core.Models.Entities.Cart", b =>
