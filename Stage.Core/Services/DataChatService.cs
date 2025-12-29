@@ -152,6 +152,12 @@ public class DataChatService
                 Role = "assistant",
                 Content = response.ResponseText,
                 ExecutedQuery = sqlQuery,
+                DetailedDataJson = response.DetailedData != null 
+                    ? JsonSerializer.Serialize(response.DetailedData) 
+                    : null,
+                DataForChartJson = response.DataForChart != null 
+                    ? JsonSerializer.Serialize(response.DataForChart) 
+                    : null,
                 Timestamp = DateTime.UtcNow
             };
             
@@ -310,7 +316,7 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
     #region Data Summarization
 
     /// <summary>
-    /// Summarizes query results using AI with conversation context
+    /// Summarizes query results using AI with conversation context and formats detailed data in text
     /// </summary>
     private async Task<ChatResponse> SummarizeData(
         string userQuery, 
@@ -322,13 +328,12 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
             return new ChatResponse 
             { 
                 ResponseText = "لم يتم العثور على بيانات تطابق استفسارك.",
-                DataForChart = null,
-                DetailedData = null
+                DataForChart = null
             };
         }
         
-        // Prepare data for LLM (limit to first 5 for token efficiency)
-        var dataForSummary = allData.Take(5).ToList();
+        // Prepare data for LLM (limit to first 10 for better context)
+        var dataForSummary = allData.Take(10).ToList();
         var dataJson = JsonSerializer.Serialize(dataForSummary);
         
         // Add conversation context to summary
@@ -357,7 +362,7 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
 - إذا كانت البيانات قائمة سجلات، اذكر عددها
 - إذا لم يوجد رقم، استخدم ""N/A"" لحقل dataPoint
 - يجب أن يكون dataPoint نصاً (STRING)
-- عند وجود قائمة، اذكر أن البيانات التفصيلية متوفرة أدناه
+- عند وجود قائمة، اذكر أن البيانات التفصيلية متوفرة
 
 **أمثلة:**
 سؤال: ""كم عدد العملاء؟""
@@ -489,14 +494,21 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
             .Where(m => m.ConversationId == conversationId)
             .OrderBy(m => m.Timestamp)
             .Take(50)
-            .Select(m => new MessageDto
-            {
-                Role = m.Role,
-                Content = m.Content,
-                Timestamp = m.Timestamp,
-                ExecutedQuery = m.ExecutedQuery
-            })
             .ToListAsync();
+        
+        var messageDtos = messages.Select(m => new MessageDto
+        {
+            Role = m.Role,
+            Content = m.Content,
+            Timestamp = m.Timestamp,
+            ExecutedQuery = m.ExecutedQuery,
+            DetailedData = !string.IsNullOrEmpty(m.DetailedDataJson) 
+                ? JsonSerializer.Deserialize<List<Dictionary<string, object>>>(m.DetailedDataJson)
+                : null,
+            DataForChart = !string.IsNullOrEmpty(m.DataForChartJson)
+                ? JsonSerializer.Deserialize<object>(m.DataForChartJson)
+                : null
+        }).ToList();
         
         return new ConversationDetailDto
         {
@@ -505,7 +517,7 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
             MessageCount = conversation.MessageCount,
             CreatedAt = conversation.CreatedAt,
             LastMessageAt = conversation.LastMessageAt,
-            Messages = messages
+            Messages = messageDtos
         };
     }
 

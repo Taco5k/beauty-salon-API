@@ -10,4 +10,7 @@ public class ConversationMessage : BaseEntity
     public string Content { get; set; } = string.Empty;
     public string ExecutedQuery { get; set; }
     public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+    public string? DetailedDataJson { get; set; }
+    
+    public string? DataForChartJson { get; set; }
 }

@@ -148,8 +148,14 @@ namespace Stage.Core.Data.Migrations
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<string>("DataForChartJson")
+                        .HasColumnType("text");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("DetailedDataJson")
+                        .HasColumnType("text");
 
                     b.Property<string>("ExecutedQuery")
                         .HasColumnType("text");
