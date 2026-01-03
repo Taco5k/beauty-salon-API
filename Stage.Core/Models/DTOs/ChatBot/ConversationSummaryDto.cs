@@ -7,6 +7,7 @@ public class ConversationSummaryDto
     public int MessageCount { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime LastMessageAt { get; set; }
+    public string LatestMessage { get; set; }
 }
 
 /// <summary>

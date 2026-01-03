@@ -471,7 +471,11 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
                 Title = c.Title ?? "محادثة جديدة",
                 MessageCount = c.MessageCount,
                 CreatedAt = c.CreatedAt,
-                LastMessageAt = c.LastMessageAt
+                LastMessageAt = c.LastMessageAt,
+                LatestMessage = c.Messages
+                    .OrderByDescending(m => m.Timestamp)
+                    .Select(m => m.Content)
+                    .FirstOrDefault() ?? ""
             })
             .Paginate(filter);
 
@@ -519,7 +523,8 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
             MessageCount = conversation.MessageCount,
             CreatedAt = conversation.CreatedAt,
             LastMessageAt = conversation.LastMessageAt,
-            Messages = messageDtos
+            Messages = messageDtos,
+            
         };
     }
 
