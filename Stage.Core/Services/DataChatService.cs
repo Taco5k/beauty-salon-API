@@ -2,6 +2,7 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
+using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Models.Entities;
@@ -458,7 +459,7 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
     /// <summary>
     /// Get all conversations for a user
     /// </summary>
-    public async Task<List<ConversationSummaryDto>> GetUserConversationsAsync(Guid userId)
+    public async Task<PagedList<ConversationSummaryDto>> GetUserConversationsAsync(Guid userId, ConversationFilter filter)
     {
         var conversations = await _context.Conversations
             .Where(c => c.UserId == userId && !c.IsDeleted)
@@ -472,8 +473,9 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
                 CreatedAt = c.CreatedAt,
                 LastMessageAt = c.LastMessageAt
             })
-            .ToListAsync();
-        
+            .Paginate(filter);
+
+
         return conversations;
     }
 

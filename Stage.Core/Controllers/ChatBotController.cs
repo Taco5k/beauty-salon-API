@@ -30,10 +30,10 @@ public class ChatBotController : BaseController
     }
 
     [HttpGet("Conversations")]
-    public async Task<ActionResult<List<ConversationSummaryDto>>> GetConversations()
+    public async Task<ActionResult<List<ConversationSummaryDto>>> GetConversations([FromQuery] ConversationFilter filter)
     {
         var userId = CurId;
-        var conversations = await _chatService.GetUserConversationsAsync(userId);
+        var conversations = await _chatService.GetUserConversationsAsync(userId, filter);
         return Ok(conversations);
     }
 
