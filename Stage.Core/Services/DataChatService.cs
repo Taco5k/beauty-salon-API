@@ -371,6 +371,9 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
 /// <summary>
 /// Translates data to Arabic and summarizes in ONE AI call
 /// </summary>
+/// <summary>
+/// Translates data to Arabic and summarizes in ONE AI call
+/// </summary>
 private async Task<ChatResponse> TranslateAndSummarizeData(
     string userQuery, 
     List<Dictionary<string, object>> allData,
@@ -412,17 +415,19 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - للأعمدة من نوع enum (مثل State, Status, Type)، استبدل القيمة الرقمية بالنص العربي المقابل
 - احتفظ بجميع القيم الأخرى كما هي (التواريخ، الأسماء، المعرفات، الأرقام)
 - Duration دائماً بالدقائق - ترجمها إلى ""المدة (دقائق)""
+- **CRITICAL: أزل جميع أعمدة المعرفات (Id, GUIDs) من البيانات المترجمة - المستخدم لا يحتاجها**
 
 ثانياً: تحليل وتلخيص البيانات
 - اكتب استنتاجاً واضحاً باللغة العربية (جملة أو جملتين)
 - استخرج القيمة الرقمية الأهم إن وجدت
 - إذا كانت هناك محادثة سابقة، استخدم السياق لتحسين الرد
+- **لا تذكر المعرفات أو GUIDs في الاستنتاج**
 
 **ENUM DEFINITIONS:**
 {_cachedEnums}
 
 **COMMON COLUMN TRANSLATIONS:**
-- Id → المعرف
+- Id → **احذفه من النتائج** (REMOVE THIS COLUMN)
 - Name → الاسم
 - CustomerName → اسم الزبون
 - DateStart → تاريخ البدء
@@ -449,13 +454,31 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - عند وجود قائمة، اذكر أن البيانات التفصيلية متوفرة
 - عند ذكر المدة، اذكر أنها بالدقائق
 - المبالغ بالدينار العراقي (IQD)
+- **احذف أي عمود يحتوي على GUID أو معرفات فريدة من translatedData**
+
+**مثال:**
+Input Data: [{{""Id"": ""099da345-43ee-401a-8bcc-fbd3e290095f"", ""CustomerName"": ""أحمد"", ""State"": 0, ""Duration"": 120}}]
+
+Expected Output (لاحظ أن Id تم حذفه):
+{{
+  ""conclusion"": ""تم العثور على حجز واحد للعميل أحمد مدته 120 دقيقة وحالته قيد الانتظار."",
+  ""dataPoint"": ""1"",
+  ""dataLabel"": ""عدد الحجوزات"",
+  ""translatedData"": [
+    {{
+      ""اسم الزبون"": ""أحمد"",
+      ""الحالة"": ""قيد الانتظار"",
+      ""المدة (دقائق)"": 120
+    }}
+  ]
+}}
 
 **IMPORTANT OUTPUT FORMAT:**
 {{
   ""conclusion"": ""your Arabic summary"",
   ""dataPoint"": ""numeric value or N/A"",
   ""dataLabel"": ""Arabic label"",
-  ""translatedData"": [array of translated objects with Arabic keys]
+  ""translatedData"": [array of translated objects with Arabic keys - NO IDs or GUIDs]
 }}
 ";
     
@@ -491,7 +514,15 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
                 
                 foreach (var property in item.EnumerateObject())
                 {
-                    dict[property.Name] = ConvertJsonElement(property.Value);
+                    var value = ConvertJsonElement(property.Value);
+                    
+                    // Additional filter: skip if value looks like a GUID
+                    if (value is string strValue && IsGuid(strValue))
+                    {
+                        continue; // Skip GUID values
+                    }
+                    
+                    dict[property.Name] = value;
                 }
                 
                 translatedDataList.Add(dict);
@@ -549,6 +580,12 @@ private static object ConvertJsonElement(JsonElement element)
         _ => element.ToString()
     };
 }
+
+private static bool IsGuid(string value)
+{
+    return Guid.TryParse(value, out _);
+}
+
 
     private static List<Dictionary<string, object>> ConvertDataReaderToList(IDataReader reader)
     {
