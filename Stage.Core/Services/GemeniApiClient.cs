@@ -9,6 +9,7 @@ using Microsoft.Extensions.Configuration;
 public interface IGeminiClient
 {
     Task<T?> GenerateStructuredOutputAsync<T>(string model, string prompt, string systemInstruction) where T : class;
+    Task<string> GenerateRawJsonAsync(string model, string prompt, string systemInstruction);
 }
 
 /// <summary>
@@ -83,6 +84,51 @@ public class GeminiApiClient : IGeminiClient
 
         return JsonSerializer.Deserialize<T>(rawJsonText, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
     }
+
+    public async Task<string> GenerateRawJsonAsync(string model, string prompt, string systemInstruction)
+    {
+        var requestPayload = new 
+        {
+            systemInstruction = new 
+            { 
+                parts = new[] { new { text = systemInstruction } } 
+            },
+            contents = new[]
+            {
+                new { role = "user", parts = new[] { new { text = prompt } } }
+            },
+            generationConfig = new
+            {
+                temperature = 0.0,
+                responseMimeType = "application/json"
+            }
+        };
+
+        var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={_apiKey}";
+        var jsonRequest = JsonSerializer.Serialize(requestPayload);
+        
+        var response = await _httpClient.PostAsync(
+            apiUrl, 
+            new StringContent(jsonRequest, Encoding.UTF8, "application/json")
+        );
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new HttpRequestException($"Gemini API call failed with status {response.StatusCode}. Error: {errorContent}");
+        }
+
+        var jsonResponse = await response.Content.ReadAsStringAsync();
+        var apiResponse = JsonSerializer.Deserialize<JsonDocument>(jsonResponse);
+        
+        var rawJsonText = apiResponse?
+            .RootElement.GetProperty("candidates")[0]
+            .GetProperty("content")
+            .GetProperty("parts")[0]
+            .GetProperty("text").GetString();
+
+        return rawJsonText ?? string.Empty;
+    }
     
     // --- Utility to Create JSON Schema (Internal Helper) ---
     private class JsonSchemaProperty
@@ -123,7 +169,7 @@ public class GeminiApiClient : IGeminiClient
             var jsonType = propType.Name.ToLower() switch
             {
                 "string" => "string",
-                "int32" or "int64" or "decimal" or "double" or "float" => "string", // Changed numeric to string for flexibility
+                "int32" or "int64" or "decimal" or "double" or "float" => "string",
                 "boolean" => "boolean",
                 _ => "string"
             };
