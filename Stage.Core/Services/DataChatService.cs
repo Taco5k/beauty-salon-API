@@ -374,6 +374,9 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
 /// <summary>
 /// Translates data to Arabic and summarizes in ONE AI call
 /// </summary>
+/// <summary>
+/// Translates data to Arabic and summarizes in ONE AI call
+/// </summary>
 private async Task<ChatResponse> TranslateAndSummarizeData(
     string userQuery, 
     List<Dictionary<string, object>> allData,
@@ -388,8 +391,17 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
         };
     }
     
-    // Prepare data for LLM
-    var dataForProcessing = allData.Take(MaxDetailedRecords).ToList();
+    // Convert UTC dates to Iraq time before sending to AI
+    var dataForProcessing = allData.Take(MaxDetailedRecords).Select(row =>
+    {
+        var newRow = new Dictionary<string, object>();
+        foreach (var kvp in row)
+        {
+            newRow[kvp.Key] = ConvertDateTimeToIraqTime(kvp.Value);
+        }
+        return newRow;
+    }).ToList();
+    
     var dataJson = JsonSerializer.Serialize(dataForProcessing);
     
     // Add conversation context
@@ -414,6 +426,7 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - ترجم جميع أسماء الأعمدة من الإنجليزية إلى العربية
 - للأعمدة من نوع enum (مثل State, Status, Type)، استبدل القيمة الرقمية بالنص العربي المقابل
 - احتفظ بجميع القيم الأخرى كما هي (التواريخ، الأسماء، المعرفات، الأرقام)
+- **التواريخ والأوقات مُحوّلة بالفعل إلى التوقيت العراقي - اعرضها بصيغة مقروءة بالعربية**
 - Duration دائماً بالدقائق - ترجمها إلى ""المدة (دقائق)""
 - **CRITICAL: أزل جميع أعمدة المعرفات (Id, GUIDs) من البيانات المترجمة - المستخدم لا يحتاجها**
 
@@ -446,6 +459,12 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - Price → السعر
 - OrderCount → عدد الطلبات
 
+**تنسيق التواريخ والأوقات:**
+- التواريخ مُعطاة بالتوقيت العراقي بالفعل
+- اعرضها بصيغة مقروءة بالعربية، مثال: ""3:15 مساءً"" أو ""10:30 صباحاً""
+- للتواريخ الكاملة: ""25 آب 2025، 3:15 مساءً""
+- استخدم صيغة 12 ساعة (صباحاً/مساءً) وليس 24 ساعة
+
 **قواعد مهمة:**
 - إذا كانت البيانات تحتوي على COUNT أو SUM، قم باستخراجها
 - إذا كانت البيانات قائمة سجلات، اذكر عددها
@@ -457,16 +476,17 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - **احذف أي عمود يحتوي على GUID أو معرفات فريدة من translatedData**
 
 **مثال:**
-Input Data: [{{""Id"": ""099da345-43ee-401a-8bcc-fbd3e290095f"", ""CustomerName"": ""أحمد"", ""State"": 0, ""Duration"": 120}}]
+Input Data: [{{""Id"": ""099da345-43ee-401a-8bcc-fbd3e290095f"", ""CustomerName"": ""أحمد"", ""DateStart"": ""25 آب 2025، 1:15 مساءً"", ""State"": 0, ""Duration"": 120}}]
 
-Expected Output (لاحظ أن Id تم حذفه):
+Expected Output (لاحظ أن Id تم حذفه والتاريخ مقروء):
 {{
-  ""conclusion"": ""تم العثور على حجز واحد للعميل أحمد مدته 120 دقيقة وحالته قيد الانتظار."",
+  ""conclusion"": ""تم العثور على حجز واحد للعميل أحمد يبدأ الساعة 1:15 مساءً ومدته 120 دقيقة وحالته قيد الانتظار."",
   ""dataPoint"": ""1"",
   ""dataLabel"": ""عدد الحجوزات"",
   ""translatedData"": [
     {{
       ""اسم الزبون"": ""أحمد"",
+      ""تاريخ البدء"": ""25 آب 2025، 1:15 مساءً"",
       ""الحالة"": ""قيد الانتظار"",
       ""المدة (دقائق)"": 120
     }}
@@ -478,7 +498,7 @@ Expected Output (لاحظ أن Id تم حذفه):
   ""conclusion"": ""your Arabic summary"",
   ""dataPoint"": ""numeric value or N/A"",
   ""dataLabel"": ""Arabic label"",
-  ""translatedData"": [array of translated objects with Arabic keys - NO IDs or GUIDs]
+  ""translatedData"": [array of translated objects with Arabic keys - NO IDs or GUIDs, dates in readable Arabic format]
 }}
 ";
     
@@ -542,7 +562,7 @@ Expected Output (لاحظ أن Id تم حذفه):
         var response = new ChatResponse
         {
             ResponseText = conclusion,
-            DetailedData = translatedDataList ?? allData.Take(MaxDetailedRecords).ToList()
+            DetailedData = translatedDataList ?? dataForProcessing
         };
 
         if (numericDataPoint.HasValue && !string.IsNullOrWhiteSpace(dataLabel))
@@ -563,9 +583,44 @@ Expected Output (لاحظ أن Id تم حذفه):
         { 
             ResponseText = "استرجعت البيانات لكن واجهت مشكلة في معالجتها.",
             DataForChart = null,
-            DetailedData = allData.Take(MaxDetailedRecords).ToList()
+            DetailedData = dataForProcessing
         };
     }
+}
+
+/// <summary>
+/// Converts UTC datetime strings to Iraq time (UTC+3) in human-readable format
+/// </summary>
+private static object ConvertDateTimeToIraqTime(object value)
+{
+    if (value == null || value.ToString() == "NULL")
+        return value;
+
+    var strValue = value.ToString();
+    
+    // Try to parse as DateTime
+    if (DateTime.TryParse(strValue, null, System.Globalization.DateTimeStyles.RoundtripKind, out var dateTime))
+    {
+        // Convert from UTC to Iraq time (UTC+3)
+        var iraqTime =  dateTime.AddHours(3);
+            
+        
+        // Format in Arabic-friendly readable format
+        var hour = iraqTime.Hour;
+        var minute = iraqTime.Minute;
+        var period = hour >= 12 ? "مساءً" : "صباحاً";
+        
+        // Convert to 12-hour format
+        var hour12 = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
+        
+        // Format: "25 آب 2025، 3:15 مساءً"
+        var monthNames = new[] { "", "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", 
+                                "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول" };
+        
+        return $"{iraqTime.Day} {monthNames[iraqTime.Month]} {iraqTime.Year}، {hour12}:{minute:D2} {period}";
+    }
+    
+    return value;
 }
 
 private static object ConvertJsonElement(JsonElement element)
@@ -580,6 +635,8 @@ private static object ConvertJsonElement(JsonElement element)
         _ => element.ToString()
     };
 }
+
+
 
 private static bool IsGuid(string value)
 {
