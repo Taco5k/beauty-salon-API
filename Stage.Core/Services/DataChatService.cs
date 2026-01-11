@@ -248,6 +248,28 @@ The user will ask questions in Arabic, but you must generate SQL queries in Engl
    - References like ""هم"" (them), ""ذلك"" (that) refer to previous query results
 8. Map Arabic terms to table names and enums (see schema below)
 
+**IMPORTANT BUSINESS LOGIC - INVOICES (فواتير):**
+When the user asks about ""فواتير"" (invoices), they are referring to Carts with ANY of these states:
+- UNPAID (3)
+- INVOICE (4)
+- COMPLETED_BY_PARTIAL_PAYMENTS (8)
+- COMPLETED (10)
+
+Example queries for فواتير:
+- ""كم عدد الفواتير؟"" → SELECT COUNT(*) FROM ""Carts"" WHERE ""State"" IN (3, 4, 8, 10)
+- ""الفواتير المكتملة"" → SELECT * FROM ""Carts"" WHERE ""State"" = 10 LIMIT 10
+- ""الفواتير غير المدفوعة"" → SELECT * FROM ""Carts"" WHERE ""State"" = 3 LIMIT 10
+- ""جميع الفواتير"" → SELECT * FROM ""Carts"" WHERE ""State"" IN (3, 4, 8, 10) LIMIT 10
+
+CartState Enum for reference:
+- PENDING = 0
+- PROCESSING = 2
+- UNPAID = 3 ← فاتورة
+- INVOICE = 4 ← فاتورة
+- COMPLETED_BY_PARTIAL_PAYMENTS = 8 ← فاتورة
+- COMPLETED = 10 ← فاتورة
+- CANCELED = 12
+
 **DATABASE SCHEMA:**
 {_cachedSchema}
 {conversationContext}
@@ -436,6 +458,18 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
 - إذا كانت هناك محادثة سابقة، استخدم السياق لتحسين الرد
 - **لا تذكر المعرفات أو GUIDs في الاستنتاج**
 
+**IMPORTANT BUSINESS LOGIC - INVOICES (فواتير):**
+عندما تتعامل مع بيانات Carts حيث State يساوي (3, 4, 8, 10)، فهذه تُعتبر ""فواتير"":
+- State = 3 (UNPAID) → ""فاتورة غير مدفوعة""
+- State = 4 (INVOICE) → ""فاتورة""
+- State = 8 (COMPLETED_BY_PARTIAL_PAYMENTS) → ""فاتورة مكتملة بدفعات جزئية""
+- State = 10 (COMPLETED) → ""فاتورة مكتملة""
+
+States أخرى للـ Carts (ليست فواتير):
+- State = 0 (PENDING) → ""قيد الانتظار""
+- State = 2 (PROCESSING) → ""قيد المعالجة""
+- State = 12 (CANCELED) → ""ملغية""
+
 **ENUM DEFINITIONS:**
 {_cachedEnums}
 
@@ -482,6 +516,7 @@ private async Task<ChatResponse> TranslateAndSummarizeData(
     - اعتبر أن هذا السجل هو النتيجة المطلوبة
     - استخرج قيمة السعر كـ dataPoint
     - اشرح في conclusion أن هذا هو (أغلى / أرخص) عنصر مع ذكر التاريخ إن وجد
+
 **مثال:**
 Input Data: [{{""Id"": ""099da345-43ee-401a-8bcc-fbd3e290095f"", ""CustomerName"": ""أحمد"", ""DateStart"": ""25 آب 2025، 1:15 مساءً"", ""State"": 0, ""Duration"": 120}}]
 
