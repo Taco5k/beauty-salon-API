@@ -1,6 +1,5 @@
 #define USE_FIREBASE_OFF
 #define SET_LEGACY_TIMESTAMP
-#define RUN_PLAYGROUND_APP_OFF
 
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -11,14 +10,6 @@ using Stage.Core.Extensions;
 using Stage.Core.Helpers;
 using Stage.Core.Hubs;
 
-#region Dummy playground web app
-#if RUN_PLAYGROUND_APP
-
-SynTest.AcceptOnlyDate("Hey");
-
-return; 
-#endif
-#endregion
 
 #region Setup
 #if SET_LEGACY_TIMESTAMP
