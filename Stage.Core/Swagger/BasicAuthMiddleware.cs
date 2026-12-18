@@ -15,7 +15,9 @@
 
         public async Task InvokeAsync(HttpContext context)
         {
-            if (context.Request.Path.StartsWithSegments("/swagger"))
+            // Swagger is public when no credentials are configured (demo mode)
+            var enabled = !string.IsNullOrEmpty(_username) && !string.IsNullOrEmpty(_password);
+            if (enabled && context.Request.Path.StartsWithSegments("/swagger"))
             {
                 string authHeader = context.Request.Headers["Authorization"];
 

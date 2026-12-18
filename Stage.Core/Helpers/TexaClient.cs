@@ -16,6 +16,10 @@ public static class TexaClient
 
     public static async Task Send(string to, string msg, string? imgUrl = null)
     {
+        // No SMS gateway configured (local or demo): don't send anything
+        if (string.IsNullOrEmpty(_url) || string.IsNullOrEmpty(_code))
+            return;
+
         // if the phoneNumber starts with 0 remove it and add +964 
         if (to.StartsWith("0"))
         {

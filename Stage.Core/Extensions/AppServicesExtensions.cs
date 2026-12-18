@@ -25,6 +25,8 @@ public static class AppServicesExtensions
     public static IServiceCollection AddAuthConfig(this IServiceCollection services)
     {
         string jwtSignInKey = ConfigProvider.config.GetSection("Jwt:SecretKey").Get<string>();
+        if (string.IsNullOrWhiteSpace(jwtSignInKey) || jwtSignInKey.Length < 32)
+            throw new InvalidOperationException("Jwt:SecretKey must be set (at least 32 characters).");
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(opt =>
             {
