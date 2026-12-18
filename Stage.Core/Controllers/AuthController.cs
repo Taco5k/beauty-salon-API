@@ -41,6 +41,7 @@ public class AuthController : BaseController
     /// - ADMIN = 10 (Dynamic roles apply to it)
     /// - DUMMY = 69 (Dummy)
     /// </remarks>
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<Response<string>>> Login([Required] [FromBody] LoginFormDTO form)
     {

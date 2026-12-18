@@ -39,7 +39,13 @@ public static class AppServicesExtensions
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSignInKey))
                 };
             });
-        services.AddAuthorization();
+        // Every endpoint needs a logged-in user unless it is marked [AllowAnonymous]
+        services.AddAuthorization(opt =>
+        {
+            opt.FallbackPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
+                .RequireAuthenticatedUser()
+                .Build();
+        });
         return services;
     }
     

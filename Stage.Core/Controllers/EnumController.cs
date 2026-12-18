@@ -7,6 +7,7 @@ using Stage.Core.Controllers;
 namespace Structure.Controllers
 {
 
+    [AllowAnonymous]
     public class EnumController : BaseController
     {
     

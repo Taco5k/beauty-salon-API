@@ -88,11 +88,11 @@ app.UseMiddleware<BasicAuthMiddleware>(builder.Configuration);
 app.UseCustomSwagger();
 app.UseHttpsRedirection();
 app.UseHsts();
+app.UseStaticFiles();
 app.UseCors("AllowAllOrigins");
 app.UseRouting();
 app.UseErrResponseExceptionHandler();
 app.UseAuth();
-app.UseStaticFiles();
 
 app.UseEndpoints(endpoints =>
 {
