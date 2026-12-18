@@ -76,6 +76,8 @@ builder.Services.AddCustomControllers();
 builder.Services.AddCustomRouting();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddHealthChecks();
+if (builder.Configuration.GetValue<bool>("Seed:Demo"))
+    builder.Services.AddHostedService<Stage.Core.Services.DemoResetService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();

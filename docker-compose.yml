@@ -1,0 +1,47 @@
+# Local run: cp .env.example .env && docker compose up --build
+# API + Swagger: http://localhost:6969
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stage
+      POSTGRES_USER: stage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stage"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Server=db;Port=5432;Database=stage;User Id=stage;Password=${POSTGRES_PASSWORD}"
+      Jwt__SecretKey: ${JWT_SECRET:?set JWT_SECRET in .env}
+      Cors__AllowedOrigins__0: ${CORS_ORIGIN:-http://localhost:3000}
+      Seed__Demo: ${SEED_DEMO:-true}
+      Gemini__ApiKey: ${GEMINI_API_KEY:-}
+      Texa__Url: ${TEXA_URL:-}
+      Texa__Code: ${TEXA_CODE:-}
+      SwaggerAuth__Username: ${SWAGGER_USER:-}
+      SwaggerAuth__Password: ${SWAGGER_PASSWORD:-}
+      BaseUrl: ${API_PUBLIC_URL:-http://localhost:6969}
+    ports:
+      - "6969:8080"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  pgdata:
