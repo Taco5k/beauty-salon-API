@@ -44,6 +44,8 @@ public class AuthService : BaseService, IAuthService
     public async Task ResetPassword(Guid userId, ResetPasswordFormDTO form)
     {
         var user = await _context.Users.FindAsync(userId);
+        if (DemoGuard.IsDemoAccount(user))
+            ErrResponseThrower.BadRequest("Demo accounts can't change their password");
 
         var hmacOld = new HMACSHA512(user.PasswordSalt);
         var dtoOldPassHash = hmacOld.ComputeHash(Encoding.UTF8.GetBytes(form.OldPassword));

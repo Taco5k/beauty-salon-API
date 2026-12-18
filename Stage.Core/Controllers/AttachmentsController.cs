@@ -32,6 +32,12 @@ public class AttachmentsController : BaseController
     /// </remarks>
     [Authorize]
     [HttpPost]
-    public async Task<ActionResult<string>> UploadBulk([Required] IFormFileCollection files) =>
-        Ok(new Response<IEnumerable<string>>(await _attachmentsService.Upload(files), null, 200));
+    public async Task<ActionResult<string>> UploadBulk([Required] IFormFileCollection files)
+    {
+        // The public demo doesn't accept uploads (they would be served to everyone)
+        if (DemoGuard.IsDemoMode)
+            ErrResponseThrower.BadRequest("Uploads are disabled in the demo");
+
+        return Ok(new Response<IEnumerable<string>>(await _attachmentsService.Upload(files), null, 200));
+    }
 }

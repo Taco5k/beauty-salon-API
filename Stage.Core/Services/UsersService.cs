@@ -62,11 +62,15 @@ public class UsersService : BaseService, IUsersService
 
     public async Task Update(UserUpdateDTO update)
     {
+        if (DemoGuard.IsDemoAccount(await _context.Users.FindAsync(update.Id)))
+            ErrResponseThrower.BadRequest("Demo accounts can't be edited");
         await _context.UpdateWithMapperOrException<User,UserUpdateDTO>(update, _mapper);
     }
 
     public async Task Delete(Guid id)
     {
+        if (DemoGuard.IsDemoAccount(await _context.Users.FindAsync(id)))
+            ErrResponseThrower.BadRequest("Demo accounts can't be deleted");
         var userIsSuperAdmin = await _context.Users
             .AnyAsync(e => e.Id == id && e.Role == StaticRole.SUPER_ADMIN);
         if (userIsSuperAdmin)
