@@ -75,6 +75,7 @@ builder.Services.AddServices();
 builder.Services.AddCustomControllers();
 builder.Services.AddCustomRouting();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddHealthChecks();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddFluentValidationAutoValidation();
@@ -98,29 +99,17 @@ app.UseEndpoints(endpoints =>
 {
     endpoints.MapHub<MasterHub>("/hubs/master");
     endpoints.MapControllers();
+    endpoints.MapHealthChecks("/health").AllowAnonymous();
 });
 
-// Seeder
+// Database: apply migrations, then fill demo data if asked to (only when the DB is empty)
 using (var scope = app.Services.CreateScope())
 {
     var dataContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
-    var seeder = new Seeder(dataContext);
+    await dataContext.Database.MigrateAsync();
 
-    #region Users
-    //await seeder.SeedSuperAdmin("sa@example.com");
-    //await seeder.SeedAdmin("a@example.com");
-    //await seeder.SeedRec("rec@example.com");
-    //await seeder.SeedDep("dep@example.com");
-    #endregion
-
-    //await seeder.SeedDummyCustomers();
-    //await seeder.SeedDummyEmployees();
-    //await seeder.SeedDummyItems();
-    //await seeder.SeedGovernoratesAndCities();
-    if (app.Environment.IsDevelopment())
-    {
-        bool ignoreExistingRecords = false;
-    }
+    if (app.Configuration.GetValue<bool>("Seed:Demo"))
+        await new DemoSeeder(dataContext).SeedAsync();
 }
 
 // Run
