@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Stage.Core.Data;
+using Stage.Core.Models.DTOs.ChatBot;
 using Stage.Core.Models.Entities;
 
 namespace Stage.Core.Helpers;
@@ -18,7 +19,7 @@ public class DemoSeeder
 
     private readonly MasterDbContext _db;
     private readonly Random _rnd = new(2024);
-    private readonly DateTime _now = DateTime.UtcNow;
+    private readonly DateTime _now;
 
     // Baghdad is UTC+3. The salon works 10:00 - 21:00 local time.
     private const int BaghdadOffsetHours = 3;
@@ -26,6 +27,11 @@ public class DemoSeeder
     public DemoSeeder(MasterDbContext db)
     {
         _db = db;
+        // The demo is reset at night, but visitors come during the day and most pages
+        // open on "today". So the data is generated as if today's work day is already
+        // over (21:30 Baghdad): today has finished bookings, invoices and payments.
+        var endOfToday = LocalToUtc(DateTime.UtcNow.AddHours(BaghdadOffsetHours).Date, 21, 30);
+        _now = endOfToday > DateTime.UtcNow ? endOfToday : DateTime.UtcNow;
     }
 
     #region Data
@@ -142,8 +148,10 @@ public class DemoSeeder
         await new Seeder(_db).SeedGovernoratesAndCities();
         var (categories, items) = await SeedCatalog(users.Owner, ct);
         var employees = await SeedEmployees(categories, ct);
+        await SeedEmployeeGroups(employees, items, ct);
         var customers = await SeedCustomers(users.Reception, ct);
         await SeedReservationsAndInvoices(users, customers, employees, items, ct);
+        await SeedAssistantConversations(users.Owner, ct);
         await UpdateSerials(ct);
     }
 
@@ -298,6 +306,30 @@ public class DemoSeeder
         return employees;
     }
 
+    // One team per job title: the staff with that title and the services of their department
+    private async Task SeedEmployeeGroups(List<Employee> employees, List<Item> items, CancellationToken ct)
+    {
+        var teams = new[]
+        {
+            ("فريق الشعر", "مصففة شعر"), ("فريق الأظافر", "أخصائية أظافر"), ("فريق المكياج", "خبيرة مكياج"),
+            ("فريق الجلدية", "طبيبة جلدية"), ("فريق الليزر", "أخصائية ليزر")
+        };
+        foreach (var (name, title) in teams)
+        {
+            var members = employees.Where(e => e.JobTitle.Name == title).ToList();
+            var color = members[0].ItemCategory.ColorHex;
+            _db.EmployeesGroups.Add(new EmployeesGroup
+            {
+                Name = name,
+                Employees = members,
+                Items = items.Where(e => e.ColorHex == color && e.Type != ItemType.PRODUCT).ToList(),
+                CreatedAt = _now.AddMonths(-9)
+            });
+        }
+
+        await _db.SaveChangesAsync(ct);
+    }
+
     #endregion
 
     #region Customers
@@ -449,7 +481,8 @@ public class DemoSeeder
             }
 
             // Wallet deposits: some customers top up their balance or pay for a package in advance
-            if (dayLocal <= _now.Date && _rnd.NextDouble() < 0.35)
+            var deposits = dayLocal == _now.Date ? 3 : _rnd.NextDouble() < 0.45 ? _rnd.Next(1, 3) : 0;
+            for (var k = 0; k < deposits && dayLocal <= _now.Date; k++)
             {
                 var customer = regulars[_rnd.Next(regulars.Count)];
                 var at = LocalToUtc(dayLocal, 11 + _rnd.Next(0, 8), _rnd.Next(0, 60));
@@ -460,18 +493,26 @@ public class DemoSeeder
             await _db.SaveChangesAsync(ct);
         }
 
-        // Today's queue: a few open carts at the reception desk
-        foreach (var customer in regulars.Take(3))
+        // Today's queue: open carts at the reception desk; the clinic ones were opened by the doctor
+        var clinicStaff = employees.Where(e => e.ItemCategory.BelongsTo == ItemCategoryBelongsTo.CLINIC).ToList();
+        var clinicServices = services.Where(e => clinicStaff.Any(s => s.ItemCategory.ColorHex == e.ColorHex)).ToList();
+        foreach (var (customer, i) in regulars.Take(5).Select((c, i) => (c, i)))
         {
+            var clinic = i >= 3;
+            var item = clinic ? clinicServices[_rnd.Next(clinicServices.Count)] : services[WeightedIndex(weights)];
+            var staff = clinic ? clinicStaff.First(e => e.ItemCategory.ColorHex == item.ColorHex)
+                : employees[_rnd.Next(employees.Count)];
             _db.Carts.Add(new Cart
             {
                 Customer = customer, Serial = ++cartSerial, State = CartState.PROCESSING,
-                Discount = new Discount { CreatedAt = _now }, CreatedAt = _now.AddHours(-_rnd.Next(1, 4)),
+                Discount = new Discount { CreatedAt = _now },
+                CreatedAt = DateTime.UtcNow.AddMinutes(-_rnd.Next(20, 180)),
+                UsersWhoModifiedItems = new List<User> { clinic ? users.Doctor : users.Reception },
                 Items = new List<CartItem>
                 {
                     new()
                     {
-                        Item = services[WeightedIndex(weights)], Employee = employees[_rnd.Next(employees.Count)],
+                        Item = item, Employee = staff,
                         Quantity = 1, Discount = new Discount { CreatedAt = _now }, CreatedAt = _now
                     }
                 }
@@ -513,7 +554,9 @@ public class DemoSeeder
             CreatedAt = invoicedAt.AddMinutes(-(main.Item.Duration ?? 30) - 5),
             DateOfInvoice = invoicedAt,
             UserWhoSetInovoicedId = users.Reception.Id,
-            UsersWhoModifiedItems = new List<User> { users.Reception },
+            UsersWhoModifiedItems = main.Employee.ItemCategory.BelongsTo == ItemCategoryBelongsTo.CLINIC
+                ? new List<User> { users.Doctor, users.Reception }
+                : new List<User> { users.Reception },
             PaymentLogs = new List<CartPaymentLog>()
         };
         cart.Items.Add(new CartItem
@@ -651,6 +694,60 @@ public class DemoSeeder
     }
 
     #endregion
+
+    // A few saved AI assistant chats, with answers computed from the seeded data
+    private async Task SeedAssistantConversations(User owner, CancellationToken ct)
+    {
+        var monthStart = new DateTime(_now.Year, _now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        var unpaid = await _db.Carts.CountAsync(e => e.State == CartState.UNPAID || e.State == CartState.INVOICE, ct);
+        var unpaidAmount = await _db.Carts.Where(e => e.State == CartState.UNPAID || e.State == CartState.INVOICE)
+            .SumAsync(e => (double?)(e.PriceTotal - e.PricePaid), ct) ?? 0;
+        var monthIncome = await _db.AllTransactionsLogs
+            .Where(e => e.CreatedAt >= monthStart && e.Type != AllTransactionsLogType.PayWithWallet)
+            .SumAsync(e => (double?)e.Amount, ct) ?? 0;
+        var top = await _db.Reservations
+            .Where(e => e.DateStart >= monthStart && e.State == ReservationState.DONE && e.Employee != null)
+            .GroupBy(e => e.Employee!.Name)
+            .Select(g => new { Name = g.Key, Count = g.Count() })
+            .OrderByDescending(e => e.Count)
+            .FirstOrDefaultAsync(ct);
+
+        var chats = new[]
+        {
+            ("الفواتير غير المدفوعة",
+                "كم فاتورة غير مدفوعة بالكامل عندنا؟",
+                "SELECT COUNT(*) AS \"Count\", SUM(\"PriceTotal\" - \"PricePaid\") AS \"Remaining\" FROM \"Carts\" WHERE \"State\" IN (3, 4)",
+                $"عندك {unpaid} فاتورة غير مدفوعة بالكامل، والمبلغ المتبقي عليها {unpaidAmount:N0} د.ع."),
+            ("دخل هذا الشهر",
+                "شكد الدخل من بداية الشهر؟",
+                "SELECT SUM(\"Amount\") AS \"Income\" FROM \"AllTransactionsLogs\" WHERE \"CreatedAt\" >= date_trunc('month', now()) AND \"Type\" <> 1",
+                $"الدخل من بداية الشهر لحد اليوم {monthIncome:N0} د.ع (نقدي وشحن محفظة ودفع مسبق)."),
+            ("أكثر موظفة حجوزات",
+                "منو أكثر موظفة خلصت حجوزات هذا الشهر؟",
+                "SELECT e.\"Name\", COUNT(*) AS \"Done\" FROM \"Reservations\" r JOIN \"Employees\" e ON r.\"EmployeeId\" = e.\"Id\" WHERE r.\"State\" = 100 AND r.\"DateStart\" >= date_trunc('month', now()) GROUP BY e.\"Name\" ORDER BY 2 DESC LIMIT 1",
+                top == null ? "ما في حجوزات منتهية هذا الشهر بعد." : $"{top.Name} هي الأكثر، خلصت {top.Count} حجز هذا الشهر.")
+        };
+
+        var at = _now.AddDays(-3);
+        foreach (var (title, question, sql, answer) in chats)
+        {
+            at = at.AddHours(7);
+            var conversation = new Conversation
+            {
+                Title = title, UserId = owner.Id, MessageCount = 2, CreatedAt = at, LastMessageAt = at.AddSeconds(6)
+            };
+            conversation.Messages.Add(new ConversationMessage
+                { Role = "user", Content = question, Timestamp = at, CreatedAt = at });
+            conversation.Messages.Add(new ConversationMessage
+            {
+                Role = "assistant", Content = answer, ExecutedQuery = sql, Timestamp = at.AddSeconds(6),
+                CreatedAt = at.AddSeconds(6)
+            });
+            _db.Conversations.Add(conversation);
+        }
+
+        await _db.SaveChangesAsync(ct);
+    }
 
     private async Task UpdateSerials(CancellationToken ct)
     {

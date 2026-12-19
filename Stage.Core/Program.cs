@@ -104,14 +104,15 @@ app.UseEndpoints(endpoints =>
     endpoints.MapHealthChecks("/health").AllowAnonymous();
 });
 
-// Database: apply migrations, then fill demo data if asked to (only when the DB is empty)
+// Database: apply migrations, then (demo only) wipe and fill demo data
 using (var scope = app.Services.CreateScope())
 {
     var dataContext = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
     await dataContext.Database.MigrateAsync();
 
+    // Demo: every start (deploy) gets fresh data dated around today
     if (app.Configuration.GetValue<bool>("Seed:Demo"))
-        await new DemoSeeder(dataContext).SeedAsync();
+        await Stage.Core.Services.DemoResetService.ResetDemoDataAsync(dataContext);
 }
 
 // Run

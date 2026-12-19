@@ -36,6 +36,13 @@ public class DemoResetService(IServiceScopeFactory scopeFactory, ILogger<DemoRes
         var db = scope.ServiceProvider.GetRequiredService<MasterDbContext>();
 
         logger.LogInformation("Nightly demo reset started");
+        await ResetDemoDataAsync(db, ct);
+        logger.LogInformation("Nightly demo reset finished");
+    }
+
+    /// <summary>Wipes every table (keeps the migrations history) and seeds the demo again.</summary>
+    public static async Task ResetDemoDataAsync(MasterDbContext db, CancellationToken ct = default)
+    {
         await db.Database.ExecuteSqlRawAsync("""
             DO $$
             DECLARE t record;
@@ -49,6 +56,5 @@ public class DemoResetService(IServiceScopeFactory scopeFactory, ILogger<DemoRes
             """, ct);
 
         await new DemoSeeder(db).SeedAsync(ct);
-        logger.LogInformation("Nightly demo reset finished");
     }
 }
