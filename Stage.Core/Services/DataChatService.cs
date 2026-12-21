@@ -274,6 +274,12 @@ CartState Enum for reference:
 - COMPLETED = 10 ← فاتورة
 - CANCELED = 12
 
+ReservationState Enum for reference (""Reservations"".""State""):
+- PENDING = 0, WAITING = 2, PROCESSING = 4
+- DONE = 100 ← حجز مكتمل
+- CANCELED = 102
+- CONFIRMED = 1000, REACHED = 1002, REACHED_LATE = 1004, NOT_REACHED = 1006
+
 **DATABASE SCHEMA:**
 {_cachedSchema}
 {conversationContext}
