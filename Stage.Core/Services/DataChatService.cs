@@ -16,6 +16,7 @@ public class DataChatService
     private readonly IDbExecutor _dbExecutor;
     private readonly ISchemaExtractor _schemaExtractor;
     private readonly MasterDbContext _context;
+    private readonly string _model;
 
     private string? _cachedSchema = null;
     private string? _cachedEnums = null;
@@ -33,8 +34,11 @@ public class DataChatService
         IGeminiClient geminiClient,
         IDbExecutor dbExecutor,
         ISchemaExtractor schemaExtractor,
-        MasterDbContext context)
+        MasterDbContext context,
+        IConfiguration configuration)
     {
+        // Google retires Gemini models often, so the model name comes from config
+        _model = configuration["Gemini:Model"] is { Length: > 0 } model ? model : "gemini-3.5-flash-lite";
         _geminiClient = geminiClient;
         _dbExecutor = dbExecutor;
         _schemaExtractor = schemaExtractor;
@@ -294,7 +298,7 @@ SQL: SELECT COUNT(*) as ""Total"" FROM ""Customers"" WHERE ""Type"" = 1
 ";
 
         var sqlModel = await _geminiClient.GenerateStructuredOutputAsync<SqlQueryModel>(
-            model: "gemini-2.5-flash",
+            model: _model,
             prompt: $"{userQuery}",
             systemInstruction: systemPrompt
         );
@@ -550,7 +554,7 @@ Expected Output (لاحظ أن Id تم حذفه والتاريخ مقروء):
     {
         // Get raw JSON response
         var rawJson = await _geminiClient.GenerateRawJsonAsync(
-            model: "gemini-2.5-flash", 
+            model: _model, 
             prompt: prompt,
             systemInstruction: systemPrompt
         );
