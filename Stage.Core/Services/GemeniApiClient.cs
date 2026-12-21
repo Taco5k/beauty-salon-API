@@ -1,3 +1,4 @@
+using System.Net;
 ﻿using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -54,13 +55,23 @@ public class GeminiApiClient : IGeminiClient
             }
         };
 
-        var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={_apiKey}";
+        // The key goes in a header, not the URL, so it never shows up in request logs
+        var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
         var jsonRequest = JsonSerializer.Serialize(requestPayload);
-        
-        var response = await _httpClient.PostAsync(
-            apiUrl, 
-            new StringContent(jsonRequest, Encoding.UTF8, "application/json")
-        );
+
+        // Gemini returns 503/429 when it is busy; retry a couple of times before giving up
+        HttpResponseMessage response = null!;
+        for (var attempt = 1; attempt <= 3; attempt++)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
+            request.Headers.Add("x-goog-api-key", _apiKey);
+            request.Content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+            response = await _httpClient.SendAsync(request);
+
+            if (response.StatusCode is not (HttpStatusCode.ServiceUnavailable or HttpStatusCode.TooManyRequests) || attempt == 3)
+                break;
+            await Task.Delay(TimeSpan.FromSeconds(attempt * 2));
+        }
 
         if (!response.IsSuccessStatusCode)
         {
@@ -104,13 +115,23 @@ public class GeminiApiClient : IGeminiClient
             }
         };
 
-        var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={_apiKey}";
+        // The key goes in a header, not the URL, so it never shows up in request logs
+        var apiUrl = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
         var jsonRequest = JsonSerializer.Serialize(requestPayload);
-        
-        var response = await _httpClient.PostAsync(
-            apiUrl, 
-            new StringContent(jsonRequest, Encoding.UTF8, "application/json")
-        );
+
+        // Gemini returns 503/429 when it is busy; retry a couple of times before giving up
+        HttpResponseMessage response = null!;
+        for (var attempt = 1; attempt <= 3; attempt++)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, apiUrl);
+            request.Headers.Add("x-goog-api-key", _apiKey);
+            request.Content = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+            response = await _httpClient.SendAsync(request);
+
+            if (response.StatusCode is not (HttpStatusCode.ServiceUnavailable or HttpStatusCode.TooManyRequests) || attempt == 3)
+                break;
+            await Task.Delay(TimeSpan.FromSeconds(attempt * 2));
+        }
 
         if (!response.IsSuccessStatusCode)
         {
